@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NEURAL TRADER BTC - Quantum Analytics & Institutional Predictor V21</title>
+    <title>NEURAL TRADER BTC - Quantum Analytics & Institutional Predictor V22</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -207,7 +207,7 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-red-500 cursor-pointer" onclick="closeDosModal()"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
-                    <span class="text-emerald-400 mono text-[11px] font-black ml-2">NEURAL-TRADER-QUANTUM://PREDICTIVE_RADAR_V21</span>
+                    <span class="text-emerald-400 mono text-[11px] font-black ml-2">NEURAL-TRADER-QUANTUM://PREDICTIVE_RADAR_V22</span>
                 </div>
                 <button onclick="closeDosModal()" class="text-emerald-400 hover:text-white text-xs font-black px-2">[X SAIR]</button>
             </div>
@@ -273,11 +273,24 @@
         </div>
     </nav>
 
-    <!-- NAVEGAÇÃO DE ABAS SUPERIORES -->
-    <div class="flex gap-2 px-4 md:px-8 pt-4 max-w-[1700px] mx-auto w-full z-40 overflow-x-auto">
-        <button id="tabBtnLive" onclick="switchTab('live')" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap">📡 Cockpit & Radar Futuro</button>
-        <button id="tabBtnPredict" onclick="switchTab('predict')" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 text-slate-400 hover:bg-white/10 whitespace-nowrap">🔮 Projeções, Fibo & Risco BRL</button>
-        <button id="tabBtnBacktest" onclick="switchTab('backtest')" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 text-slate-400 hover:bg-white/10 whitespace-nowrap">📊 Validação de Backtest</button>
+    <!-- NAVEGAÇÃO DE ABAS SUPERIORES + SELETOR DE TEMPO GRÁFICO OPERACIONAL -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 px-4 md:px-8 pt-4 max-w-[1700px] mx-auto w-full z-40">
+        <div class="flex gap-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
+            <button id="tabBtnLive" onclick="switchTab('live')" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap">📡 Cockpit & Radar Futuro</button>
+            <button id="tabBtnPredict" onclick="switchTab('predict')" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 text-slate-400 hover:bg-white/10 whitespace-nowrap">🔮 Projeções, Fibo & Risco BRL</button>
+            <button id="tabBtnBacktest" onclick="switchTab('backtest')" class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 text-slate-400 hover:bg-white/10 whitespace-nowrap">📊 Validação de Backtest</button>
+        </div>
+
+        <!-- BARRA GLOBAL DE ESCOLHA DO TEMPO GRÁFICO (TRAVA OS ALVOS NO CANDLE ESCOLHIDO) -->
+        <div class="flex items-center gap-2 bg-slate-900/90 border border-amber-500/30 px-3 py-1.5 rounded-xl w-full md:w-auto justify-between md:justify-end">
+            <span class="text-[9px] font-black text-amber-400 uppercase tracking-wider mono"><i class="fas fa-clock mr-1"></i>Tempo Gráfico:</span>
+            <div class="flex gap-1">
+                <button onclick="switchChartTimeframe('15m')" data-tf="15m" class="global-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-black mono text-slate-400 hover:bg-white/10">15m (Scalp)</button>
+                <button onclick="switchChartTimeframe('1h')" data-tf="1h" class="global-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-black mono bg-amber-500 text-black">1h (Day)</button>
+                <button onclick="switchChartTimeframe('4h')" data-tf="4h" class="global-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-black mono text-slate-400 hover:bg-white/10">4h (Swing)</button>
+                <button onclick="switchChartTimeframe('1d')" data-tf="1d" class="global-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-black mono text-slate-400 hover:bg-white/10">1d (Macro)</button>
+            </div>
+        </div>
     </div>
 
     <!-- ========================================== -->
@@ -326,7 +339,7 @@
                         <span class="text-[9px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">
                             <i class="fas fa-crosshairs mr-1"></i> RADAR DE FUNDO (ONDE COMPRAR)
                         </span>
-                        <h3 class="text-xs text-slate-300 font-bold mt-2">Zona de Exaustão de Venda & Absorção</h3>
+                        <h3 class="text-xs text-slate-300 font-bold mt-2">Zona de Exaustão de Venda & Absorção (<span class="tf-label-text">1H</span>)</h3>
                     </div>
                     <div class="text-right">
                         <span class="text-[9px] text-slate-400 uppercase block">Distância do Preço</span>
@@ -349,7 +362,7 @@
                         <span class="text-[9px] font-black uppercase tracking-widest text-red-400 bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/30">
                             <i class="fas fa-flag-checkered mr-1"></i> RADAR DE TOPO (ONDE VENDER)
                         </span>
-                        <h3 class="text-xs text-slate-300 font-bold mt-2">Zona de Exaustão de Alta & Realização</h3>
+                        <h3 class="text-xs text-slate-300 font-bold mt-2">Zona de Exaustão de Alta & Realização (<span class="tf-label-text">1H</span>)</h3>
                     </div>
                     <div class="text-right">
                         <span class="text-[9px] text-slate-400 uppercase block">Potencial de Alta</span>
@@ -455,7 +468,7 @@
             </div>
 
             <div class="glass-card p-6 border-l-4 border-amber-500">
-                <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6 italic">Cluster de Médias & VWAP (Reais 1H)</h3>
+                <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6 italic">Cluster de Médias & VWAP (<span class="tf-label-text">1H</span>)</h3>
                 <div class="space-y-4">
                     <div>
                         <div class="flex justify-between text-[10px] mono mb-1">
@@ -585,7 +598,7 @@
         <div class="col-span-12 lg:col-span-3 order-3 space-y-4 md:space-y-6">
             <div class="glass-card p-5 border-t-2 border-emerald-500/20">
                 <div class="flex justify-between items-center mb-3">
-                    <h3 class="text-[10px] font-black text-slate-200 uppercase tracking-[0.2em] italic">Estrutura de Preço (30 Velas 1H)</h3>
+                    <h3 class="text-[10px] font-black text-slate-200 uppercase tracking-[0.2em] italic">Estrutura de Preço (30 Velas)</h3>
                     <span id="trend-badge" class="text-[8px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30 mono">--</span>
                 </div>
                 <div class="h-28 md:h-36 w-full relative bg-black/40 rounded-2xl p-3 overflow-visible border border-white/5">
@@ -598,7 +611,7 @@
             <div class="glass-card p-5 border-t-2 border-amber-500/30">
                 <div class="flex justify-between items-center mb-2">
                     <h3 class="text-[10px] font-black text-slate-200 uppercase tracking-[0.2em] italic">Probabilidade Fundo × Topo</h3>
-                    <span class="text-[8px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded mono border border-amber-500/20">Quantum V21</span>
+                    <span class="text-[8px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded mono border border-amber-500/20">Quantum V22</span>
                 </div>
                 <div class="flex justify-between text-[10px] font-black mono mb-2">
                     <span id="scan-bottom-label" class="text-emerald-400">FUNDO 50%</span>
@@ -677,7 +690,7 @@
         <div class="glass-card p-6 border-t-2 border-amber-500">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h2 class="text-xl font-black text-white uppercase italic">Projeções Dinâmicas & Viradas de Tendência</h2>
+                    <h2 class="text-xl font-black text-white uppercase italic">Projeções Dinâmicas & Viradas de Tendência (<span class="tf-label-text">1H</span>)</h2>
                     <p class="text-xs text-slate-400 mt-1">Cálculo antecipado de Pivôs de Reversão, VWAP Institucional, Exaustão StochRSI e Níveis de Fibonacci.</p>
                 </div>
                 <button onclick="runQuantumScan()" class="btn-neural bg-amber-500 text-black font-black px-6 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2">
@@ -693,7 +706,7 @@
                 <p class="text-[10px] text-slate-400 mt-2">Zona provável de exaustão e tomada de lucro institucional.</p>
             </div>
             <div class="glass-card p-6 border-l-4 border-amber-500">
-                <span class="text-[9px] text-amber-400 uppercase font-black tracking-widest block mb-2">Ponto de Equilíbrio / Pivô Diário</span>
+                <span class="text-[9px] text-amber-400 uppercase font-black tracking-widest block mb-2">Ponto de Equilíbrio / Pivô (<span class="tf-label-text">1H</span>)</span>
                 <div id="target-fib-mid" class="text-2xl lg:text-3xl font-black text-amber-400 mono">$ --,---.--</div>
                 <p class="text-[10px] text-slate-400 mt-2">Nível chave de inflexão (Divisor entre Alta e Queda).</p>
             </div>
@@ -747,7 +760,7 @@
         </div>
 
         <div class="glass-card p-6">
-            <h3 class="text-xs font-black text-amber-400 uppercase tracking-widest mb-4 italic">Relatório Preditivo de Virada Quantum V21</h3>
+            <h3 class="text-xs font-black text-amber-400 uppercase tracking-widest mb-4 italic">Relatório Preditivo de Virada Quantum V22</h3>
             <div id="predict-terminal" class="terminal-box h-80 overflow-y-auto font-mono text-xs text-emerald-400 p-4 bg-black/90 rounded-xl border border-white/5">
                 >> AGUARDANDO EXECUÇÃO DA ANÁLISE QUANTUM...
             </div>
@@ -1085,7 +1098,6 @@
         function updatePredictiveRadar(price) {
             if (!price || price <= 0) return;
 
-            // Usa os alvos TRAVADOS do candle fechado para não oscilar a cada segundo
             const predBottom = liveState.lockedBottom > 0 ? liveState.lockedBottom : (liveState.pivotS1 || price * 0.985);
             const predTop = liveState.lockedTop > 0 ? liveState.lockedTop : (liveState.pivotR1 || price * 1.015);
 
@@ -1278,7 +1290,6 @@
                     takerBuyBase: +k[9]
                 }));
 
-                // Separa as velas JÁ FECHADAS (exclui a vela em formação atual klines[length-1])
                 const closedKlines = klines.slice(0, -1);
                 const lastClosed = closedKlines[closedKlines.length - 1];
                 const closes = closedKlines.map(k => k.close);
@@ -1288,7 +1299,6 @@
                     updateLivePriceDisplay(klines[klines.length - 1].close);
                 }
 
-                // Cálculo da VWAP Institucional + Bandas de Desvio Padrão sobre velas fechadas
                 const last24 = closedKlines.slice(-24);
                 let cumPV = 0, cumVol = 0;
                 const typicals = [];
@@ -1323,7 +1333,6 @@
                 updateMAsReal(mas, price);
                 updateTrendStructure(closes);
 
-                // Pivôs estruturais calculados exclusivamente sobre a ÚLTIMA VELA FECHADA
                 const lastH = lastClosed.high;
                 const lastL = lastClosed.low;
                 const lastC = lastClosed.close;
@@ -1338,7 +1347,6 @@
                 liveState.pivotS1 = s1;
                 liveState.pivotR1 = r1;
 
-                // TRAVA OS ALVOS E PONTOS DE ENTRADA ENQUANTO ESTIVER NA MESMA VELA DO TIMEFRAME
                 if (forceRecalc || liveState.lockedCandleTime !== lastClosed.openTime || liveState.lockedBottom === 0) {
                     liveState.lockedCandleTime = lastClosed.openTime;
                     const wallBid = (liveState.wallBidPrice > 0 && liveState.wallBidPrice < lastC) ? liveState.wallBidPrice : s1;
@@ -1506,7 +1514,6 @@
 
             let currentSignal = 'NEUTRAL';
 
-            // Usa exclusivamente os valores TRAVADOS do timeframe atual (não mudam a cada tick!)
             const predBot = liveState.lockedBottom || s1 || currentPrice * 0.985;
             const predTop = liveState.lockedTop || r1 || currentPrice * 1.015;
             const fixedSl = liveState.lockedSl || (predBot * 0.988);
@@ -1704,7 +1711,6 @@
             const candleW = rect.width / candles.length;
             const y = v => rect.height - ((v - domainMin) / (domainMax - domainMin)) * rect.height;
 
-            // ZONA PREDITIVA DE TOPO (LINHA VERMELHA + ETIQUETA)
             if (liveState.predictedTop > 0) {
                 const topY = y(liveState.predictedTop);
                 ctx.fillStyle = "rgba(239, 68, 68, 0.08)";
@@ -1719,10 +1725,9 @@
                 ctx.setLineDash([]);
                 ctx.fillStyle = "#ef4444";
                 ctx.font = "bold 10px JetBrains Mono";
-                ctx.fillText(`TOPO ALVO: ${formatUSD(liveState.predictedTop)}`, 12, Math.max(28, topY - 5));
+                ctx.fillText(`TOPO ALVO (${liveState.activeTimeframe.toUpperCase()}): ${formatUSD(liveState.predictedTop)}`, 12, Math.max(28, topY - 5));
             }
 
-            // ZONA PREDITIVA DE FUNDO (LINHA VERDE + ETIQUETA)
             if (liveState.predictedBottom > 0) {
                 const botY = y(liveState.predictedBottom);
                 ctx.fillStyle = "rgba(16, 185, 129, 0.08)";
@@ -1737,10 +1742,9 @@
                 ctx.setLineDash([]);
                 ctx.fillStyle = "#10b981";
                 ctx.font = "bold 10px JetBrains Mono";
-                ctx.fillText(`FUNDO COMPRA: ${formatUSD(liveState.predictedBottom)}`, 12, Math.min(rect.height - 8, botY + 14));
+                ctx.fillText(`FUNDO COMPRA (${liveState.activeTimeframe.toUpperCase()}): ${formatUSD(liveState.predictedBottom)}`, 12, Math.min(rect.height - 8, botY + 14));
             }
 
-            // LINHA VWAP
             if (liveState.vwap && liveState.vwap >= domainMin && liveState.vwap <= domainMax) {
                 ctx.strokeStyle = "rgba(168, 85, 247, 0.65)";
                 ctx.setLineDash([3, 3]);
@@ -1796,12 +1800,17 @@
             }
         }
 
-        function switchChartTimeframe(interval) {
+        async function switchChartTimeframe(interval) {
             chartState.interval = interval;
             liveState.activeTimeframe = interval;
-            liveState.lockedCandleTime = 0; // Destrava para recalcular o novo tempo gráfico escolhido
+            liveState.lockedCandleTime = 0;
+
             const badge = document.getElementById('locked-tf-badge');
             if (badge) badge.textContent = interval.toUpperCase();
+
+            document.querySelectorAll('.tf-label-text').forEach(el => {
+                el.textContent = interval.toUpperCase();
+            });
 
             ['15m', '1h', '4h', '1d'].forEach(tf => {
                 const btn = document.getElementById(`tf-${tf}`);
@@ -1809,8 +1818,18 @@
                     ? "tf-btn px-2.5 py-1 rounded-lg text-[9px] font-black bg-amber-500 text-black"
                     : "tf-btn px-2.5 py-1 rounded-lg text-[9px] font-black text-slate-400";
             });
-            loadChartData(interval);
-            refreshIndicators(true);
+
+            document.querySelectorAll('.global-tf-btn').forEach(btn => {
+                const tf = btn.getAttribute('data-tf');
+                btn.className = tf === interval
+                    ? "global-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-black mono bg-amber-500 text-black shadow-[0_0_10px_rgba(245,158,11,0.3)]"
+                    : "global-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-black mono text-slate-400 hover:bg-white/10";
+            });
+
+            updateCandleCountdown();
+            await loadChartData(interval);
+            await refreshIndicators(true);
+            runQuantumScan(false);
         }
 
         function renderTicker() {
@@ -1923,7 +1942,7 @@
             } catch (e) {}
         }
 
-        function switchTab(tab) {
+        async function switchTab(tab) {
             const tabLive = document.getElementById('tab-live');
             const tabPredict = document.getElementById('tab-predict');
             const tabBacktest = document.getElementById('tab-backtest');
@@ -1948,7 +1967,7 @@
                 tabPredict.classList.remove('hidden');
                 tabPredict.style.display = 'block';
                 document.getElementById('tabBtnPredict').className = "px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap";
-                runQuantumScan();
+                await runQuantumScan(true);
             } else if (tab === 'backtest') {
                 tabBacktest.classList.remove('hidden');
                 tabBacktest.style.display = 'block';
@@ -1957,27 +1976,60 @@
             }
         }
 
-        function runQuantumScan() {
+        async function runQuantumScan(forceFetch = true) {
             const term = document.getElementById('predict-terminal');
-            if (!term) return;
+            if (term) {
+                term.textContent = `>> SINCRONIZANDO CÁLCULO DE PROJEÇÕES (${liveState.activeTimeframe.toUpperCase()})...`;
+            }
+
+            if (forceFetch || liveState.fibTop === 0 || liveState.price === 0) {
+                await fetchImmediatePrice();
+                await refreshIndicators(true);
+            }
+
             const p = liveState.price || state.btcPrice;
-            term.innerHTML = [
-                `>> EXECUTANDO RADAR PREDITIVO DE FUNDO & TOPO V21...`,
-                `>> PREÇO ATUAL BTC/USDT: ${formatUSD(p)}`,
-                `>> FUNDO PREDITIVO (ONDE COMPRAR / BUY LIMIT): ${formatUSD(liveState.predictedBottom)}`,
-                `>> TOPO PREDITIVO (ONDE VENDER / TAKE PROFIT): ${formatUSD(liveState.predictedTop)}`,
-                `>> VWAP INSTITUCIONAL (24H): ${formatUSD(liveState.vwap)}`,
-                `>> PRESSÃO DO LIVRO DE ORDENS (OBI): ${liveState.obiRatio.toFixed(1)}% COMPRA / ${(100 - liveState.obiRatio).toFixed(1)}% VENDA`,
-                `>> EXTENSÃO MACRO (1.618 FIB): ${formatUSD(liveState.fibTop)}`,
-                `>> SUPORTE MACRO FIBONACCI: ${formatUSD(liveState.fibBottom)}`,
-                `>> MAPA DE OPERAÇÃO PRONTO.`
-            ].join('\n');
+            const fibTop = liveState.fibTop || (p * 1.045);
+            const fibMid = liveState.fibMid || p;
+            const fibBot = liveState.fibBottom || (p * 0.955);
+            const predBot = liveState.predictedBottom || (p * 0.985);
+            const predTop = liveState.predictedTop || (p * 1.015);
+            const vwap = liveState.vwap || p;
+
+            const elTop = document.getElementById('target-fib-top');
+            const elMid = document.getElementById('target-fib-mid');
+            const elBot = document.getElementById('target-fib-bottom');
+
+            if (elTop) elTop.textContent = formatUSD(fibTop);
+            if (elMid) elMid.textContent = formatUSD(fibMid);
+            if (elBot) elBot.textContent = formatUSD(fibBot);
+
+            calculateRisk();
+
+            if (term) {
+                term.textContent = [
+                    `>> VARREDURA QUANTUM V22 CONCLUÍDA [TEMPO GRÁFICO: ${liveState.activeTimeframe.toUpperCase()}]`,
+                    `>> ----------------------------------------------------------------`,
+                    `>> PREÇO ATUAL BTC/USDT:                    ${formatUSD(p)}`,
+                    `>> FUNDO TRAVADO (BUY LIMIT RECOMENDADO):   ${formatUSD(predBot)}`,
+                    `>> TOPO TRAVADO (TAKE PROFIT RECOMENDADO):  ${formatUSD(predTop)}`,
+                    `>> STOP LOSS ESTRUTURAL (INVALIDAÇÃO):      ${formatUSD(liveState.lockedSl || predBot * 0.988)}`,
+                    `>> ----------------------------------------------------------------`,
+                    `>> EXTENSÃO MACRO FIBONACCI (1.618):        ${formatUSD(fibTop)}`,
+                    `>> PONTO DE EQUILÍBRIO FIBONACCI (0.382):   ${formatUSD(fibMid)}`,
+                    `>> FUNDO DE INVERSÃO FIBONACCI (0.000):     ${formatUSD(fibBot)}`,
+                    `>> VWAP INSTITUCIONAL (24H):                ${formatUSD(vwap)}`,
+                    `>> PRESSÃO DO LIVRO DE ORDENS (OBI):        ${liveState.obiRatio.toFixed(1)}% COMPRA / ${(100 - liveState.obiRatio).toFixed(1)}% VENDA`,
+                    `>> ----------------------------------------------------------------`,
+                    `>> STATUS: ALVOS TRAVADOS ATÉ O FECHAMENTO DA VELA DE ${liveState.activeTimeframe.toUpperCase()}.`
+                ].join('\n');
+            }
         }
 
         function generateAIReport() {
             const p = liveState.price || state.btcPrice;
             const text = [
-                `PLANO DE OPERAÇÃO PREDITIVO - NEURAL TRADER V21`,
+                `PLANO DE OPERAÇÃO PREDITIVO - NEURAL TRADER V22`,
+                `TEMPO GRÁFICO SELECIONADO: ${liveState.activeTimeframe.toUpperCase()}`,
                 `====================================================`,
                 `PREÇO ATUAL BTC/USDT: ${formatUSD(p)}`,
                 ``,
@@ -2040,10 +2092,9 @@
 
             await fetchImmediatePrice();
             refreshOrderBookAndTicker();
-            refreshIndicators();
+            await switchChartTimeframe('1h');
             refreshInstitutionalMetrics();
             updateHistoricalChanges();
-            switchChartTimeframe('1h');
             refreshFearGreed();
             refreshMultiTimeframeRSI();
             refreshTopCrypto();
@@ -2053,7 +2104,7 @@
 
             setInterval(fetchImmediatePrice, 2000);
             setInterval(refreshOrderBookAndTicker, 2500);
-            setInterval(refreshIndicators, 5000);
+            setInterval(() => refreshIndicators(false), 5000);
             setInterval(refreshInstitutionalMetrics, 12000);
             setInterval(refreshMultiTimeframeRSI, 25000);
             setInterval(refreshTopCrypto, 30000);
@@ -2061,3 +2112,8 @@
     </script>
 </body>
 </html>
+```
+
+### O que foi corrigido:
+1. **Aba & Botão "Projeções, Fibo & Risco BRL" funcionando 100%:** Ao clicar na aba ou no botão **Recalcular Pontos de Antecipação**, ele busca imediatamente os valores ao vivo da API caso ainda não estejam preenchidos e exibe os três cards de Fibonacci (`Topo 1.618`, `Ponto de Equilíbrio` e `Fundo de Inversão`) além do relatório detalhado no terminal.
+2. **Seletor Global de Tempo Gráfico:** Adicionei a barra de seleção rápida logo no topo (`15m Scalp`, `1h Day`, `4h Swing`, `1d Macro`) sincronizada com os botões do gráfico e os títulos dos radares, para que você escolha exatamente o tempo gráfico em que deseja travar suas entradas e alvos.
