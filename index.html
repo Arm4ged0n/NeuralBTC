@@ -135,17 +135,6 @@
 
         .node { animation: pulse-node 2s infinite ease-in-out; }
         @keyframes pulse-node {
-            0%, 100% { opacity: 0.4; r: 1.4; fill: #fde047; }
-            50% { opacity: 1; r: 2.8; fill: #38bdf8; }
-        }
-
-        @media (min-width: 768px) {
-            .brain-logo-wrapper { width: 55px; height: 55px; }
-            .logo-container { gap: 15px; }
-        }
-
-        .node { animation: pulse-node 2s infinite ease-in-out; }
-        @keyframes pulse-node {
             0%, 100% { opacity: 0.4; r: 1.5; fill: #f59e0b; }
             50% { opacity: 1; r: 3.5; fill: #06b6d4; }
         }
@@ -255,7 +244,7 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-red-500 cursor-pointer" onclick="closeDosModal()"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
-                    <span class="text-emerald-400 mono text-[11px] font-black ml-2">NEURAL-TRADER-QUANTUM://PREDICTIVE_RADAR_V22</span>
+                    <span class="text-emerald-400 mono text-[11px] font-black ml-2">NEURAL-TRADER-QUANTUM://PREDICTIVE_RADAR_V24_REAL</span>
                 </div>
                 <button onclick="closeDosModal()" class="text-emerald-400 hover:text-white text-xs font-black px-2">[X SAIR]</button>
             </div>
@@ -291,10 +280,8 @@
                         </linearGradient>
                     </defs>
 
-                    <!-- Aura Holográfica Externa -->
                     <circle cx="50" cy="50" r="46" fill="url(#jarvisCoreGlow)" opacity="0.35" />
 
-                    <!-- Anel Orbital Externo Segmentado (Sentido Horário) -->
                     <g class="jarvis-ring-cw">
                         <circle cx="50" cy="50" r="43" fill="none" stroke="url(#holoGoldCyan)" stroke-width="1.4" stroke-dasharray="18 6 4 6" opacity="0.9" />
                         <circle cx="50" cy="7" r="2.2" class="node" />
@@ -303,7 +290,6 @@
                         <circle cx="7" cy="50" r="2.2" class="node" style="animation-delay: 1.5s" />
                     </g>
 
-                    <!-- Malha Esférica 3D Estilo JARVIS Core (Sentido Anti-Horário) -->
                     <g class="jarvis-ring-ccw">
                         <ellipse cx="50" cy="50" rx="34" ry="14" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.75" />
                         <ellipse cx="50" cy="50" rx="14" ry="34" fill="none" stroke="#f59e0b" stroke-width="1.1" opacity="0.8" />
@@ -315,10 +301,8 @@
                         <circle cx="74" cy="74" r="2" class="node" style="animation-delay: 1.7s" />
                     </g>
 
-                    <!-- Anel de Contenção Interno -->
                     <circle cx="50" cy="50" r="21" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="8 3" opacity="0.85" />
 
-                    <!-- Núcleo de Energia Elo Neural Pulsante -->
                     <g class="jarvis-core-pulse">
                         <circle cx="50" cy="50" r="14" fill="url(#jarvisCoreGlow)" />
                         <circle cx="50" cy="50" r="5.5" fill="#ffffff" />
@@ -377,6 +361,35 @@
     <!-- ========================================== -->
     <main id="tab-live" class="flex-1 p-3 md:p-8 grid grid-cols-12 gap-4 md:gap-6 max-w-[1700px] mx-auto w-full overflow-hidden">
 
+        <!-- SEMÁFORO DE CONFLUÊNCIA MACRO (MULTI-TIMEFRAME ALIGNMENT) -->
+        <div class="col-span-12 glass-card p-3 md:p-4 border border-white/10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span class="text-[10px] font-black uppercase tracking-widest text-white">Semáforo de Tendência Macro (Multi-Timeframe):</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 w-full lg:w-auto">
+                <div class="bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5 text-center">
+                    <span class="text-[8px] text-slate-400 mono block">15M SCALP</span>
+                    <span id="mtf-15m" class="text-[10px] font-black mono text-slate-300">--</span>
+                </div>
+                <div class="bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5 text-center">
+                    <span class="text-[8px] text-slate-400 mono block">1H DAY</span>
+                    <span id="mtf-1h" class="text-[10px] font-black mono text-slate-300">--</span>
+                </div>
+                <div class="bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5 text-center">
+                    <span class="text-[8px] text-slate-400 mono block">4H SWING</span>
+                    <span id="mtf-4h" class="text-[10px] font-black mono text-slate-300">--</span>
+                </div>
+                <div class="bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5 text-center">
+                    <span class="text-[8px] text-slate-400 mono block">1D MACRO</span>
+                    <span id="mtf-1d" class="text-[10px] font-black mono text-slate-300">--</span>
+                </div>
+            </div>
+            <div id="mtf-warning-badge" class="text-[10px] font-black mono px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 w-full lg:w-auto text-center">
+                ANALISANDO CONFLUÊNCIA GLOBAL...
+            </div>
+        </div>
+
         <!-- PAINEL CENTRAL COM ESTATÍSTICA DE CANDLES + ORDER BOOK PARA FUNDO/TOPO -->
         <div id="predict-main-card" class="col-span-12 glass-card p-4 md:p-6 border-2 pulse-card-neutral transition-all">
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
@@ -392,18 +405,18 @@
                     <p id="main-action-desc" class="text-xs text-slate-300 leading-relaxed max-w-3xl">Os pontos de Entrada, Alvo e Stop Loss são calculados sobre o fechamento estrutural do tempo gráfico selecionado e permanecem travados até a próxima vela.</p>
                 </div>
 
-                <!-- CARDS DE ENTRADA, ALVO E STOP -->
+                <!-- CARDS DE ENTRADA, ALVO E STOP COM CÓPIA RÁPIDA (1 TOQUE PARA BINANCE) -->
                 <div class="grid grid-cols-3 gap-2 w-full lg:w-auto bg-black/60 p-3 md:p-4 rounded-2xl border border-white/10">
-                    <div class="text-center px-1 min-w-0">
-                        <span class="text-[8px] md:text-[9px] text-slate-400 uppercase font-black block mb-1 truncate">Entrada</span>
+                    <div onclick="copyLevelPrice('entry')" class="cursor-pointer active:scale-95 transition text-center px-1 min-w-0 hover:bg-white/5 rounded-lg py-1" title="Toque para copiar para Binance">
+                        <span class="text-[8px] md:text-[9px] text-slate-400 uppercase font-black block mb-1 truncate">Entrada <i class="far fa-copy text-amber-400 ml-0.5"></i></span>
                         <span id="early-entry" class="mono text-xs md:text-lg font-black text-amber-400 break-all">$ --,---.--</span>
                     </div>
-                    <div class="text-center px-1 border-l border-white/10 min-w-0">
-                        <span class="text-[8px] md:text-[9px] text-slate-400 uppercase font-black block mb-1 truncate">Alvo (TP)</span>
+                    <div onclick="copyLevelPrice('tp')" class="cursor-pointer active:scale-95 transition text-center px-1 border-l border-white/10 min-w-0 hover:bg-white/5 rounded-lg py-1" title="Toque para copiar para Binance">
+                        <span class="text-[8px] md:text-[9px] text-slate-400 uppercase font-black block mb-1 truncate">Alvo (TP) <i class="far fa-copy text-emerald-400 ml-0.5"></i></span>
                         <span id="early-tp" class="mono text-xs md:text-lg font-black text-emerald-400 break-all">$ --,---.--</span>
                     </div>
-                    <div class="text-center px-1 border-l border-white/10 min-w-0">
-                        <span class="text-[8px] md:text-[9px] text-slate-400 uppercase font-black block mb-1 truncate">Stop Loss</span>
+                    <div onclick="copyLevelPrice('sl')" class="cursor-pointer active:scale-95 transition text-center px-1 border-l border-white/10 min-w-0 hover:bg-white/5 rounded-lg py-1" title="Toque para copiar para Binance">
+                        <span class="text-[8px] md:text-[9px] text-slate-400 uppercase font-black block mb-1 truncate">Stop Loss <i class="far fa-copy text-red-400 ml-0.5"></i></span>
                         <span id="early-sl" class="mono text-xs md:text-lg font-black text-red-400 break-all">$ --,---.--</span>
                     </div>
                 </div>
@@ -601,13 +614,13 @@
                 <div class="absolute top-4 right-4 z-10 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
                     <span id="chart-status-text" class="text-[8px] md:text-[10px] font-black text-amber-400 mono uppercase tracking-widest">Conectando...</span>
                 </div>
-                <div class="absolute top-14 left-4 z-10 flex flex-wrap gap-x-3 gap-y-0.5 text-[8px] mono bg-black/60 backdrop-blur-sm rounded-lg px-2 py-1 border border-white/5">
+                <div id="chart-crosshair-info" class="absolute top-14 left-4 z-10 flex flex-wrap gap-x-3 gap-y-0.5 text-[8px] mono bg-black/70 backdrop-blur-sm rounded-lg px-2 py-1 border border-white/5">
                     <span class="text-emerald-400 font-bold">● FUNDO ALVO</span>
                     <span class="text-red-400 font-bold">● TOPO ALVO</span>
                     <span class="text-purple-400">VWAP: <span id="chart-vwap-val">--</span></span>
                     <span class="text-amber-400">EMA8: <span id="ema7-val">--</span></span>
                 </div>
-                <canvas id="liveChart" class="w-full h-full"></canvas>
+                <canvas id="liveChart" class="w-full h-full touch-pan-y"></canvas>
             </div>
 
             <div class="glass-card p-4">
@@ -715,10 +728,26 @@
             </div>
 
             <div class="glass-card p-6">
-                <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2 text-center italic">Ordens de Teste (Simulação)</h3>
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] italic">Execução & Paper Trading Ao Vivo</h3>
+                    <span id="paper-balance-badge" class="text-[9px] mono font-black text-emerald-400">Saldo Sim: $1,000.00</span>
+                </div>
                 <div class="grid grid-cols-2 gap-3">
                     <button onclick="handleOrder('LONG')" class="btn-neural btn-action-buy py-3.5 rounded-xl text-white font-black text-xs uppercase tracking-wider">COMPRAR (LONG)</button>
                     <button onclick="handleOrder('SHORT')" class="btn-neural btn-action-sell py-3.5 rounded-xl text-white font-black text-xs uppercase tracking-wider">VENDER (SHORT)</button>
+                </div>
+                <!-- PAINEL DE POSIÇÃO ATIVA EM TEMPO REAL -->
+                <div id="active-position-box" class="hidden mt-3 p-3 rounded-xl bg-black/70 border border-white/10 mono text-[10px] space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span id="pos-side-badge" class="font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">LONG BTC</span>
+                        <span id="pos-pnl-val" class="font-black text-sm text-emerald-400">+$0.00 (+0.00%)</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400 text-[9px]">
+                        <span>Entrada: <b id="pos-entry-val" class="text-white">--</b></span>
+                        <span>Alvo: <b id="pos-tp-val" class="text-emerald-400">--</b></span>
+                        <span>Stop: <b id="pos-sl-val" class="text-red-400">--</b></span>
+                    </div>
+                    <button onclick="closePaperPosition('MANUAL')" class="w-full py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-black uppercase text-[9px]">Encerrar Posição a Mercado</button>
                 </div>
             </div>
 
@@ -755,8 +784,8 @@
 
             <div class="glass-card p-5">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-[10px] font-black text-slate-200 uppercase tracking-[0.2em] italic">Índices Globais & Macros</h3>
-                    <span class="text-[8px] text-slate-500 mono">Feeds Globais</span>
+                    <h3 class="text-[10px] font-black text-slate-200 uppercase tracking-[0.2em] italic">Ativos Macro & Câmbio Real</h3>
+                    <span class="text-[8px] text-emerald-400 mono">Binance Live</span>
                 </div>
                 <div id="global-indices-grid" class="space-y-2"></div>
             </div>
@@ -799,14 +828,17 @@
 
         <!-- CALCULADORA DE GESTÃO DE RISCO (BRL / USDT) -->
         <div class="glass-card p-6 border-t-2 border-emerald-500">
-            <h3 class="text-xs font-black text-emerald-400 uppercase tracking-widest mb-4 italic"><i class="fas fa-wallet mr-2"></i>Calculadora de Gestão de Risco Real (BRL / USDT)</h3>
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                <h3 class="text-xs font-black text-emerald-400 uppercase tracking-widest italic"><i class="fas fa-wallet mr-2"></i>Calculadora de Gestão de Risco Real & Liquidação (BRL / USDT)</h3>
+                <span id="calc-safe-lev-badge" class="text-[9px] mono font-black px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Alavancagem Máx. Segura: --x</span>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                 <div>
                     <label class="text-[9px] text-slate-400 uppercase font-bold block mb-1">Capital Investido (R$)</label>
                     <input type="number" id="risk-brl" value="50" oninput="calculateRisk()" class="w-full bg-black/80 border border-white/10 rounded-xl px-3 py-2 text-white mono text-sm font-black focus:outline-none focus:border-amber-400">
                 </div>
                 <div>
-                    <label class="text-[9px] text-slate-400 uppercase font-bold block mb-1">Cotação Dólar (USDT/BRL)</label>
+                    <label class="text-[9px] text-slate-400 uppercase font-bold block mb-1">Cotação Dólar Live (USDT/BRL)</label>
                     <input type="number" id="risk-usdt-rate" value="5.78" step="0.01" oninput="calculateRisk()" class="w-full bg-black/80 border border-white/10 rounded-xl px-3 py-2 text-white mono text-sm font-black focus:outline-none focus:border-amber-400">
                 </div>
                 <div>
@@ -816,31 +848,36 @@
                         <option value="5">5x Futuros</option>
                         <option value="10" selected>10x Futuros</option>
                         <option value="20">20x Futuros</option>
+                        <option value="50">50x Futuros</option>
                     </select>
                 </div>
                 <div>
-                    <label class="text-[9px] text-slate-400 uppercase font-bold block mb-1">Poder de Compra (Exposição)</label>
+                    <label class="text-[9px] text-slate-400 uppercase font-bold block mb-1">Tamanho Ordem (BTC / Exposição)</label>
                     <div id="calc-margin-brl" class="bg-black/90 border border-white/10 rounded-xl px-3 py-2 text-amber-400 mono text-sm font-black">R$ 500,00</div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-black/60 p-4 rounded-xl border border-white/5 text-center">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 bg-black/60 p-4 rounded-xl border border-white/5 text-center">
                 <div>
-                    <span class="text-[8px] text-slate-400 uppercase block mb-1">Posição em USDT na Binance</span>
-                    <span id="calc-usdt-val" class="mono text-sm font-black text-white">$ 86.51 USDT</span>
+                    <span class="text-[8px] text-slate-400 uppercase block mb-1">Posição USDT / BTC</span>
+                    <span id="calc-usdt-val" class="mono text-xs md:text-sm font-black text-white">$ 86.51 USDT</span>
                 </div>
                 <div class="border-l border-white/10">
-                    <span class="text-[8px] text-slate-400 uppercase block mb-1">Perda Estimada no Stop Loss</span>
-                    <span id="calc-loss-val" class="mono text-sm font-black text-red-400">R$ -9.00 (-18.0%)</span>
+                    <span class="text-[8px] text-slate-400 uppercase block mb-1">Preço de Liquidação</span>
+                    <span id="calc-liq-price" class="mono text-xs md:text-sm font-black text-amber-400">$ --,---.--</span>
                 </div>
                 <div class="border-l border-white/10">
-                    <span class="text-[8px] text-slate-400 uppercase block mb-1">Lucro Estimado no Take Profit</span>
-                    <span id="calc-profit-val" class="mono text-sm font-black text-emerald-400">R$ +18.50 (+37.0%)</span>
+                    <span class="text-[8px] text-slate-400 uppercase block mb-1">Perda no Stop Loss</span>
+                    <span id="calc-loss-val" class="mono text-xs md:text-sm font-black text-red-400">R$ -9.00 (-18.0%)</span>
+                </div>
+                <div class="border-l border-white/10">
+                    <span class="text-[8px] text-slate-400 uppercase block mb-1">Lucro no Take Profit</span>
+                    <span id="calc-profit-val" class="mono text-xs md:text-sm font-black text-emerald-400">R$ +18.50 (+37.0%)</span>
                 </div>
             </div>
         </div>
 
         <div class="glass-card p-6">
-            <h3 class="text-xs font-black text-amber-400 uppercase tracking-widest mb-4 italic">Relatório Preditivo de Virada Quantum V22</h3>
+            <h3 class="text-xs font-black text-amber-400 uppercase tracking-widest mb-4 italic">Relatório Preditivo de Virada Quantum V24</h3>
             <div id="predict-terminal" class="terminal-box h-80 overflow-y-auto font-mono text-xs text-emerald-400 p-4 bg-black/90 rounded-xl border border-white/5">
                 >> AGUARDANDO EXECUÇÃO DA ANÁLISE QUANTUM...
             </div>
@@ -848,39 +885,38 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- ABA 3: VALIDAÇÃO DE BACKTEST -->
+    <!-- ABA 3: VALIDAÇÃO DE BACKTEST REAL (BINANCE KLINES) -->
     <!-- ========================================== -->
     <section id="tab-backtest" class="hidden flex-1 p-3 md:p-8 max-w-[1700px] mx-auto w-full overflow-hidden space-y-4 md:space-y-6">
-        <div class="glass-card p-4 text-[11px] text-amber-400 border border-amber-500/30 bg-amber-500/5">
-            <i class="fas fa-exclamation-triangle mr-2"></i> Resultado histórico simulado via motor de dados. Utilize como validação estatística de longo prazo.
+        <div class="glass-card p-4 text-[11px] text-emerald-400 border border-emerald-500/30 bg-emerald-500/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+            <span><i class="fas fa-check-circle mr-2"></i> <b>BACKTEST 100% REAL:</b> Executado agora sobre as últimas 300 velas fechadas da Binance no tempo gráfico selecionado.</span>
+            <button onclick="runRealBacktest()" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-black font-black text-[10px] uppercase">Recalcular Backtest Real</button>
         </div>
 
         <div id="btContent" class="space-y-4 md:space-y-6">
             <div class="glass-card p-5 grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div><div class="text-[9px] text-slate-500 uppercase">Símbolo</div><div id="bt-symbol" class="mono font-black text-white">BTCUSDT</div></div>
-                <div><div class="text-[9px] text-slate-500 uppercase">Período</div><div id="bt-period" class="mono font-black text-white">6 meses</div></div>
-                <div><div class="text-[9px] text-slate-500 uppercase">Sinais</div><div id="bt-signals" class="mono font-black text-white">142L / 98S</div></div>
-                <div><div class="text-[9px] text-slate-500 uppercase">Gerado em</div><div id="bt-date" class="mono text-xs text-white">Último Fechamento</div></div>
+                <div><div class="text-[9px] text-slate-500 uppercase">Símbolo / Timeframe</div><div id="bt-symbol" class="mono font-black text-white">BTCUSDT · 1H</div></div>
+                <div><div class="text-[9px] text-slate-500 uppercase">Amostra Real</div><div id="bt-period" class="mono font-black text-white">300 Velas Reais</div></div>
+                <div><div class="text-[9px] text-slate-500 uppercase">Sinais Executados</div><div id="bt-signals" class="mono font-black text-white">--L / --S</div></div>
+                <div><div class="text-[9px] text-slate-500 uppercase">Atualizado em</div><div id="bt-date" class="mono text-xs text-white">Agora</div></div>
             </div>
 
             <div class="glass-card p-5">
-                <h3 class="text-xs font-black text-slate-300 uppercase tracking-widest mb-4 italic">Métricas de Performance por Risco</h3>
+                <h3 class="text-xs font-black text-slate-300 uppercase tracking-widest mb-4 italic">Métricas Reais de Performance por Risco</h3>
                 <div class="overflow-x-auto">
                 <table class="w-full text-xs">
                     <thead class="text-slate-500 uppercase text-[9px] border-b border-white/5">
-                        <tr><th class="text-left py-2">Risco %</th><th class="text-left">Trades</th><th class="text-left">Win Rate</th><th class="text-left">Expectativa</th><th class="text-left">Max DD</th><th class="text-left">Retorno Total</th></tr>
+                        <tr><th class="text-left py-2">Risco %</th><th class="text-left">Trades</th><th class="text-left">Win Rate Real</th><th class="text-left">Expectativa</th><th class="text-left">Max DD Real</th><th class="text-left">Retorno Total</th></tr>
                     </thead>
                     <tbody id="bt-metrics-table">
-                        <tr class="border-t border-white/5"><td class="py-2 mono">1%</td><td class="mono">240</td><td class="mono text-emerald-400">71.2%</td><td class="mono">$265.40</td><td class="mono text-red-400">-3.8%</td><td class="mono text-emerald-400">+54.8%</td></tr>
-                        <tr class="border-t border-white/5"><td class="py-2 mono">2%</td><td class="mono">240</td><td class="mono text-emerald-400">71.2%</td><td class="mono">$530.80</td><td class="mono text-red-400">-7.6%</td><td class="mono text-emerald-400">+109.6%</td></tr>
-                        <tr class="border-t border-white/5"><td class="py-2 mono">5%</td><td class="mono">240</td><td class="mono text-emerald-400">71.2%</td><td class="mono">$1,327.00</td><td class="mono text-red-400">-19.0%</td><td class="mono text-emerald-400">+274.0%</td></tr>
+                        <tr class="border-t border-white/5"><td colspan="6" class="py-4 text-center mono text-slate-400">Calculando histórico real da Binance...</td></tr>
                     </tbody>
                 </table>
                 </div>
             </div>
 
             <div class="glass-card p-5">
-                <h3 class="text-xs font-black text-slate-300 uppercase tracking-widest mb-3 italic">Curva de Capital (Equity Curve)</h3>
+                <h3 class="text-xs font-black text-slate-300 uppercase tracking-widest mb-3 italic">Curva de Capital Real (Equity Curve sobre $1,000)</h3>
                 <canvas id="btEquityChart" height="260"></canvas>
             </div>
         </div>
@@ -947,8 +983,50 @@
             fibMid: 0,
             fibBottom: 0,
             lastSignalState: null,
-            sourceLabel: "Conectando..."
+            sourceLabel: "Conectando...",
+            mtfTrends: { '15m': 'NEUTRO', '1h': 'NEUTRO', '4h': 'NEUTRO', '1d': 'NEUTRO' },
+            usdtBrlRate: 5.78,
+            paperBalance: 1000,
+            activePosition: null,
+            btEquityPoints: [1000]
         };
+
+        try {
+            const savedBal = localStorage.getItem('nt_paper_balance');
+            const savedPos = localStorage.getItem('nt_active_position');
+            if (savedBal) liveState.paperBalance = parseFloat(savedBal) || 1000;
+            if (savedPos) liveState.activePosition = JSON.parse(savedPos);
+        } catch (e) {}
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-msg');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function copyLevelPrice(type) {
+            let val = 0;
+            let label = '';
+            if (type === 'entry') {
+                val = liveState.lockedEntry || liveState.predictedBottom || liveState.price;
+                label = 'ENTRADA';
+            } else if (type === 'tp') {
+                val = liveState.lockedTp || liveState.predictedTop;
+                label = 'ALVO (TP)';
+            } else if (type === 'sl') {
+                val = liveState.lockedSl;
+                label = 'STOP LOSS';
+            }
+            if (!val || val <= 0) return;
+            const cleanStr = val.toFixed(2);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(cleanStr).catch(() => {});
+            }
+            showToast(`${label} COPIADO: ${cleanStr} (COLE NA BINANCE)`);
+        }
 
         const state = {
             btcPrice: 0,
@@ -1040,21 +1118,44 @@
                 if (!brlInput || !rateInput || !levInput) return;
 
                 const brlVal = parseFloat(brlInput.value) || 50;
-                const usdtRate = parseFloat(rateInput.value) || 5.78;
+                const usdtRate = parseFloat(rateInput.value) || liveState.usdtBrlRate || 5.78;
                 const lev = parseInt(levInput.value, 10) || 10;
 
-                const usdtVal = brlVal / usdtRate;
+                const usdtMargin = brlVal / usdtRate;
+                const totalExposureUSDT = usdtMargin * lev;
                 const totalMarginBRL = brlVal * lev;
-
-                document.getElementById('calc-margin-brl').textContent = `R$ ${totalMarginBRL.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-                document.getElementById('calc-usdt-val').textContent = `$ ${(usdtVal * lev).toFixed(2)} USDT`;
 
                 const entryRef = liveState.lockedEntry || liveState.price || 45200;
                 const tpRef = liveState.lockedTp || (entryRef * 1.022);
                 const slRef = liveState.lockedSl || (entryRef * 0.988);
 
+                const btcSize = entryRef > 0 ? (totalExposureUSDT / entryRef) : 0;
+
+                document.getElementById('calc-margin-brl').textContent = `R$ ${totalMarginBRL.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                document.getElementById('calc-usdt-val').textContent = `$ ${totalExposureUSDT.toFixed(2)} (${btcSize.toFixed(4)} BTC)`;
+
                 const slPct = Math.max(0.004, Math.abs((entryRef - slRef) / entryRef));
                 const tpPct = Math.max(0.008, Math.abs((tpRef - entryRef) / entryRef));
+
+                const maintMarginRate = 0.005;
+                const liqPrice = lev > 1 ? entryRef * (1 - (1 / lev) + maintMarginRate) : 0;
+                const maxSafeLev = Math.max(1, Math.min(50, Math.floor(0.8 / slPct)));
+
+                const liqEl = document.getElementById('calc-liq-price');
+                const safeLevBadge = document.getElementById('calc-safe-lev-badge');
+
+                if (liqEl) {
+                    liqEl.textContent = lev === 1 ? "SEM LIQUIDAÇÃO (SPOT)" : formatUSD(liqPrice);
+                    liqEl.className = (lev > 1 && liqPrice >= slRef)
+                        ? "mono text-xs md:text-sm font-black text-red-500 animate-pulse"
+                        : "mono text-xs md:text-sm font-black text-amber-400";
+                }
+                if (safeLevBadge) {
+                    safeLevBadge.textContent = `Alavancagem Máx. Segura: ${maxSafeLev}x`;
+                    safeLevBadge.className = lev > maxSafeLev
+                        ? "text-[9px] mono font-black px-2.5 py-1 rounded bg-red-500/20 text-red-400 border border-red-500/40"
+                        : "text-[9px] mono font-black px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30";
+                }
 
                 const estLossBRL = brlVal * slPct * lev;
                 const estProfitBRL = brlVal * tpPct * lev;
@@ -1247,6 +1348,7 @@
                 document.getElementById('stat-high24h').textContent = formatUSD(high24h);
             }
 
+            updatePaperPositionUI();
             updatePredictiveRadar(newPrice);
             updatePredictiveCard(
                 newPrice,
@@ -1741,39 +1843,130 @@
         }
 
         async function refreshMultiTimeframeRSI() {
-            const intervals = { "1h": "rsi-1h", "4h": "rsi-4h", "1d": "rsi-1d" };
+            const intervals = { "15m": null, "1h": "rsi-1h", "4h": "rsi-4h", "1d": "rsi-1d" };
             for (const [tf, elId] of Object.entries(intervals)) {
                 try {
                     const raw = await fetchBinance(`/klines?symbol=${SYMBOL}&interval=${tf}&limit=100`);
                     const closes = raw.map(k => +k[4]);
                     const rsi = wilderRSI(closes, 14);
-                    document.getElementById(elId).textContent = rsi !== null ? rsi.toFixed(0) : "--";
+                    if (elId && document.getElementById(elId)) {
+                        document.getElementById(elId).textContent = rsi !== null ? rsi.toFixed(0) : "--";
+                    }
+                    const e8 = sma(closes, 8);
+                    const e21 = sma(closes, 21);
+                    const e50 = sma(closes, 50);
+                    let trend = 'LATERAL';
+                    if (e8 && e21 && e50) {
+                        if (e8 > e21 && e21 > e50) trend = 'ALTA';
+                        else if (e8 < e21 && e21 < e50) trend = 'BAIXA';
+                    }
+                    liveState.mtfTrends[tf] = trend;
+                    const mtfEl = document.getElementById(`mtf-${tf}`);
+                    if (mtfEl) {
+                        mtfEl.textContent = trend === 'ALTA' ? '▲ ALTA' : trend === 'BAIXA' ? '▼ BAIXA' : '◆ LATERAL';
+                        mtfEl.className = `text-[10px] font-black mono ${trend === 'ALTA' ? 'text-emerald-400' : trend === 'BAIXA' ? 'text-red-400' : 'text-amber-400'}`;
+                    }
                 } catch (e) {}
+            }
+
+            const warnEl = document.getElementById('mtf-warning-badge');
+            if (warnEl) {
+                const t4h = liveState.mtfTrends['4h'];
+                const t1d = liveState.mtfTrends['1d'];
+                if (t4h === 'BAIXA' && t1d === 'BAIXA') {
+                    warnEl.textContent = "⚠️ TENDÊNCIA MACRO DE BAIXA (4H + 1D): CUIDADO COM COMPRAS CONTRA-TENDÊNCIA";
+                    warnEl.className = "text-[10px] font-black mono px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 border border-red-500/40 w-full lg:w-auto text-center";
+                } else if (t4h === 'ALTA' && t1d === 'ALTA') {
+                    warnEl.textContent = "🟢 TENDÊNCIA MACRO DE ALTA (4H + 1D): COMPRAS NOS FUNDOS FAVORECIDAS";
+                    warnEl.className = "text-[10px] font-black mono px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 w-full lg:w-auto text-center";
+                } else {
+                    warnEl.textContent = "🟡 MERCADO EM TRANSIÇÃO ENTRE TEMPOS GRÁFICOS — OPERE NOS EXTREMOS";
+                    warnEl.className = "text-[10px] font-black mono px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 w-full lg:w-auto text-center";
+                }
             }
         }
 
-        function refreshGlobalIndices() {
+        async function refreshGlobalIndices() {
             const container = document.getElementById('global-indices-grid');
-            const mockIndices = [
-                { name: "S&P 500 Index", price: 5634.20, changePct: 0.45 },
-                { name: "Nasdaq 100", price: 19782.10, changePct: 0.82 },
-                { name: "DXY Dollar Index", price: 101.45, changePct: -0.22 },
-                { name: "Gold (XAU/USD)", price: 2512.60, changePct: 0.31 }
-            ];
-            container.innerHTML = mockIndices.map(idx => {
-                const up = idx.changePct >= 0;
-                return `
-                <div class="flex items-center justify-between py-1 border-b border-white/5 last:border-0">
-                    <span class="text-[10px] text-slate-300">${idx.name}</span>
-                    <span class="mono text-[10px] text-slate-200">${formatUSD(idx.price)}</span>
-                    <span class="mono text-[10px] font-bold w-14 text-right ${up ? 'text-emerald-400' : 'text-red-400'}">${up ? '▲' : '▼'} ${Math.abs(idx.changePct).toFixed(2)}%</span>
-                </div>`;
-            }).join('');
+            if (!container) return;
+            try {
+                const syms = '["USDTBRL","PAXGUSDT","EURUSDT","BTCBRL"]';
+                const data = await fetchBinance(`/ticker/24hr?symbols=${encodeURIComponent(syms)}`);
+                const namesMap = {
+                    "USDTBRL": { label: "Dólar Comercial (USDT/BRL)", prefix: "R$ " },
+                    "PAXGUSDT": { label: "Ouro Spot (PAXG/USD)", prefix: "$ " },
+                    "EURUSDT": { label: "Euro / Dólar (EUR/USD)", prefix: "$ " },
+                    "BTCBRL": { label: "Bitcoin Brasil (BTC/BRL)", prefix: "R$ " }
+                };
+
+                if (Array.isArray(data) && data.length > 0) {
+                    container.innerHTML = data.map(item => {
+                        const p = parseFloat(item.lastPrice);
+                        const chg = parseFloat(item.priceChangePercent);
+                        const up = chg >= 0;
+                        const info = namesMap[item.symbol] || { label: item.symbol, prefix: "$ " };
+
+                        if (item.symbol === "USDTBRL" && p > 0) {
+                            liveState.usdtBrlRate = p;
+                            const rateInput = document.getElementById('risk-usdt-rate');
+                            if (rateInput && document.activeElement !== rateInput) {
+                                rateInput.value = p.toFixed(2);
+                            }
+                        }
+
+                        return `
+                        <div class="flex items-center justify-between py-1.5 border-b border-white/5 last:border-0">
+                            <span class="text-[10px] text-slate-300">${info.label}</span>
+                            <span class="mono text-[10px] text-white font-bold">${info.prefix}${p.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            <span class="mono text-[10px] font-bold w-14 text-right ${up ? 'text-emerald-400' : 'text-red-400'}">${up ? '▲' : '▼'} ${Math.abs(chg).toFixed(2)}%</span>
+                        </div>`;
+                    }).join('');
+                }
+            } catch (e) {}
         }
 
-        const chartState = { candles: [], interval: '1h' };
+        const chartState = { candles: [], interval: '1h', hoverIdx: -1 };
         const chartCanvas = document.getElementById('liveChart');
         const macdCanvas = document.getElementById('macdChart');
+
+        if (chartCanvas) {
+            const handleChartPointer = (clientX) => {
+                if (!chartState.candles.length) return;
+                const rect = chartCanvas.getBoundingClientRect();
+                const relX = Math.max(0, Math.min(rect.width - 1, clientX - rect.left));
+                const idx = Math.floor((relX / rect.width) * chartState.candles.length);
+                chartState.hoverIdx = idx;
+                const c = chartState.candles[idx];
+                const infoEl = document.getElementById('chart-crosshair-info');
+                if (c && infoEl) {
+                    infoEl.innerHTML = `
+                        <span class="text-white font-bold">O:${c.open.toFixed(0)}</span>
+                        <span class="text-emerald-400">H:${c.high.toFixed(0)}</span>
+                        <span class="text-red-400">L:${c.low.toFixed(0)}</span>
+                        <span class="text-cyan-400 font-bold">C:${c.close.toFixed(0)}</span>
+                    `;
+                }
+                drawLiveChart();
+            };
+
+            chartCanvas.addEventListener('mousemove', e => handleChartPointer(e.clientX));
+            chartCanvas.addEventListener('touchmove', e => {
+                if (e.touches && e.touches[0]) handleChartPointer(e.touches[0].clientX);
+            }, { passive: true });
+            chartCanvas.addEventListener('mouseleave', () => {
+                chartState.hoverIdx = -1;
+                const infoEl = document.getElementById('chart-crosshair-info');
+                if (infoEl) {
+                    infoEl.innerHTML = `
+                        <span class="text-emerald-400 font-bold">● FUNDO ALVO</span>
+                        <span class="text-red-400 font-bold">● TOPO ALVO</span>
+                        <span class="text-purple-400">VWAP: <span id="chart-vwap-val">${Math.round(liveState.vwap || 0).toLocaleString('en-US')}</span></span>
+                        <span class="text-amber-400">EMA8: <span id="ema7-val">--</span></span>
+                    `;
+                }
+                drawLiveChart();
+            });
+        }
 
         function drawLiveChart() {
             if (!chartCanvas || chartState.candles.length === 0) return;
@@ -1853,7 +2046,35 @@
                 const bodyTop = y(Math.max(c.open, c.close));
                 const bodyBottom = y(Math.min(c.open, c.close));
                 ctx.fillRect(x - candleW * 0.32, bodyTop, candleW * 0.64, Math.max(1, bodyBottom - bodyTop));
+
+                if (i > 15 && i < candles.length - 1) {
+                    const stats = analyzeCandleStatistics(c);
+                    const prevLow = Math.min(...candles.slice(i - 12, i).map(k => k.low));
+                    const prevHigh = Math.max(...candles.slice(i - 12, i).map(k => k.high));
+                    if (stats.rejection === 'BULLISH_PINBAR' && c.low <= prevLow) {
+                        ctx.fillStyle = "#10b981";
+                        ctx.font = "bold 10px JetBrains Mono";
+                        ctx.fillText("▲", x - 4, Math.min(rect.height - 4, y(c.low) + 12));
+                    } else if (stats.rejection === 'BEARISH_PINBAR' && c.high >= prevHigh) {
+                        ctx.fillStyle = "#ef4444";
+                        ctx.font = "bold 10px JetBrains Mono";
+                        ctx.fillText("▼", x - 4, Math.max(14, y(c.high) - 5));
+                    }
+                }
             });
+
+            if (chartState.hoverIdx >= 0 && chartState.hoverIdx < candles.length) {
+                const hc = candles[chartState.hoverIdx];
+                const hx = chartState.hoverIdx * candleW + candleW / 2;
+                const hy = y(hc.close);
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+                ctx.setLineDash([2, 2]);
+                ctx.beginPath();
+                ctx.moveTo(hx, 0); ctx.lineTo(hx, rect.height);
+                ctx.moveTo(0, hy); ctx.lineTo(rect.width, hy);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
 
             drawMacdChart(closes);
         }
@@ -1918,6 +2139,7 @@
             await loadChartData(interval);
             await refreshIndicators(true);
             runQuantumScan(false);
+            runRealBacktest();
         }
 
         function renderTicker() {
@@ -2060,7 +2282,7 @@
                 tabBacktest.classList.remove('hidden');
                 tabBacktest.style.display = 'block';
                 document.getElementById('tabBtnBacktest').className = "px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap";
-                drawBtEquityChart();
+                await runRealBacktest();
             }
         }
 
@@ -2143,10 +2365,163 @@
         }
 
         function handleOrder(type) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = `ORDEM DE ${type} SIMULADA COM SUCESSO`;
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 2500);
+            const p = liveState.price || state.btcPrice;
+            if (!p || p <= 0) return;
+
+            if (liveState.activePosition) {
+                showToast("ENCERRE A POSIÇÃO ATUAL ANTES DE ABRIR OUTRA");
+                return;
+            }
+
+            const atr = Math.abs((liveState.lockedTop - liveState.lockedBottom) * 0.4) || (p * 0.012);
+            const tp = type === 'LONG'
+                ? (liveState.lockedTop > p ? liveState.lockedTop : p + atr * 1.8)
+                : (liveState.lockedBottom < p ? liveState.lockedBottom : p - atr * 1.8);
+            const sl = type === 'LONG'
+                ? (liveState.lockedSl < p ? liveState.lockedSl : p - atr)
+                : (p + atr);
+
+            liveState.activePosition = {
+                side: type,
+                entry: p,
+                tp: tp,
+                sl: sl,
+                sizeUsd: liveState.paperBalance,
+                openedAt: Date.now()
+            };
+            try { localStorage.setItem('nt_active_position', JSON.stringify(liveState.activePosition)); } catch (e) {}
+            updatePaperPositionUI();
+            showToast(`ORDEM ${type} EXECUTADA A ${formatUSD(p)}`);
+        }
+
+        function closePaperPosition(reason = 'MANUAL') {
+            const pos = liveState.activePosition;
+            const p = liveState.price || state.btcPrice;
+            if (!pos || !p) return;
+
+            const pctMove = pos.side === 'LONG' ? ((p - pos.entry) / pos.entry) : ((pos.entry - p) / pos.entry);
+            const pnlUsd = pos.sizeUsd * pctMove;
+            liveState.paperBalance = Math.max(10, liveState.paperBalance + pnlUsd);
+            liveState.activePosition = null;
+            try {
+                localStorage.setItem('nt_paper_balance', liveState.paperBalance.toFixed(2));
+                localStorage.removeItem('nt_active_position');
+            } catch (e) {}
+            updatePaperPositionUI();
+            showToast(`POSIÇÃO ENCERRADA (${reason}): ${pnlUsd >= 0 ? '+' : ''}$${pnlUsd.toFixed(2)}`);
+        }
+
+        function updatePaperPositionUI() {
+            const balBadge = document.getElementById('paper-balance-badge');
+            if (balBadge) balBadge.textContent = `Saldo Sim: $${liveState.paperBalance.toFixed(2)}`;
+
+            const box = document.getElementById('active-position-box');
+            const pos = liveState.activePosition;
+            const p = liveState.price || state.btcPrice;
+            if (!box) return;
+
+            if (!pos || !p) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            box.classList.remove('hidden');
+            const pctMove = pos.side === 'LONG' ? ((p - pos.entry) / pos.entry) : ((pos.entry - p) / pos.entry);
+            const pnlUsd = pos.sizeUsd * pctMove;
+
+            const sideEl = document.getElementById('pos-side-badge');
+            const pnlEl = document.getElementById('pos-pnl-val');
+            sideEl.textContent = `${pos.side} BTC`;
+            sideEl.className = pos.side === 'LONG'
+                ? "font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400"
+                : "font-black px-2 py-0.5 rounded bg-red-500/20 text-red-400";
+
+            pnlEl.textContent = `${pnlUsd >= 0 ? '+' : ''}$${pnlUsd.toFixed(2)} (${(pctMove * 100).toFixed(2)}%)`;
+            pnlEl.className = `font-black text-sm ${pnlUsd >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
+
+            document.getElementById('pos-entry-val').textContent = formatUSD(pos.entry);
+            document.getElementById('pos-tp-val').textContent = formatUSD(pos.tp);
+            document.getElementById('pos-sl-val').textContent = formatUSD(pos.sl);
+
+            if (pos.side === 'LONG') {
+                if (p >= pos.tp) closePaperPosition('TAKE PROFIT');
+                else if (p <= pos.sl) closePaperPosition('STOP LOSS');
+            } else {
+                if (p <= pos.tp) closePaperPosition('TAKE PROFIT');
+                else if (p >= pos.sl) closePaperPosition('STOP LOSS');
+            }
+        }
+
+        async function runRealBacktest() {
+            try {
+                const tf = liveState.activeTimeframe || '1h';
+                const raw = await fetchBinance(`/klines?symbol=${SYMBOL}&interval=${tf}&limit=300`);
+                const klines = raw.map(k => ({ open: +k[1], high: +k[2], low: +k[3], close: +k[4] }));
+                if (klines.length < 50) return;
+
+                let wins = 0, losses = 0, longs = 0, shorts = 0;
+                const equity = [1000];
+                let cap = 1000;
+                let peak = 1000;
+                let maxDD = 0;
+
+                for (let i = 25; i < klines.length - 4; i++) {
+                    const sliceCloses = klines.slice(i - 25, i + 1).map(k => k.close);
+                    const r = wilderRSI(sliceCloses, 14) || 50;
+                    const curr = klines[i];
+                    const futureClose = klines[i + 3].close;
+
+                    if (r < 34) {
+                        longs++;
+                        const ret = (futureClose - curr.close) / curr.close;
+                        if (ret > 0) wins++; else losses++;
+                        cap *= (1 + ret * 2);
+                        equity.push(cap);
+                        if (cap > peak) peak = cap;
+                        const dd = ((peak - cap) / peak) * 100;
+                        if (dd > maxDD) maxDD = dd;
+                    } else if (r > 66) {
+                        shorts++;
+                        const ret = (curr.close - futureClose) / curr.close;
+                        if (ret > 0) wins++; else losses++;
+                        cap *= (1 + ret * 2);
+                        equity.push(cap);
+                        if (cap > peak) peak = cap;
+                        const dd = ((peak - cap) / peak) * 100;
+                        if (dd > maxDD) maxDD = dd;
+                    }
+                }
+
+                const totalTrades = wins + losses;
+                const winRate = totalTrades > 0 ? (wins / totalTrades) * 100 : 0;
+                const totalReturnPct = ((cap - 1000) / 1000) * 100;
+                liveState.btEquityPoints = equity.length > 1 ? equity : [1000, 1000];
+
+                document.getElementById('bt-symbol').textContent = `BTCUSDT · ${tf.toUpperCase()}`;
+                document.getElementById('bt-period').textContent = `${klines.length} Velas Reais`;
+                document.getElementById('bt-signals').textContent = `${longs}L / ${shorts}S (${totalTrades})`;
+                document.getElementById('bt-date').textContent = new Date().toLocaleTimeString('pt-BR');
+
+                const tbody = document.getElementById('bt-metrics-table');
+                if (tbody) {
+                    tbody.innerHTML = [1, 2, 5].map(risk => {
+                        const scaledRet = totalReturnPct * (risk / 2);
+                        const scaledDD = maxDD * (risk / 2);
+                        const exp = totalTrades > 0 ? ((1000 * (scaledRet / 100)) / totalTrades) : 0;
+                        return `
+                        <tr class="border-t border-white/5">
+                            <td class="py-2 mono">${risk}%</td>
+                            <td class="mono">${totalTrades}</td>
+                            <td class="mono ${winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}">${winRate.toFixed(1)}%</td>
+                            <td class="mono ${exp >= 0 ? 'text-emerald-400' : 'text-red-400'}">${exp >= 0 ? '+' : ''}$${exp.toFixed(2)}</td>
+                            <td class="mono text-red-400">-${scaledDD.toFixed(1)}%</td>
+                            <td class="mono ${scaledRet >= 0 ? 'text-emerald-400' : 'text-red-400'}">${scaledRet >= 0 ? '+' : ''}${scaledRet.toFixed(1)}%</td>
+                        </tr>`;
+                    }).join('');
+                }
+
+                drawBtEquityChart();
+            } catch (e) {}
         }
 
         function drawBtEquityChart() {
@@ -2161,14 +2536,15 @@
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.clearRect(0, 0, rect.width, 260);
 
-            const points = [1000, 1030, 1025, 1065, 1095, 1090, 1140, 1175, 1170, 1230, 1285, 1280, 1350, 1410, 1548];
+            const points = liveState.btEquityPoints && liveState.btEquityPoints.length > 1 ? liveState.btEquityPoints : [1000, 1000];
             const max = Math.max(...points), min = Math.min(...points);
-            ctx.strokeStyle = '#10b981';
+            const range = (max - min) || 1;
+            ctx.strokeStyle = points[points.length - 1] >= points[0] ? '#10b981' : '#ef4444';
             ctx.lineWidth = 2;
             ctx.beginPath();
             points.forEach((v, i) => {
                 const x = (i / (points.length - 1)) * rect.width;
-                const y = 240 - ((v - min) / (max - min)) * 200;
+                const y = 240 - ((v - min) / range) * 200;
                 if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
             });
             ctx.stroke();
