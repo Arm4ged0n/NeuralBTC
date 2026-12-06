@@ -1157,7 +1157,11 @@
             lastOracleAlertKey: '',
             criticalPriceVal: 0,
             myBinanceBuyPrice: 0,
-            myBinancePeakPrice: 0
+            myBinancePeakPrice: 0,
+            liqLongMagnetPrice: 0,
+            liqLongCumM: 0,
+            liqShortMagnetPrice: 0,
+            liqShortCumM: 0
         };
 
         try {
@@ -1295,6 +1299,17 @@
                 if (entryBadge) { entryBadge.textContent = "🟢 ENTRAR NO FUNDO"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
                 if (entryAction) { entryAction.textContent = "COMPRAR ZONA DE CAPITULAÇÃO"; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
                 if (entryReason) entryReason.textContent = `Preço atingiu suporte institucional de liquidez ($41.7k–$42.2k; próximo fundo em $${zone2Bottom.toLocaleString('en-US')} / $${balancedPrice.toLocaleString('en-US')}).`;
+            } else if (liveState.liqLongCumM > liveState.liqShortCumM * 1.15 && liveState.liqLongMagnetPrice > 0) {
+                const distToMagnet = (((p - liveState.liqLongMagnetPrice) / p) * 100).toFixed(1);
+                if (entryBadge) { entryBadge.textContent = "🟡 AGUARDAR VARRIDA"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-amber-500 text-black"; }
+                if (entryAction) { entryAction.textContent = `ESPERAR VARRIDA EM ${formatUSD(liveState.liqLongMagnetPrice)}`; entryAction.className = "text-sm font-black text-amber-400 mono mt-1"; }
+                if (entryReason) entryReason.textContent = `Há $${Math.round(liveState.liqLongCumM)}M em Longs alavancados abaixo (-${distToMagnet}%). O Oráculo bloqueou a compra até o mercado varrer essa liquidez.`;
+            } else if (liveState.liqShortCumM > liveState.liqLongCumM * 1.25 && liveState.obiRatio >= 56 && p < (liveState.liqShortMagnetPrice * 0.992)) {
+                rallyTarget = Math.max(rallyTarget, liveState.liqShortMagnetPrice);
+                if (!liveState.myBinanceBuyPrice) sellZone = rallyTarget;
+                if (entryBadge) { entryBadge.textContent = "🟢 ENTRAR (ÍMÃ ALTA)"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
+                if (entryAction) { entryAction.textContent = "COMPRAR PUXADA DE LIQUIDEZ (SHORT SQUEEZE)"; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
+                if (entryReason) entryReason.textContent = `Liquidez abaixo já limpa e $${Math.round(liveState.liqShortCumM)}M em Shorts alavancados puxando o preço até ${formatUSD(liveState.liqShortMagnetPrice)}.`;
             } else {
                 const distToBottom = (((p - zone1Bottom) / p) * 100).toFixed(1);
                 const distToBreakout = (((breakoutTrigger - p) / p) * 100).toFixed(1);
@@ -1788,9 +1803,9 @@
             }
 
             updatePaperPositionUI();
+            drawLiqMapChart();
             updateCycleOracle();
             updatePredictiveRadar(newPrice);
-            drawLiqMapChart();
             updatePredictiveCard(
                 newPrice,
                 liveState.rsi1h || 50,
@@ -2030,9 +2045,9 @@
                 const buyRatio = totalVol > 0 ? (takerBuyVol / totalVol) * 100 : 50;
                 elements.flow.textContent = buyRatio >= 50 ? `COMPRA ${buyRatio.toFixed(0)}%` : `VENDA ${(100 - buyRatio).toFixed(0)}%`;
 
+                drawLiqMapChart();
                 updateCycleOracle();
                 updatePredictiveRadar(price);
-                drawLiqMapChart();
                 updatePredictiveCard(price, rsi, stoch.k, s1, r1, candleStats);
                 drawLiveChart();
             } catch (e) {}
@@ -2187,6 +2202,12 @@
             const longEl = document.getElementById('liq-longs-magnet');
             const shortEl = document.getElementById('liq-shorts-magnet');
             const verdEl = document.getElementById('liq-dominant-verdict');
+
+            liveState.liqLongMagnetPrice = maxLongBin.price;
+            liveState.liqLongCumM = cumLongM;
+            liveState.liqShortMagnetPrice = maxShortBin.price;
+            liveState.liqShortCumM = cumShortM;
+
             if (longEl) longEl.textContent = `$${Math.round(maxLongBin.price).toLocaleString('en-US')} ($${Math.round(cumLongM)}M)`;
             if (shortEl) shortEl.textContent = `$${Math.round(maxShortBin.price).toLocaleString('en-US')} ($${Math.round(cumShortM)}M)`;
             if (verdEl) {
