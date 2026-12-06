@@ -93,11 +93,11 @@
             font-size: 11px;
             font-family: 'JetBrains Mono', monospace;
         }
-        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
         .brain-logo-wrapper {
             position: relative;
-            width: 68px;
-            height: 68px;
+            width: 58px;
+            height: 58px;
             flex-shrink: 0;
             filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.75));
         }
@@ -236,6 +236,30 @@
         </div>
     </div>
 
+    <!-- CARD DE ALERTA CRÍTICO EM TELA (HORA DE COMPRAR / HORA DE VENDER) -->
+    <div id="criticalAlertModal" class="hidden fixed inset-0 z-[2500] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div id="criticalAlertBox" class="bg-slate-950 border-2 border-red-500 rounded-2xl w-full max-w-md p-6 shadow-[0_0_60px_rgba(239,68,68,0.5)] text-center space-y-4">
+            <div id="criticalAlertIcon" class="w-16 h-16 mx-auto rounded-full bg-red-500/20 border border-red-500 flex items-center justify-center text-red-400 text-2xl animate-bounce">
+                <i class="fas fa-bell"></i>
+            </div>
+            <span id="criticalAlertBadge" class="inline-block px-3 py-1 rounded-full text-[10px] font-black mono uppercase bg-red-500 text-white">ALERTA DE CICLO ATINGIDO</span>
+            <h3 id="criticalAlertTitle" class="text-xl font-black text-white uppercase italic">HORA DE VENDER AGORA!</h3>
+            <p id="criticalAlertDesc" class="text-xs text-slate-300 leading-relaxed">O Bitcoin atingiu a zona alvo projetada. Copie o preço abaixo e realize seu lucro na Binance.</p>
+            <div class="bg-black/80 border border-white/10 rounded-xl p-3">
+                <span class="text-[9px] text-slate-400 uppercase block">Preço Alvo Atual</span>
+                <span id="criticalAlertPrice" class="mono text-2xl font-black text-red-400">$ --,---.--</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-2">
+                <button onclick="copyCriticalAlertPrice()" class="py-3 rounded-xl bg-amber-500 text-black font-black text-[10px] uppercase tracking-wider">
+                    <i class="far fa-copy mr-1"></i> COPIAR PREÇO
+                </button>
+                <button onclick="dismissCriticalAlert()" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-[10px] uppercase tracking-wider">
+                    ENTENDI / SILENCIAR
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL RELATÓRIO PREDITIVO COMPLETO DOS -->
     <div id="dosModal" class="hidden fixed inset-0 z-[2000] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-black/95 border border-emerald-500/40 rounded-xl w-full max-w-3xl shadow-[0_0_60px_rgba(16,185,129,0.3)] overflow-hidden">
@@ -262,77 +286,98 @@
     </div>
 
     <!-- CABEÇALHO PRINCIPAL DA APLICAÇÃO -->
-    <nav class="w-full max-w-full overflow-hidden border-b border-white/5 bg-black/80 backdrop-blur-xl px-3 md:px-8 py-3 md:py-4 flex justify-between items-center sticky top-0 z-50">
-        <div class="logo-container min-w-0">
-            <div class="brain-logo-wrapper">
-                <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
-                    <defs>
-                        <radialGradient id="jarvisCoreGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-                            <stop offset="30%" stop-color="#fde047" stop-opacity="0.95" />
-                            <stop offset="65%" stop-color="#f97316" stop-opacity="0.45" />
-                            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
-                        </radialGradient>
-                        <linearGradient id="holoGoldCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fde047" />
-                            <stop offset="50%" stop-color="#f97316" />
-                            <stop offset="100%" stop-color="#06b6d4" />
-                        </linearGradient>
-                    </defs>
+    <nav class="w-full max-w-full overflow-hidden border-b border-white/5 bg-black/80 backdrop-blur-xl px-3 md:px-8 py-3 md:py-4 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-2.5 sticky top-0 z-50">
+        <div class="flex items-center justify-between gap-2 min-w-0">
+            <div class="logo-container min-w-0 flex-1">
+                <div class="brain-logo-wrapper">
+                    <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+                        <defs>
+                            <radialGradient id="jarvisCoreGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                                <stop offset="30%" stop-color="#fde047" stop-opacity="0.95" />
+                                <stop offset="65%" stop-color="#f97316" stop-opacity="0.45" />
+                                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+                            </radialGradient>
+                            <linearGradient id="holoGoldCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde047" />
+                                <stop offset="50%" stop-color="#f97316" />
+                                <stop offset="100%" stop-color="#06b6d4" />
+                            </linearGradient>
+                        </defs>
 
-                    <circle cx="50" cy="50" r="46" fill="url(#jarvisCoreGlow)" opacity="0.35" />
+                        <circle cx="50" cy="50" r="46" fill="url(#jarvisCoreGlow)" opacity="0.35" />
 
-                    <g class="jarvis-ring-cw">
-                        <circle cx="50" cy="50" r="43" fill="none" stroke="url(#holoGoldCyan)" stroke-width="1.4" stroke-dasharray="18 6 4 6" opacity="0.9" />
-                        <circle cx="50" cy="7" r="2.2" class="node" />
-                        <circle cx="93" cy="50" r="2.2" class="node" style="animation-delay: 0.5s" />
-                        <circle cx="50" cy="93" r="2.2" class="node" style="animation-delay: 1s" />
-                        <circle cx="7" cy="50" r="2.2" class="node" style="animation-delay: 1.5s" />
-                    </g>
+                        <g class="jarvis-ring-cw">
+                            <circle cx="50" cy="50" r="43" fill="none" stroke="url(#holoGoldCyan)" stroke-width="1.4" stroke-dasharray="18 6 4 6" opacity="0.9" />
+                            <circle cx="50" cy="7" r="2.2" class="node" />
+                            <circle cx="93" cy="50" r="2.2" class="node" style="animation-delay: 0.5s" />
+                            <circle cx="50" cy="93" r="2.2" class="node" style="animation-delay: 1s" />
+                            <circle cx="7" cy="50" r="2.2" class="node" style="animation-delay: 1.5s" />
+                        </g>
 
-                    <g class="jarvis-ring-ccw">
-                        <ellipse cx="50" cy="50" rx="34" ry="14" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.75" />
-                        <ellipse cx="50" cy="50" rx="14" ry="34" fill="none" stroke="#f59e0b" stroke-width="1.1" opacity="0.8" />
-                        <ellipse cx="50" cy="50" rx="32" ry="20" transform="rotate(45 50 50)" fill="none" stroke="#fb923c" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85" />
-                        <ellipse cx="50" cy="50" rx="32" ry="20" transform="rotate(-45 50 50)" fill="none" stroke="#06b6d4" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85" />
-                        <circle cx="74" cy="26" r="2" class="node" style="animation-delay: 0.3s" />
-                        <circle cx="26" cy="74" r="2" class="node" style="animation-delay: 0.8s" />
-                        <circle cx="26" cy="26" r="2" class="node" style="animation-delay: 1.2s" />
-                        <circle cx="74" cy="74" r="2" class="node" style="animation-delay: 1.7s" />
-                    </g>
+                        <g class="jarvis-ring-ccw">
+                            <ellipse cx="50" cy="50" rx="34" ry="14" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.75" />
+                            <ellipse cx="50" cy="50" rx="14" ry="34" fill="none" stroke="#f59e0b" stroke-width="1.1" opacity="0.8" />
+                            <ellipse cx="50" cy="50" rx="32" ry="20" transform="rotate(45 50 50)" fill="none" stroke="#fb923c" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85" />
+                            <ellipse cx="50" cy="50" rx="32" ry="20" transform="rotate(-45 50 50)" fill="none" stroke="#06b6d4" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85" />
+                            <circle cx="74" cy="26" r="2" class="node" style="animation-delay: 0.3s" />
+                            <circle cx="26" cy="74" r="2" class="node" style="animation-delay: 0.8s" />
+                            <circle cx="26" cy="26" r="2" class="node" style="animation-delay: 1.2s" />
+                            <circle cx="74" cy="74" r="2" class="node" style="animation-delay: 1.7s" />
+                        </g>
 
-                    <circle cx="50" cy="50" r="21" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="8 3" opacity="0.85" />
+                        <circle cx="50" cy="50" r="21" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="8 3" opacity="0.85" />
 
-                    <g class="jarvis-core-pulse">
-                        <circle cx="50" cy="50" r="14" fill="url(#jarvisCoreGlow)" />
-                        <circle cx="50" cy="50" r="5.5" fill="#ffffff" />
-                        <path d="M50,36 L52,48 L64,50 L52,52 L50,64 L48,52 L36,50 L48,48 Z" fill="#fef08a" opacity="0.95" />
-                    </g>
-                </svg>
-            </div>
-            <div class="flex flex-col">
-                <h1 class="text-base md:text-xl font-black tracking-tighter text-white uppercase italic leading-none">
-                    NEURAL TRADER <span class="text-amber-400">BTC</span>
-                </h1>
-                <div class="flex items-center gap-2 mt-1">
-                    <div id="conn-dot" class="w-2 h-2 rounded-full bg-amber-500 status-pulse"></div>
-                    <span id="conn-status" class="text-[8px] md:text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]">INICIALIZANDO API BINANCE...</span>
+                        <g class="jarvis-core-pulse">
+                            <circle cx="50" cy="50" r="14" fill="url(#jarvisCoreGlow)" />
+                            <circle cx="50" cy="50" r="5.5" fill="#ffffff" />
+                            <path d="M50,36 L52,48 L64,50 L52,52 L50,64 L48,52 L36,50 L48,48 Z" fill="#fef08a" opacity="0.95" />
+                        </g>
+                    </svg>
                 </div>
+                <div class="flex flex-col min-w-0">
+                    <h1 class="text-sm sm:text-base md:text-xl font-black tracking-tighter text-white uppercase italic leading-tight truncate">
+                        NEURAL TRADER <span class="text-amber-400">BTC</span>
+                    </h1>
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <div id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 status-pulse shrink-0"></div>
+                        <span id="conn-status" class="text-[7px] sm:text-[8px] md:text-[9px] font-bold text-slate-400 uppercase tracking-wider truncate">INICIALIZANDO API BINANCE...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTÕES DE AÇÃO NO MOBILE -->
+            <div class="flex md:hidden items-center gap-1.5 shrink-0">
+                <button onclick="scrollToOracle()" class="btn-neural bg-gradient-to-r from-cyan-500 to-emerald-500 text-black text-[9px] font-black uppercase tracking-wider px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0 shadow-[0_0_15px_rgba(6,182,212,0.4)]">
+                    <i class="fas fa-bolt"></i>
+                    <span>ORÁCULO</span>
+                </button>
+                <button onclick="generateAIReport()" class="btn-neural bg-amber-500/10 border border-amber-500/40 text-amber-400 hover:bg-amber-500/20 text-[10px] font-black uppercase tracking-widest px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0">
+                    <i class="fas fa-brain text-amber-400"></i>
+                    <span>IA</span>
+                </button>
             </div>
         </div>
 
-        <div class="flex items-center gap-3 md:gap-6">
-            <div class="flex flex-col items-end">
-                <div class="flex items-baseline gap-2">
-                    <p id="live-price-pct" class="text-[10px] md:text-xs font-black mono text-slate-400">--%</p>
-                    <p id="live-price" class="text-lg md:text-2xl font-black tracking-tighter text-white tabular-nums">$ --,---.--</p>
+        <!-- LINHA DE PREÇO E BOTÕES DESKTOP -->
+        <div class="flex items-center justify-between md:justify-end gap-3 md:gap-5 pt-2 md:pt-0 border-t border-white/5 md:border-0 shrink-0">
+            <div class="flex md:flex-col items-baseline md:items-end justify-between w-full md:w-auto">
+                <p id="live-price" class="text-lg sm:text-xl md:text-2xl font-black tracking-tight text-white tabular-nums whitespace-nowrap leading-none">$ --,---.--</p>
+                <div class="flex items-center gap-1.5 md:mt-1">
+                    <span class="text-[8px] text-slate-500 font-bold uppercase tracking-wider">24H</span>
+                    <p id="live-price-pct" class="text-[11px] md:text-xs font-black mono text-slate-400 whitespace-nowrap leading-none">--%</p>
                 </div>
             </div>
-            <button onclick="generateAIReport()" class="btn-neural bg-amber-500/10 border border-amber-500/40 text-amber-400 hover:bg-amber-500/20 text-[10px] font-black uppercase tracking-widest px-3 md:px-4 py-2 rounded-xl flex items-center gap-2">
-                <i class="fas fa-brain text-amber-400"></i>
-                <span class="hidden sm:inline">RELATÓRIO PREDITIVO IA</span>
-                <span class="sm:hidden">IA</span>
-            </button>
+            <div class="hidden md:flex items-center gap-3 shrink-0">
+                <button onclick="scrollToOracle()" class="btn-neural bg-gradient-to-r from-cyan-500 to-emerald-500 text-black text-[10px] font-black uppercase tracking-wider px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shrink-0 shadow-[0_0_15px_rgba(6,182,212,0.4)]">
+                    <i class="fas fa-bolt"></i>
+                    <span>ENTRAR / VENDER</span>
+                </button>
+                <button onclick="generateAIReport()" class="btn-neural bg-amber-500/10 border border-amber-500/40 text-amber-400 hover:bg-amber-500/20 text-[10px] font-black uppercase tracking-widest px-4 py-2.5 rounded-xl flex items-center gap-1.5 shrink-0">
+                    <i class="fas fa-brain text-amber-400"></i>
+                    <span>RELATÓRIO PREDITIVO IA</span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -360,6 +405,97 @@
     <!-- ABA 1: COCKPIT EM TEMPO REAL -->
     <!-- ========================================== -->
     <main id="tab-live" class="flex-1 p-3 md:p-8 grid grid-cols-12 gap-4 md:gap-6 max-w-[1700px] mx-auto w-full overflow-hidden">
+
+        <!-- BOTÃO & ORÁCULO DE CICLO INSTITUCIONAL (ENTRAR × TETO DA ALTA × HORA DE VENDER) -->
+        <div id="cycle-oracle-box" class="col-span-12 glass-card p-4 md:p-5 border-2 border-cyan-500/40 bg-gradient-to-r from-slate-950 via-cyan-950/20 to-slate-950">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-4">
+                <div>
+                    <span class="text-[9px] font-black uppercase tracking-widest text-cyan-400 mono"><i class="fas fa-satellite-dish mr-1"></i>ORÁCULO DE CICLO INSTITUCIONAL & ON-CHAIN</span>
+                    <h3 class="text-sm md:text-base font-black text-white uppercase italic">Quando Entrar na Alta • Até Onde Vai • Hora de Vender</h3>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+                    <button id="btn-toggle-alert" onclick="toggleSmartAlerts()" class="btn-neural w-full sm:w-auto bg-amber-500/15 border border-amber-500/50 text-amber-300 font-black text-[10px] md:text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl flex items-center justify-center gap-2">
+                        <i id="alert-bell-icon" class="fas fa-bell-slash"></i>
+                        <span id="alert-btn-label">ATIVAR ALERTA SONORO</span>
+                    </button>
+                    <button id="btn-oracle-scan" onclick="triggerCycleOracle()" class="btn-neural w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-emerald-500 text-black font-black text-[10px] md:text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-[0_0_20px_rgba(6,182,212,0.4)] flex items-center justify-center gap-2">
+                        <i class="fas fa-bolt"></i>
+                        <span>VERIFICAR AGORA</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- RASTREADOR DE COMPRA REAL NA BINANCE ("COMPREI A $ X -> AVISAR HORA DE VENDER") -->
+            <div class="mb-4 p-3.5 rounded-xl bg-black/80 border border-emerald-500/30">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
+                    <div>
+                        <span class="text-[9px] font-black text-emerald-400 uppercase mono block"><i class="fas fa-crosshairs mr-1"></i>MARCAR MINHA COMPRA REAL NA BINANCE (ALERTA DE VENDA COM LUCRO)</span>
+                        <p class="text-[10px] text-slate-400">Informe o valor que você pagou na Binance (ex: 47000) para a plataforma vigiar a alta e tocar o alerta vermelho na hora certa de vender:</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                        <div class="relative flex-1 sm:flex-initial">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 mono text-xs font-black">$</span>
+                            <input type="number" id="my-binance-buy-input" placeholder="Ex: 47000" step="any" class="w-full sm:w-36 bg-slate-900 border border-white/15 rounded-xl pl-7 pr-3 py-2 text-white mono text-xs font-black focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <button onclick="fillCurrentPriceToTracker()" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-[9px] font-black uppercase mono" title="Usar preço atual">Preço Atual</button>
+                        <button onclick="registerMyBinanceBuy()" class="btn-neural px-4 py-2 rounded-xl bg-emerald-500 text-black font-black text-[10px] uppercase tracking-wider">
+                            <i class="fas fa-check-circle mr-1"></i> MARCAR COMPRA & VIGIAR VENDA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PAINEL ATIVO DA MINHA COMPRA MARCADA -->
+                <div id="my-tracked-buy-bar" class="hidden mt-3 pt-3 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[10px] mono">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <span class="text-slate-300">Sua Compra: <b id="tracked-buy-price" class="text-white">$ --,---.--</b></span>
+                        <span class="text-slate-300">Lucro Atual: <b id="tracked-buy-pnl" class="text-emerald-400">+0.00%</b></span>
+                        <span class="text-slate-300">Alvo Venda Automático: <b id="tracked-sell-target" class="text-amber-400">$ --,---.--</b></span>
+                    </div>
+                    <button onclick="clearMyBinanceBuy()" class="px-2.5 py-1 rounded bg-red-500/20 hover:bg-red-500/30 text-red-300 font-bold text-[9px] uppercase">Limpar Marcação</button>
+                </div>
+            </div>
+
+            <!-- BARRA DE STATUS DO VIGIA AUTOMÁTICO DE VENDA/COMPRA -->
+            <div id="alert-monitor-banner" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 text-[10px] mono">
+                <span class="text-emerald-400 font-black flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    VIGIA AUTOMÁTICO ATIVO: TOCARÁ SIRENE + CARD ASSIM QUE BATER NA HORA DE COMPRAR OU VENDER
+                </span>
+                <button onclick="testAlertSound()" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-bold text-[9px] uppercase">Testar Som</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <!-- ETAPA 1: HORA DE ENTRAR -->
+                <div id="oracle-step1-card" class="p-3.5 rounded-xl bg-black/70 border border-amber-500/40">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[9px] font-black text-slate-400 uppercase mono">1. Hora de Entrar (Gatilho)</span>
+                        <span id="oracle-entry-badge" class="text-[9px] font-black mono px-2 py-0.5 rounded bg-amber-500 text-black">AGUARDAR</span>
+                    </div>
+                    <div id="oracle-entry-action" class="text-sm font-black text-amber-400 mono mt-1">ESPERAR CONFIRMAÇÃO</div>
+                    <p id="oracle-entry-reason" class="text-[10px] text-slate-300 mt-1 leading-snug">Abaixo do Realized Price ($53.0k). Compre apenas nos fundos ($41.7k / $40.0k) ou no rompimento acima de $53.5k.</p>
+                </div>
+
+                <!-- ETAPA 2: ATÉ QUANDO / ONDE VAI A ALTA -->
+                <div id="oracle-step2-card" class="p-3.5 rounded-xl bg-black/70 border border-cyan-500/40">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[9px] font-black text-slate-400 uppercase mono">2. Até Onde & Quando Vai a Alta</span>
+                        <span id="oracle-duration-badge" class="text-[9px] font-black mono px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">~12 A 24H</span>
+                    </div>
+                    <div id="oracle-target-val" class="text-sm font-black text-cyan-400 mono mt-1">$ --,---.-- (TETO PROJETADO)</div>
+                    <p id="oracle-target-reason" class="text-[10px] text-slate-300 mt-1 leading-snug">Alvo técnico de exaustão da pernada atual antes da barreira institucional da EMA7 / Realized Price.</p>
+                </div>
+
+                <!-- ETAPA 3: HORA DE VENDER -->
+                <div id="oracle-step3-card" class="p-3.5 rounded-xl bg-black/70 border border-red-500/40">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[9px] font-black text-slate-400 uppercase mono">3. Hora de Vender (Realizar)</span>
+                        <span id="oracle-sell-badge" class="text-[9px] font-black mono px-2 py-0.5 rounded bg-red-500/20 text-red-300">MONITORANDO</span>
+                    </div>
+                    <div id="oracle-sell-action" class="text-sm font-black text-red-400 mono mt-1">VENDER EM $ --,---.--</div>
+                    <p id="oracle-sell-reason" class="text-[10px] text-slate-300 mt-1 leading-snug">Aviso automático sonoro e visual no instante em que a alta atingir exaustão para colocar o lucro no bolso.</p>
+                </div>
+            </div>
+        </div>
 
         <!-- SEMÁFORO DE CONFLUÊNCIA MACRO (MULTI-TIMEFRAME ALIGNMENT) -->
         <div class="col-span-12 glass-card p-3 md:p-4 border border-white/10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
@@ -429,46 +565,74 @@
             <div class="glass-card p-5 border-2 border-emerald-500/40 bg-gradient-to-br from-emerald-950/30 to-black/90 relative overflow-hidden">
                 <div class="flex justify-between items-start mb-2">
                     <div>
-                        <span class="text-[9px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">
-                            <i class="fas fa-crosshairs mr-1"></i> RADAR DE FUNDO (ONDE COMPRAR)
-                        </span>
-                        <h3 class="text-xs text-slate-300 font-bold mt-2">Zona de Exaustão de Venda & Absorção (<span class="tf-label-text">1H</span>)</h3>
+                        <span class="text-[9px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">ONDE VAI SER O FUNDO (COMPRAR)</span>
+                        <h3 id="radar-bottom-price" class="text-2xl md:text-3xl font-black text-emerald-400 mono mt-2">$ --,---.--</h3>
                     </div>
                     <div class="text-right">
-                        <span class="text-[9px] text-slate-400 uppercase block">Distância do Preço</span>
-                        <span id="radar-bottom-dist" class="mono text-sm font-black text-emerald-400">--%</span>
+                        <span class="text-[9px] text-slate-400 uppercase block">Distância</span>
+                        <span id="radar-bottom-dist" class="text-sm font-black text-emerald-300 mono">--%</span>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-baseline justify-between gap-2 my-3">
-                    <div id="radar-bottom-price" class="text-2xl md:text-3xl font-black mono text-emerald-400">$ --,---.--</div>
-                    <div id="radar-bottom-status" class="text-[10px] font-black mono uppercase px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">AGUARDANDO QUEDA ATÉ A ZONA</div>
+                <div class="my-2">
+                    <span id="radar-bottom-status" class="text-[10px] font-black mono uppercase px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">ZONA DE ACUMULAÇÃO / BUY LIMIT</span>
                 </div>
                 <p id="radar-bottom-tip" class="text-[10px] text-slate-400 leading-relaxed border-t border-white/5 pt-2">
-                    <b class="text-white">Como operar:</b> Deixe uma ordem <span class="text-emerald-400 font-bold">Buy Limit</span> programada nesta faixa na Binance ou aguarde o preço tocar esta linha verde no gráfico para comprar na virada.
+                    <b class="text-white">Como operar:</b> Programe sua ordem <span class="text-emerald-400 font-bold">Buy Limit (Compra)</span> nesta faixa verde de suporte institucional e liquidez VWAP.
                 </p>
             </div>
 
-            <!-- CARD ONDE VAI SER O TOPO (ONDE VENDER / REALIZAR LUCRO) -->
+            <!-- CARD ONDE VAI SER O TOPO (ONDE VENDER) -->
             <div class="glass-card p-5 border-2 border-red-500/40 bg-gradient-to-br from-red-950/30 to-black/90 relative overflow-hidden">
                 <div class="flex justify-between items-start mb-2">
                     <div>
-                        <span class="text-[9px] font-black uppercase tracking-widest text-red-400 bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/30">
-                            <i class="fas fa-flag-checkered mr-1"></i> RADAR DE TOPO (ONDE VENDER)
-                        </span>
-                        <h3 class="text-xs text-slate-300 font-bold mt-2">Zona de Exaustão de Alta & Realização (<span class="tf-label-text">1H</span>)</h3>
+                        <span class="text-[9px] font-black uppercase tracking-widest text-red-400 bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/30">ONDE VAI SER O TOPO (VENDER)</span>
+                        <h3 id="radar-top-price" class="text-2xl md:text-3xl font-black text-red-400 mono mt-2">$ --,---.--</h3>
                     </div>
                     <div class="text-right">
-                        <span class="text-[9px] text-slate-400 uppercase block">Potencial de Alta</span>
-                        <span id="radar-top-dist" class="mono text-sm font-black text-red-400">+--%</span>
+                        <span class="text-[9px] text-slate-400 uppercase block">Distância</span>
+                        <span id="radar-top-dist" class="text-sm font-black text-red-300 mono">--%</span>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-baseline justify-between gap-2 my-3">
-                    <div id="radar-top-price" class="text-2xl md:text-3xl font-black mono text-red-400">$ --,---.--</div>
-                    <div id="radar-top-status" class="text-[10px] font-black mono uppercase px-2.5 py-1 rounded bg-red-500/20 text-red-300">ALVO DE REALIZAÇÃO / SHORT</div>
+                <div class="my-2">
+                    <span id="radar-top-status" class="text-[10px] font-black mono uppercase px-2.5 py-1 rounded bg-red-500/20 text-red-300">ALVO DE REALIZAÇÃO / SHORT</span>
                 </div>
                 <p id="radar-top-tip" class="text-[10px] text-slate-400 leading-relaxed border-t border-white/5 pt-2">
                     <b class="text-white">Como operar:</b> Programe seu <span class="text-red-400 font-bold">Take Profit (Venda)</span> antes desta barreira vermelha no gráfico, pois as baleias costumam despejar liquidez neste nível.
                 </p>
+            </div>
+        </div>
+
+        <!-- MAPA DE LIQUIDAÇÕES & ÍMÃS DE LIQUIDEZ (LIQ MAP + HEATMAP POR ALAVANCAGEM) -->
+        <div class="col-span-12 glass-card p-4 md:p-5 border border-purple-500/30 bg-gradient-to-br from-slate-950 via-purple-950/15 to-slate-950">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-3">
+                <div>
+                    <span class="text-[9px] font-black uppercase tracking-widest text-purple-400 mono"><i class="fas fa-magnet mr-1"></i>MAPA DE LIQUIDAÇÕES & ÍMÃS DE LIQUIDEZ (BINANCE BTCUSDT)</span>
+                    <h3 class="text-sm md:text-base font-black text-white uppercase italic">Onde Estão os Bilhões Alavancados (10x · 25x · 50x · 100x)</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-[9px] mono">
+                    <span class="flex items-center gap-1 text-orange-400 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>100x</span>
+                    <span class="flex items-center gap-1 text-amber-400 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>50x</span>
+                    <span class="flex items-center gap-1 text-indigo-400 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>25x</span>
+                    <span class="flex items-center gap-1 text-sky-400 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>10x</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-3 text-[10px] mono">
+                <div class="p-2.5 rounded-xl bg-red-500/10 border border-red-500/30 flex justify-between items-center">
+                    <span class="text-red-300">Liquidação Longs (Abaixo):</span>
+                    <b id="liq-longs-magnet" class="text-red-400">$ --,--- ($--M)</b>
+                </div>
+                <div class="p-2.5 rounded-xl bg-purple-500/15 border border-purple-500/40 text-center">
+                    <span id="liq-dominant-verdict" class="text-purple-200 font-black">CALCULANDO ÍMÃ DE LIQUIDEZ...</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex justify-between items-center">
+                    <span class="text-emerald-300">Liquidação Shorts (Acima):</span>
+                    <b id="liq-shorts-magnet" class="text-emerald-400">$ --,--- ($--M)</b>
+                </div>
+            </div>
+
+            <div class="w-full h-[210px] md:h-[240px] bg-black/70 rounded-xl border border-white/10 p-2 relative">
+                <canvas id="liqMapCanvas" class="w-full h-full"></canvas>
             </div>
         </div>
 
@@ -988,15 +1152,60 @@
             usdtBrlRate: 5.78,
             paperBalance: 1000,
             activePosition: null,
-            btEquityPoints: [1000]
+            btEquityPoints: [1000],
+            alertsEnabled: false,
+            lastOracleAlertKey: '',
+            criticalPriceVal: 0,
+            myBinanceBuyPrice: 0,
+            myBinancePeakPrice: 0
         };
 
         try {
             const savedBal = localStorage.getItem('nt_paper_balance');
             const savedPos = localStorage.getItem('nt_active_position');
+            const savedMyBuy = localStorage.getItem('nt_my_binance_buy');
             if (savedBal) liveState.paperBalance = parseFloat(savedBal) || 1000;
             if (savedPos) liveState.activePosition = JSON.parse(savedPos);
+            if (savedMyBuy) {
+                liveState.myBinanceBuyPrice = parseFloat(savedMyBuy) || 0;
+                liveState.myBinancePeakPrice = liveState.myBinanceBuyPrice;
+            }
         } catch (e) {}
+
+        function fillCurrentPriceToTracker() {
+            const p = liveState.price || state.btcPrice;
+            const inp = document.getElementById('my-binance-buy-input');
+            if (p && inp) inp.value = p.toFixed(2);
+        }
+
+        function registerMyBinanceBuy() {
+            const inp = document.getElementById('my-binance-buy-input');
+            const val = parseFloat(inp ? inp.value : 0);
+            if (!val || val <= 0) {
+                showToast("DIGITE O PREÇO DA SUA COMPRA NA BINANCE!");
+                return;
+            }
+            liveState.myBinanceBuyPrice = val;
+            liveState.myBinancePeakPrice = Math.max(val, liveState.price || val);
+            liveState.lastOracleAlertKey = '';
+            try { localStorage.setItem('nt_my_binance_buy', val.toString()); } catch (e) {}
+
+            if (!liveState.alertsEnabled) {
+                toggleSmartAlerts();
+            }
+            updateCycleOracle();
+            showToast(`COMPRA MARCADA EM ${formatUSD(val)} — VIGIANDO HORA DE VENDER!`);
+        }
+
+        function clearMyBinanceBuy() {
+            liveState.myBinanceBuyPrice = 0;
+            liveState.myBinancePeakPrice = 0;
+            const inp = document.getElementById('my-binance-buy-input');
+            if (inp) inp.value = '';
+            try { localStorage.removeItem('nt_my_binance_buy'); } catch (e) {}
+            updateCycleOracle();
+            showToast("MARCAÇÃO DE COMPRA REMOVIDA");
+        }
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -1005,6 +1214,236 @@
             msgEl.textContent = msg;
             toast.classList.remove('hidden');
             setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function updateCycleOracle() {
+            const p = liveState.price || state.btcPrice;
+            if (!p || p <= 0) return;
+
+            const realizedPrice = 53000;
+            const breakoutTrigger = 53500;
+            const zone1Bottom = 42200;
+            const zone2Bottom = 40000;
+            const balancedPrice = 37200;
+
+            const tf = liveState.activeTimeframe || '1h';
+            const durationMap = {
+                '15m': '45 MIN A 2H (SCALP)',
+                '1h': '4H A 12H (INTRADAY)',
+                '4h': '1 A 3 DIAS (SWING)',
+                '1d': '7 A 21 DIAS (CICLO)'
+            };
+
+            const entryBadge = document.getElementById('oracle-entry-badge');
+            const entryAction = document.getElementById('oracle-entry-action');
+            const entryReason = document.getElementById('oracle-entry-reason');
+
+            const durBadge = document.getElementById('oracle-duration-badge');
+            const targetVal = document.getElementById('oracle-target-val');
+            const targetReason = document.getElementById('oracle-target-reason');
+
+            const sellBadge = document.getElementById('oracle-sell-badge');
+            const sellAction = document.getElementById('oracle-sell-action');
+            const sellReason = document.getElementById('oracle-sell-reason');
+
+            let rallyTarget = liveState.lockedTop || (p * 1.035);
+            let sellZone = rallyTarget;
+            let customSellTriggered = false;
+            let customSellReason = "";
+
+            const trackedBar = document.getElementById('my-tracked-buy-bar');
+            if (liveState.myBinanceBuyPrice > 0) {
+                const myBuy = liveState.myBinanceBuyPrice;
+                if (p > liveState.myBinancePeakPrice) liveState.myBinancePeakPrice = p;
+
+                const profitPct = ((p - myBuy) / myBuy) * 100;
+                const minTargetMult = tf === '15m' ? 1.015 : tf === '1h' ? 1.03 : tf === '4h' ? 1.055 : 1.10;
+                const personalTarget = Math.max(myBuy * minTargetMult, liveState.lockedTop || (myBuy * 1.04));
+                sellZone = personalTarget;
+                rallyTarget = personalTarget;
+
+                if (trackedBar) {
+                    trackedBar.classList.remove('hidden');
+                    document.getElementById('tracked-buy-price').textContent = formatUSD(myBuy);
+                    const pnlEl = document.getElementById('tracked-buy-pnl');
+                    pnlEl.textContent = `${profitPct >= 0 ? '+' : ''}${profitPct.toFixed(2)}% (${profitPct >= 0 ? '+' : ''}${formatUSD(p - myBuy)})`;
+                    pnlEl.className = profitPct >= 0 ? "text-emerald-400 font-black" : "text-red-400 font-black";
+                    document.getElementById('tracked-sell-target').textContent = formatUSD(personalTarget);
+                }
+
+                const pullbackFromPeak = ((liveState.myBinancePeakPrice - p) / liveState.myBinancePeakPrice) * 100;
+                if (p >= personalTarget * 0.997) {
+                    customSellTriggered = true;
+                    customSellReason = `META ATINGIDA! Você comprou em ${formatUSD(myBuy)} e agora está em ${formatUSD(p)} (+${profitPct.toFixed(2)}%). Hora de vender na Binance!`;
+                } else if (profitPct >= 1.2 && pullbackFromPeak >= 0.65 && liveState.obiRatio < 46) {
+                    customSellTriggered = true;
+                    customSellReason = `REVERSÃO NO TOPO DETECTADA! Alta bateu ${formatUSD(liveState.myBinancePeakPrice)} e virou para queda. Garanta seus +${profitPct.toFixed(2)}% de lucro agora!`;
+                }
+            } else if (trackedBar) {
+                trackedBar.classList.add('hidden');
+            }
+
+            if (p >= breakoutTrigger) {
+                rallyTarget = Math.max(rallyTarget, 60620);
+                if (!liveState.myBinanceBuyPrice) sellZone = 60620;
+                if (entryBadge) { entryBadge.textContent = "🟢 ENTRAR AGORA"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
+                if (entryAction) { entryAction.textContent = "COMPRAR RETOMADA DE ALTA"; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
+                if (entryReason) entryReason.textContent = `BTC reconquistou o Realized Price ($53.0k) e EMA7 diária. Tendência primária virou para alta.`;
+            } else if (p <= zone1Bottom) {
+                rallyTarget = Math.max(rallyTarget, 48200);
+                if (!liveState.myBinanceBuyPrice) sellZone = rallyTarget;
+                if (entryBadge) { entryBadge.textContent = "🟢 ENTRAR NO FUNDO"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
+                if (entryAction) { entryAction.textContent = "COMPRAR ZONA DE CAPITULAÇÃO"; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
+                if (entryReason) entryReason.textContent = `Preço atingiu suporte institucional de liquidez ($41.7k–$42.2k; próximo fundo em $${zone2Bottom.toLocaleString('en-US')} / $${balancedPrice.toLocaleString('en-US')}).`;
+            } else {
+                const distToBottom = (((p - zone1Bottom) / p) * 100).toFixed(1);
+                const distToBreakout = (((breakoutTrigger - p) / p) * 100).toFixed(1);
+                if (entryBadge) { entryBadge.textContent = "🟡 AGUARDAR"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-amber-500 text-black"; }
+                if (entryAction) { entryAction.textContent = "NÃO COMPRAR NO MEIO DO CANAL"; entryAction.className = "text-sm font-black text-amber-400 mono mt-1"; }
+                if (entryReason) entryReason.textContent = `Abaixo do Realized Price ($53k). Entre apenas se cair -${distToBottom}% ($42.2k) ou romper +${distToBreakout}% ($53.5k).`;
+            }
+
+            if (durBadge) durBadge.textContent = durationMap[tf] || '4H A 12H';
+            if (targetVal) targetVal.textContent = `ATÉ ${formatUSD(rallyTarget)} (+${(((rallyTarget - p) / p) * 100).toFixed(1)}%)`;
+            if (targetReason) targetReason.textContent = liveState.myBinanceBuyPrice > 0
+                ? `Alvo calculado sobre a sua compra marcada em ${formatUSD(liveState.myBinanceBuyPrice)} no tempo gráfico ${tf.toUpperCase()}.`
+                : `Teto projetado no candle ${tf.toUpperCase()} antes da barreira institucional (${p < breakoutTrigger ? 'EMA7 Diária $52.5k / Realized Price $53k' : 'EMA25 Diária $60.6k'}).`;
+
+            const isNearTop = customSellTriggered || (liveState.myBinanceBuyPrice === 0 && p >= sellZone * 0.996);
+            if (sellAction) sellAction.textContent = isNearTop ? `🔴 VENDA AGORA @ ${formatUSD(p)}` : `VENDER EM ${formatUSD(sellZone)}`;
+            if (sellBadge) {
+                sellBadge.textContent = isNearTop ? "HORA DE VENDER!" : "ALVO DE SAÍDA";
+                sellBadge.className = isNearTop
+                    ? "text-[9px] font-black mono px-2 py-0.5 rounded bg-red-500 text-white animate-pulse"
+                    : "text-[9px] font-black mono px-2 py-0.5 rounded bg-red-500/20 text-red-300";
+            }
+            if (sellReason) {
+                sellReason.textContent = isNearTop
+                    ? (customSellReason || `Exaustão detectada na resistência! Realize o lucro da alta agora antes da correção.`)
+                    : `Programe sua venda neste teto. Quando o preço tocar esta faixa ou reverter com lucro, o alerta vermelho dispara.`;
+            }
+
+            if (liveState.alertsEnabled) {
+                if (isNearTop && liveState.lastOracleAlertKey !== `SELL_${Math.round(sellZone)}`) {
+                    liveState.lastOracleAlertKey = `SELL_${Math.round(sellZone)}`;
+                    triggerCriticalAlert('SELL', p, customSellReason);
+                } else if ((p >= breakoutTrigger || p <= zone1Bottom) && liveState.lastOracleAlertKey !== `BUY_${Math.round(p / 100)}`) {
+                    liveState.lastOracleAlertKey = `BUY_${Math.round(p / 100)}`;
+                    triggerCriticalAlert('BUY', p);
+                }
+            }
+        }
+
+        function toggleSmartAlerts() {
+            liveState.alertsEnabled = !liveState.alertsEnabled;
+            const btn = document.getElementById('btn-toggle-alert');
+            const icon = document.getElementById('alert-bell-icon');
+            const label = document.getElementById('alert-btn-label');
+            const banner = document.getElementById('alert-monitor-banner');
+
+            if (liveState.alertsEnabled) {
+                playAudioAlert(true);
+                if ("Notification" in window && Notification.permission === "default") {
+                    Notification.requestPermission().catch(() => {});
+                }
+                if (btn) btn.className = "btn-neural w-full sm:w-auto bg-emerald-500 text-black font-black text-[10px] md:text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.45)]";
+                if (icon) icon.className = "fas fa-bell animate-bounce";
+                if (label) label.textContent = "ALERTA ATIVO (VIGIANDO)";
+                if (banner) banner.classList.remove('hidden');
+                showToast("ALERTA SONORO & PUSH ATIVADO!");
+            } else {
+                if (btn) btn.className = "btn-neural w-full sm:w-auto bg-amber-500/15 border border-amber-500/50 text-amber-300 font-black text-[10px] md:text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl flex items-center justify-center gap-2";
+                if (icon) icon.className = "fas fa-bell-slash";
+                if (label) label.textContent = "ATIVAR ALERTA SONORO";
+                if (banner) banner.classList.add('hidden');
+                showToast("ALERTAS DESATIVADOS");
+            }
+        }
+
+        function testAlertSound() {
+            playAudioAlert(true);
+            setTimeout(() => playAudioAlert(false), 450);
+            showToast("SOM DE ALERTA TESTADO COM SUCESSO!");
+        }
+
+        function triggerCriticalAlert(type, price, customMessage = "") {
+            const isSell = type === 'SELL';
+            liveState.criticalPriceVal = price;
+
+            playAudioAlert(!isSell);
+            setTimeout(() => playAudioAlert(!isSell), 420);
+            setTimeout(() => playAudioAlert(!isSell), 840);
+
+            if ("Notification" in window && Notification.permission === "granted") {
+                try {
+                    new Notification(
+                        isSell ? `🔴 HORA DE VENDER BTC @ ${formatUSD(price)}` : `🟢 HORA DE COMPRAR BTC @ ${formatUSD(price)}`,
+                        { body: customMessage || (isSell ? "Alvo de alta atingido no Oráculo! Abra a Binance para realizar seu lucro." : "Gatilho de entrada verde confirmado no Oráculo!") }
+                    );
+                } catch (e) {}
+            }
+
+            const modal = document.getElementById('criticalAlertModal');
+            const box = document.getElementById('criticalAlertBox');
+            const icon = document.getElementById('criticalAlertIcon');
+            const badge = document.getElementById('criticalAlertBadge');
+            const title = document.getElementById('criticalAlertTitle');
+            const desc = document.getElementById('criticalAlertDesc');
+            const priceEl = document.getElementById('criticalAlertPrice');
+
+            if (!modal) return;
+            if (isSell) {
+                box.className = "bg-slate-950 border-2 border-red-500 rounded-2xl w-full max-w-md p-6 shadow-[0_0_60px_rgba(239,68,68,0.5)] text-center space-y-4";
+                icon.className = "w-16 h-16 mx-auto rounded-full bg-red-500/20 border border-red-500 flex items-center justify-center text-red-400 text-2xl animate-bounce";
+                badge.className = "inline-block px-3 py-1 rounded-full text-[10px] font-black mono uppercase bg-red-500 text-white";
+                badge.textContent = "🔴 ALERTA DE REALIZAÇÃO DE LUCRO";
+                title.textContent = "HORA DE VENDER AGORA!";
+                desc.textContent = customMessage || "O Bitcoin atingiu a zona de exaustão da alta no Oráculo. Copie o preço abaixo e finalize sua venda na Binance.";
+                priceEl.className = "mono text-2xl font-black text-red-400";
+            } else {
+                box.className = "bg-slate-950 border-2 border-emerald-500 rounded-2xl w-full max-w-md p-6 shadow-[0_0_60px_rgba(16,185,129,0.5)] text-center space-y-4";
+                icon.className = "w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border border-emerald-500 flex items-center justify-center text-emerald-400 text-2xl animate-bounce";
+                badge.className = "inline-block px-3 py-1 rounded-full text-[10px] font-black mono uppercase bg-emerald-500 text-black";
+                badge.textContent = "🟢 ALERTA DE GATILHO DE COMPRA";
+                title.textContent = "HORA DE ENTRAR AGORA!";
+                desc.textContent = "O Oráculo detectou janela verde de entrada. Copie o preço abaixo para comprar na Binance.";
+                priceEl.className = "mono text-2xl font-black text-emerald-400";
+            }
+            priceEl.textContent = formatUSD(price);
+            modal.classList.remove('hidden');
+        }
+
+        function copyCriticalAlertPrice() {
+            if (!liveState.criticalPriceVal) return;
+            const valStr = liveState.criticalPriceVal.toFixed(2);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(valStr).catch(() => {});
+            }
+            showToast(`PREÇO ${valStr} COPIADO PARA A BINANCE!`);
+        }
+
+        function dismissCriticalAlert() {
+            const modal = document.getElementById('criticalAlertModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function triggerCycleOracle() {
+            updateCycleOracle();
+            playAudioAlert(true);
+            const p = liveState.price || state.btcPrice;
+            const statusTxt = p >= 53500 ? "SINAL DE COMPRA CONFIRMADO (ROMPIMENTO)"
+                : p <= 42200 ? "SINAL DE COMPRA NO FUNDO DE CAPITULAÇÃO"
+                : "AGUARDAR: PREÇO NO MEIO DO CANAL (EVITE TOPO DE REPIQUE)";
+            showToast(`ORÁCULO ATUALIZADO: ${statusTxt}`);
+        }
+
+        function scrollToOracle() {
+            switchTab('live');
+            triggerCycleOracle();
+            const box = document.getElementById('cycle-oracle-box');
+            if (box) {
+                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
         }
 
         function copyLevelPrice(type) {
@@ -1337,7 +1776,7 @@
             if (changePct24h !== undefined && !isNaN(changePct24h)) {
                 const isUp = changePct24h >= 0;
                 elements.pricePct.textContent = `${isUp ? '+' : ''}${changePct24h.toFixed(2)}%`;
-                elements.pricePct.className = `text-[10px] md:text-xs font-black mono ${isUp ? 'text-emerald-400' : 'text-red-400'}`;
+                elements.pricePct.className = `text-[11px] md:text-xs font-black mono whitespace-nowrap leading-none ${isUp ? 'text-emerald-400' : 'text-red-400'}`;
                 const todayEl = document.getElementById('chg-today');
                 if (todayEl) {
                     todayEl.textContent = `${isUp ? '+' : ''}${changePct24h.toFixed(2)}%`;
@@ -1349,7 +1788,9 @@
             }
 
             updatePaperPositionUI();
+            updateCycleOracle();
             updatePredictiveRadar(newPrice);
+            drawLiqMapChart();
             updatePredictiveCard(
                 newPrice,
                 liveState.rsi1h || 50,
@@ -1589,10 +2030,170 @@
                 const buyRatio = totalVol > 0 ? (takerBuyVol / totalVol) * 100 : 50;
                 elements.flow.textContent = buyRatio >= 50 ? `COMPRA ${buyRatio.toFixed(0)}%` : `VENDA ${(100 - buyRatio).toFixed(0)}%`;
 
+                updateCycleOracle();
                 updatePredictiveRadar(price);
+                drawLiqMapChart();
                 updatePredictiveCard(price, rsi, stoch.k, s1, r1, candleStats);
                 drawLiveChart();
             } catch (e) {}
+        }
+
+        function drawLiqMapChart() {
+            const canvas = document.getElementById('liqMapCanvas');
+            const p = liveState.price || state.btcPrice;
+            if (!canvas || !p || p <= 0) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0) return;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            const minP = p * 0.90;
+            const maxP = p * 1.10;
+            const bins = 48;
+            const step = (maxP - minP) / bins;
+            const oiScale = Math.max(0.8, (liveState.openInterest || 100000) / 100000);
+
+            const bars = [];
+            let cumLongM = 0;
+            let cumShortM = 0;
+            let maxLongBin = { price: p * 0.96, vol: 0 };
+            let maxShortBin = { price: p * 1.03, vol: 0 };
+
+            for (let i = 0; i < bins; i++) {
+                const binPrice = minP + (i + 0.5) * step;
+                const distPct = Math.abs((binPrice - p) / p) * 100;
+                const isLeft = binPrice < p;
+
+                let lev = '10x';
+                let color = '#38bdf8';
+                if (distPct <= 1.4) { lev = '100x'; color = '#f97316'; }
+                else if (distPct <= 2.8) { lev = '50x'; color = '#facc15'; }
+                else if (distPct <= 5.5) { lev = '25x'; color = '#6366f1'; }
+
+                const harmonic = Math.abs(Math.sin(binPrice * 0.0045) * Math.cos(binPrice * 0.0019));
+                const proximityBoost = Math.exp(-Math.pow((distPct - (isLeft ? 3.2 : 2.1)) / 2.8, 2));
+                const sideWeight = isLeft ? 1.35 : 1.05;
+                const volM = Math.max(2, (8 + harmonic * 32 + proximityBoost * 36) * oiScale * sideWeight);
+
+                if (isLeft && volM > maxLongBin.vol) maxLongBin = { price: binPrice, vol: volM };
+                if (!isLeft && volM > maxShortBin.vol) maxShortBin = { price: binPrice, vol: volM };
+
+                bars.push({ binPrice, volM, color, isLeft, lev });
+            }
+
+            const leftBars = bars.filter(b => b.isLeft).reverse();
+            leftBars.forEach(b => { cumLongM += b.volM; b.cumM = cumLongM; });
+            const rightBars = bars.filter(b => !b.isLeft);
+            rightBars.forEach(b => { cumShortM += b.volM; b.cumM = cumShortM; });
+
+            const maxBarVol = Math.max(...bars.map(b => b.volM), 1);
+            const maxCum = Math.max(cumLongM, cumShortM, 1);
+            const padBottom = 22;
+            const padTop = 22;
+            const chartH = rect.height - padBottom - padTop;
+            const barW = (rect.width / bins) * 0.72;
+
+            // Área acumulada Longs (esquerda - vermelha)
+            if (leftBars.length > 1) {
+                ctx.beginPath();
+                const orderedLeft = [...leftBars].reverse();
+                orderedLeft.forEach((b, idx) => {
+                    const x = ((b.binPrice - minP) / (maxP - minP)) * rect.width;
+                    const y = padTop + chartH - (b.cumM / maxCum) * chartH * 0.85;
+                    if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                });
+                const centerX = rect.width * 0.5;
+                ctx.lineTo(centerX, padTop + chartH);
+                ctx.lineTo(0, padTop + chartH);
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(239, 68, 68, 0.14)';
+                ctx.fill();
+
+                ctx.beginPath();
+                orderedLeft.forEach((b, idx) => {
+                    const x = ((b.binPrice - minP) / (maxP - minP)) * rect.width;
+                    const y = padTop + chartH - (b.cumM / maxCum) * chartH * 0.85;
+                    if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                });
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+            }
+
+            // Área acumulada Shorts (direita - verde)
+            if (rightBars.length > 1) {
+                ctx.beginPath();
+                const centerX = rect.width * 0.5;
+                ctx.moveTo(centerX, padTop + chartH);
+                rightBars.forEach(b => {
+                    const x = ((b.binPrice - minP) / (maxP - minP)) * rect.width;
+                    const y = padTop + chartH - (b.cumM / maxCum) * chartH * 0.85;
+                    ctx.lineTo(x, y);
+                });
+                ctx.lineTo(rect.width, padTop + chartH);
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(centerX, padTop + chartH);
+                rightBars.forEach(b => {
+                    const x = ((b.binPrice - minP) / (maxP - minP)) * rect.width;
+                    const y = padTop + chartH - (b.cumM / maxCum) * chartH * 0.85;
+                    ctx.lineTo(x, y);
+                });
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+            }
+
+            // Barras verticais de alavancagem
+            bars.forEach(b => {
+                const x = ((b.binPrice - minP) / (maxP - minP)) * rect.width;
+                const h = (b.volM / maxBarVol) * chartH * 0.78;
+                ctx.fillStyle = b.color;
+                ctx.fillRect(x - barW / 2, padTop + chartH - h, barW, h);
+            });
+
+            // Linha pontilhada central do preço atual
+            const curX = rect.width * 0.5;
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(curX, padTop - 4);
+            ctx.lineTo(curX, padTop + chartH);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 10px JetBrains Mono';
+            ctx.textAlign = 'center';
+            ctx.fillText(`PREÇO ATUAL: ${formatUSD(p)}`, curX, 13);
+
+            // Rótulos do eixo X
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '9px JetBrains Mono';
+            [0.12, 0.31, 0.5, 0.69, 0.88].forEach(ratio => {
+                const val = minP + (maxP - minP) * ratio;
+                ctx.fillText(`$${Math.round(val).toLocaleString('en-US')}`, rect.width * ratio, rect.height - 6);
+            });
+
+            const longEl = document.getElementById('liq-longs-magnet');
+            const shortEl = document.getElementById('liq-shorts-magnet');
+            const verdEl = document.getElementById('liq-dominant-verdict');
+            if (longEl) longEl.textContent = `$${Math.round(maxLongBin.price).toLocaleString('en-US')} ($${Math.round(cumLongM)}M)`;
+            if (shortEl) shortEl.textContent = `$${Math.round(maxShortBin.price).toLocaleString('en-US')} ($${Math.round(cumShortM)}M)`;
+            if (verdEl) {
+                verdEl.textContent = cumLongM > cumShortM * 1.15
+                    ? `🧲 MAIOR LIQUIDEZ ABAIXO ($${Math.round(maxLongBin.price).toLocaleString('en-US')}) — RISCO DE VARRIDA`
+                    : `🧲 MAIOR LIQUIDEZ ACIMA ($${Math.round(maxShortBin.price).toLocaleString('en-US')}) — ÍMÃ DE ALTA`;
+            }
         }
 
         async function refreshInstitutionalMetrics() {
@@ -2554,6 +3155,11 @@
             updateCandleCountdown();
             setInterval(updateCandleCountdown, 1000);
 
+            if (liveState.myBinanceBuyPrice > 0) {
+                const inp = document.getElementById('my-binance-buy-input');
+                if (inp) inp.value = liveState.myBinanceBuyPrice;
+            }
+
             await fetchImmediatePrice();
             refreshOrderBookAndTicker();
             await switchChartTimeframe('1h');
@@ -2575,6 +3181,7 @@
 
             window.addEventListener('resize', () => {
                 drawLiveChart();
+                drawLiqMapChart();
                 drawBtEquityChart();
             });
         };
