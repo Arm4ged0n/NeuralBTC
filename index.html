@@ -235,7 +235,7 @@
         </div>
     </div>
 
-    <!-- CARD DE ALERTA CRÍTICO EM TELA (PRÉ-ALERTA ANTECIPADO + HORA EXATA DE COMPRAR / VENDER) -->
+    <!-- CARD DE ALERTA CRÍTICO EM TELA (COM TRAVA ANTI-REPETIÇÃO) -->
     <div id="criticalAlertModal" class="hidden fixed inset-0 z-[2500] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
         <div id="criticalAlertBox" class="bg-slate-950 border-2 border-red-500 rounded-2xl w-full max-w-md p-6 shadow-[0_0_60px_rgba(239,68,68,0.5)] text-center space-y-4">
             <div id="criticalAlertIcon" class="w-16 h-16 mx-auto rounded-full bg-red-500/20 border border-red-500 flex items-center justify-center text-red-400 text-2xl animate-bounce">
@@ -485,7 +485,7 @@
             <div id="alert-monitor-banner" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-2 text-[10px] mono">
                 <span class="text-emerald-300 font-black flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    ALERTA ANTECIPADO ATIVO: AVISA 0.35% ANTES (ALGUNS MINUTOS ANTES) E NO TOQUE EXATO!
+                    VIGIA SILENCIOSO ATIVO: SÓ TOCA QUANDO ENCOSTAR NO FUNDO OU NO TOPO!
                 </span>
                 <button onclick="testAlertSound()" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-bold text-[9px] uppercase">Testar Som</button>
             </div>
@@ -494,8 +494,8 @@
             <div class="mb-4 p-3.5 rounded-xl bg-black/80 border border-emerald-500/30">
                 <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
                     <div>
-                        <span class="text-[9px] font-black text-emerald-400 uppercase mono block"><i class="fas fa-crosshairs mr-1"></i>MARCAR MINHA ENTRADA (PARA AVISAR A HORA DE SAIR COM LUCRO)</span>
-                        <p class="text-[10px] text-slate-400">Assim que você entrar (no teste ou na Binance), marque o preço aqui para o painel vigiar e tocar alerta antes do topo:</p>
+                        <span class="text-[9px] font-black text-emerald-400 uppercase mono block"><i class="fas fa-crosshairs mr-1"></i>PASSO 2 (SAÍDA): MARCAR MINHA COMPRA PARA AVISAR A HORA DE VENDER</span>
+                        <p class="text-[10px] text-slate-400">Assim que você comprar (no teste ou na Binance), marque o preço pago aqui para o painel vigiar e avisar antes do topo:</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
                         <div class="relative flex-1 sm:flex-initial">
@@ -504,7 +504,7 @@
                         </div>
                         <button onclick="fillCurrentPriceToTracker()" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-[9px] font-black uppercase mono" title="Usar preço atual">Preço Atual</button>
                         <button onclick="registerMyBinanceBuy()" class="btn-neural px-4 py-2 rounded-xl bg-emerald-500 text-black font-black text-[10px] uppercase tracking-wider">
-                            <i class="fas fa-check-circle mr-1"></i> MARCAR ENTRADA & VIGIAR SAÍDA
+                            <i class="fas fa-check-circle mr-1"></i> MARCAR COMPRA & VIGIAR SAÍDA
                         </button>
                     </div>
                 </div>
@@ -524,8 +524,8 @@
             <div class="mb-4 p-3.5 rounded-xl bg-black/80 border border-cyan-500/30">
                 <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
                     <div>
-                        <span class="text-[9px] font-black text-cyan-400 uppercase mono block"><i class="fas fa-bell mr-1"></i>FIXAR PREÇO ALVO PARA ENTRADA (AVISA MINUTOS ANTES DE CHEGAR)</span>
-                        <p class="text-[10px] text-slate-400">Fixe o preço desejado (ex: <b class="text-emerald-300">$49.500</b> no fundo ou <b class="text-amber-300">$51.550</b> no rompimento) para tocar alerta antecipado:</p>
+                        <span class="text-[9px] font-black text-cyan-400 uppercase mono block"><i class="fas fa-bell mr-1"></i>PASSO 1 (ENTRADA): FIXAR PREÇO ALVO PARA COMPRAR</span>
+                        <p class="text-[10px] text-slate-400">Fixe o preço desejado (ex: <b class="text-emerald-300">$49.500</b> no fundo ou <b class="text-amber-300">$51.550</b> no rompimento) para tocar alerta minutos antes:</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
                         <div class="relative flex-1 sm:flex-initial">
@@ -1253,8 +1253,7 @@
             activePosition: null,
             btEquityPoints: [1000],
             alertsEnabled: false,
-            lastOracleAlertKey: '',
-            lastPreAlertKey: '',
+            silencedAlerts: {},
             criticalPriceVal: 0,
             myBinanceBuyPrice: 0,
             myBinancePeakPrice: 0,
@@ -1287,6 +1286,17 @@
                 liveState.targetBuyWatchDir = savedWatchDir || 'DOWN';
             }
         } catch (e) {}
+
+        // VERIFICA SE UM ALERTA JÁ TOCOU NOS ÚLTIMOS 15 MINUTOS (IMPEDE REPETIÇÃO)
+        function canTriggerAlertKey(key) {
+            const modal = document.getElementById('criticalAlertModal');
+            if (modal && !modal.classList.contains('hidden')) return false;
+            const lastTime = liveState.silencedAlerts[key] || 0;
+            const fifteenMinsMs = 15 * 60 * 1000;
+            if (Date.now() - lastTime < fifteenMinsMs) return false;
+            liveState.silencedAlerts[key] = Date.now();
+            return true;
+        }
 
         // ATUALIZA A BÚSSOLA UNIFICADA DE 4 RESPOSTAS NO TOPO DA TELA
         function updateDecisionCompass() {
@@ -1368,11 +1378,10 @@
                 showToast("DIGITE O PREÇO ALVO DE ENTRADA (EX: 49500)!");
                 return;
             }
-            const curP = liveState.price || state.btcPrice || 50284;
+            const curP = liveState.price || state.btcPrice || 50378;
             liveState.targetBuyWatchPrice = val;
             liveState.targetBuyWatchDir = val <= curP ? 'DOWN' : 'UP';
-            liveState.lastOracleAlertKey = '';
-            liveState.lastPreAlertKey = '';
+            liveState.silencedAlerts = {};
             try {
                 localStorage.setItem('nt_target_buy_watch', val.toString());
                 localStorage.setItem('nt_target_buy_dir', liveState.targetBuyWatchDir);
@@ -1413,8 +1422,7 @@
             }
             liveState.myBinanceBuyPrice = val;
             liveState.myBinancePeakPrice = Math.max(val, liveState.price || val);
-            liveState.lastOracleAlertKey = '';
-            liveState.lastPreAlertKey = '';
+            liveState.silencedAlerts = {};
             try { localStorage.setItem('nt_my_binance_buy', val.toString()); } catch (e) {}
 
             if (!liveState.alertsEnabled) {
@@ -1447,7 +1455,6 @@
             const p = liveState.price || state.btcPrice;
             if (!p || p <= 0) return;
 
-            const breakoutTrigger = 53500;
             const dynamicSupport = liveState.lockedBottom || liveState.pivotS1 || (p * 0.985);
             const dynamicResistance = liveState.lockedTop || liveState.pivotR1 || (p * 1.022);
 
@@ -1499,12 +1506,12 @@
                 }
 
                 const pullbackFromPeak = ((liveState.myBinancePeakPrice - p) / liveState.myBinancePeakPrice) * 100;
-                if (p >= personalTarget * 0.997) {
+                if (p >= personalTarget * 0.9985) {
                     customSellTriggered = true;
                     customSellReason = `META ATINGIDA! Você entrou em ${formatUSD(myBuy)} e agora está em ${formatUSD(p)} (+${profitPct.toFixed(2)}%). Hora de sair com lucro!`;
-                } else if (p >= personalTarget * 0.9935) {
+                } else if (p >= personalTarget * 0.9965) {
                     preSellWarning = true;
-                    preSellReason = `PREPARE A SAÍDA (ALGUNS MINUTOS ANTES): O BTC está em ${formatUSD(p)}, a apenas 0.35% do seu alvo de venda (${formatUSD(personalTarget)})!`;
+                    preSellReason = `PREPARE A SAÍDA (ALGUNS MINUTOS ANTES): O BTC está em ${formatUSD(p)}, a menos de 0.35% do seu alvo de venda (${formatUSD(personalTarget)})!`;
                 } else if (profitPct >= 1.2 && pullbackFromPeak >= 0.65 && liveState.obiRatio < 46) {
                     customSellTriggered = true;
                     customSellReason = `REVERSÃO NO TOPO DETECTADA! Alta bateu ${formatUSD(liveState.myBinancePeakPrice)} e virou para queda. Garanta seus +${profitPct.toFixed(2)}% agora!`;
@@ -1569,20 +1576,16 @@
                 watchBar.classList.add('hidden');
             }
 
-            // Pré-alerta automático também nos suportes e resistências dinâmicos do painel
-            if (!preBuyWarning && p > dynamicSupport && ((p - dynamicSupport) / p) <= 0.0035) {
+            // Pré-alerta e toque apenas nos suportes e resistências reais (NUNCA no meio do canal)
+            const touchedDynamicSupport = p <= dynamicSupport * 1.0015 && (liveState.clv > -0.15 || liveState.obiRatio >= 50);
+            if (!preBuyWarning && !touchedDynamicSupport && p > dynamicSupport && ((p - dynamicSupport) / p) <= 0.0035) {
                 preBuyWarning = true;
                 preBuyReason = `APROXIMANDO DO FUNDO (${formatUSD(dynamicSupport)}): Preço atual ${formatUSD(p)} está a menos de 0.35% da zona de compra. Prepare-se!`;
             }
-            if (!preSellWarning && liveState.myBinanceBuyPrice === 0 && p < sellZone && ((sellZone - p) / p) <= 0.0035) {
+            if (!preSellWarning && liveState.myBinanceBuyPrice === 0 && p < sellZone * 0.9985 && ((sellZone - p) / p) <= 0.0035) {
                 preSellWarning = true;
                 preSellReason = `APROXIMANDO DO TOPO (${formatUSD(sellZone)}): Preço atual ${formatUSD(p)} está a menos de 0.35% da resistência de venda. Prepare a saída!`;
             }
-
-            const t1h = liveState.mtfTrends['1h'];
-            const t4h = liveState.mtfTrends['4h'];
-            const isUptrendBreakout = (t1h === 'ALTA' && t4h === 'ALTA') || (t1h === 'ALTA' && liveState.obiRatio >= 56 && p >= (liveState.vwap || p));
-            const touchedDynamicSupport = p <= dynamicSupport * 1.003 && (liveState.clv > -0.15 || liveState.obiRatio >= 50);
 
             if (customBuyTriggered) {
                 rallyTarget = Math.max(rallyTarget, p * 1.032);
@@ -1590,18 +1593,6 @@
                 if (entryBadge) { entryBadge.textContent = "🟢 ALVO FIXADO ATINGIDO!"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
                 if (entryAction) { entryAction.textContent = `ENTRAR AGORA @ ${formatUSD(p)}`; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
                 if (entryReason) entryReason.textContent = customBuyReason;
-            } else if (p >= breakoutTrigger) {
-                rallyTarget = Math.max(rallyTarget, 60620);
-                if (!liveState.myBinanceBuyPrice) sellZone = 60620;
-                if (entryBadge) { entryBadge.textContent = "🟢 ENTRAR AGORA"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
-                if (entryAction) { entryAction.textContent = "COMPRAR RETOMADA DE ALTA"; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
-                if (entryReason) entryReason.textContent = `BTC reconquistou o Realized Price ($ 53.000,00) e EMA7 diária. Tendência primária virou para alta.`;
-            } else if (isUptrendBreakout) {
-                rallyTarget = Math.max(rallyTarget, p * 1.032);
-                if (!liveState.myBinanceBuyPrice) sellZone = rallyTarget;
-                if (entryBadge) { entryBadge.textContent = "🟢 TENDÊNCIA DE ALTA"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
-                if (entryAction) { entryAction.textContent = `ENTRAR NA ALTA @ ${formatUSD(p)}`; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
-                if (entryReason) entryReason.textContent = `1H e 4H alinhados em ALTA acima da VWAP (${formatUSD(liveState.vwap)}) com força compradora (${liveState.obiRatio.toFixed(0)}%). Alvo projetado em ${formatUSD(sellZone)}.`;
             } else if (touchedDynamicSupport) {
                 if (entryBadge) { entryBadge.textContent = "🟢 ENTRAR NO SUPORTE"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
                 if (entryAction) { entryAction.textContent = `COMPRAR RETESTE @ ${formatUSD(p)}`; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
@@ -1609,9 +1600,9 @@
             } else {
                 const distToSup = (((p - dynamicSupport) / p) * 100).toFixed(2);
                 const distToRes = (((dynamicResistance - p) / p) * 100).toFixed(2);
-                if (entryBadge) { entryBadge.textContent = preBuyWarning ? "🟡 CHEGANDO NO FUNDO!" : "🟡 AGUARDAR GATILHO"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-amber-500 text-black"; }
-                if (entryAction) { entryAction.textContent = `RETESTE ${formatUSD(dynamicSupport)} OU ROMPER ${formatUSD(dynamicResistance)}`; entryAction.className = "text-sm font-black text-amber-400 mono mt-1"; }
-                if (entryReason) entryReason.textContent = `Entre no recuo de -${distToSup}% (${formatUSD(dynamicSupport)}) se segurar, ou no rompimento de +${distToRes}% (${formatUSD(dynamicResistance)}) com força compradora.`;
+                if (entryBadge) { entryBadge.textContent = preBuyWarning ? "🟡 CHEGANDO NO FUNDO!" : "🟡 AGUARDAR EXTREMOS"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-amber-500 text-black"; }
+                if (entryAction) { entryAction.textContent = `FUNDO ${formatUSD(dynamicSupport)} | ROMPER ${formatUSD(dynamicResistance)}`; entryAction.className = "text-sm font-black text-amber-400 mono mt-1"; }
+                if (entryReason) entryReason.textContent = `Não compre no meio. Aguarde recuo de -${distToSup}% (${formatUSD(dynamicSupport)}) ou rompimento de +${distToRes}% (${formatUSD(dynamicResistance)}).`;
             }
 
             if (durBadge) durBadge.textContent = durationMap[tf] || '4H A 12H';
@@ -1620,7 +1611,7 @@
                 ? `Alvo calculado sobre a sua entrada marcada em ${formatUSD(liveState.myBinanceBuyPrice)} no tempo gráfico ${tf.toUpperCase()}.`
                 : `Teto projetado no candle ${tf.toUpperCase()} pela resistência dinâmica e projeção VWAP atual.`;
 
-            const isNearTop = customSellTriggered || (liveState.myBinanceBuyPrice === 0 && p >= sellZone * 0.996);
+            const isNearTop = customSellTriggered || (liveState.myBinanceBuyPrice === 0 && p >= sellZone * 0.9985);
             if (sellAction) sellAction.textContent = isNearTop ? `🔴 VENDA AGORA @ ${formatUSD(p)}` : `VENDER EM ${formatUSD(sellZone)}`;
             if (sellBadge) {
                 sellBadge.textContent = isNearTop ? "HORA DE VENDER!" : preSellWarning ? "CHEGANDO NO TOPO!" : "ALVO DE SAÍDA";
@@ -1636,19 +1627,15 @@
                     : `Programe sua venda neste teto. Você será avisado 0.35% antes e no instante do toque.`;
             }
 
-            // DISPARO AUTOMÁTICO DE ALERTA (PRÉ-ALERTA ANTECIPADO + GATILHO FINAL)
+            // DISPARO AUTOMÁTICO CONTROLADO (SOMENTE NOS EXTREMOS REAIS + TRAVA DE 15 MINUTOS)
             if (liveState.alertsEnabled) {
-                if (isNearTop && liveState.lastOracleAlertKey !== `SELL_${Math.round(sellZone)}`) {
-                    liveState.lastOracleAlertKey = `SELL_${Math.round(sellZone)}`;
+                if (isNearTop && canTriggerAlertKey(`SELL_${Math.round(sellZone)}`)) {
                     triggerCriticalAlert('SELL', p, customSellReason);
-                } else if ((customBuyTriggered || p >= breakoutTrigger || isUptrendBreakout || touchedDynamicSupport) && liveState.lastOracleAlertKey !== `BUY_${Math.round(p / 100)}`) {
-                    liveState.lastOracleAlertKey = `BUY_${Math.round(p / 100)}`;
+                } else if ((customBuyTriggered || touchedDynamicSupport) && canTriggerAlertKey(`BUY_${Math.round(dynamicSupport)}`)) {
                     triggerCriticalAlert('BUY', p, customBuyReason);
-                } else if (preSellWarning && liveState.lastPreAlertKey !== `PRESELL_${Math.round(sellZone)}`) {
-                    liveState.lastPreAlertKey = `PRESELL_${Math.round(sellZone)}`;
+                } else if (preSellWarning && canTriggerAlertKey(`PRESELL_${Math.round(sellZone)}`)) {
                     triggerCriticalAlert('PRE_SELL', p, preSellReason);
-                } else if (preBuyWarning && liveState.lastPreAlertKey !== `PREBUY_${Math.round(dynamicSupport)}`) {
-                    liveState.lastPreAlertKey = `PREBUY_${Math.round(dynamicSupport)}`;
+                } else if (preBuyWarning && canTriggerAlertKey(`PREBUY_${Math.round(dynamicSupport)}`)) {
                     triggerCriticalAlert('PRE_BUY', p, preBuyReason);
                 }
             }
@@ -1670,7 +1657,7 @@
                 if (icon) icon.className = "fas fa-bell animate-bounce";
                 if (label) label.textContent = "ALERTA ANTECIPADO ATIVO";
                 if (banner) banner.classList.remove('hidden');
-                showToast("ALERTA ANTECIPADO ATIVO (AVISA MINUTOS ANTES)!");
+                showToast("VIGIA SILENCIOSO ATIVO: SÓ TOCA NOS EXTREMOS!");
             } else {
                 if (btn) btn.className = "btn-neural flex-1 sm:flex-initial bg-amber-500 text-black font-black text-[10px] md:text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(245,158,11,0.4)]";
                 if (icon) icon.className = "fas fa-bell-slash";
@@ -1758,19 +1745,13 @@
         function dismissCriticalAlert() {
             const modal = document.getElementById('criticalAlertModal');
             if (modal) modal.classList.add('hidden');
+            showToast("ALERTA SILENCIADO POR 15 MINUTOS");
         }
 
         function triggerCycleOracle() {
             updateCycleOracle();
             updateDecisionCompass();
-            playAudioAlert(true);
-            const p = liveState.price || state.btcPrice;
-            const t1h = liveState.mtfTrends['1h'];
-            const t4h = liveState.mtfTrends['4h'];
-            const statusTxt = (p >= 53500 || (t1h === 'ALTA' && t4h === 'ALTA'))
-                ? "SINAL DE COMPRA CONFIRMADO (TENDÊNCIA DE ALTA)"
-                : "AGUARDAR RETESTE NO SUPORTE OU ROMPIMENTO";
-            showToast(`BÚSSOLA ATUALIZADA: ${statusTxt}`);
+            showToast("BÚSSOLA E ALVOS ATUALIZADOS!");
         }
 
         function scrollToOracle() {
@@ -1897,7 +1878,7 @@
                 const totalExposureUSDT = usdtMargin * lev;
                 const totalMarginBRL = brlVal * lev;
 
-                const entryRef = liveState.lockedEntry || liveState.price || 50284;
+                const entryRef = liveState.lockedEntry || liveState.price || 50378;
                 const tpRef = liveState.lockedTp || (entryRef * 1.022);
                 const slRef = liveState.lockedSl || (entryRef * 0.988);
 
@@ -2325,8 +2306,8 @@
                     let calcBot = (s1 * 0.50) + (liveState.vwapLower * 0.35) + (wallBid * 0.15);
                     let calcTop = (r1 * 0.50) + (liveState.vwapUpper * 0.35) + (wallAsk * 0.15);
 
-                    if (calcBot >= lastC) calcBot = lastC * 0.988;
-                    if (calcTop <= lastC) calcTop = lastC * 1.012;
+                    if (calcBot >= lastC * 0.994) calcBot = lastC * 0.985;
+                    if (calcTop <= lastC * 1.006) calcTop = lastC * 1.015;
 
                     const atr = (lastH - lastL) || (lastC * 0.012);
                     liveState.lockedBottom = calcBot;
@@ -2559,7 +2540,7 @@
         }
 
         async function refreshInstitutionalMetrics() {
-            const refPrice = liveState.price || state.btcPrice || 50284;
+            const refPrice = liveState.price || state.btcPrice || 50378;
             try {
                 const premRes = await fetch(`${BINANCE_FAPI}/fapi/v1/premiumIndex?symbol=${SYMBOL}`);
                 if (premRes.ok) {
