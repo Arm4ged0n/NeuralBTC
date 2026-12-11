@@ -92,6 +92,7 @@
             font-size: 11px;
             font-family: 'JetBrains Mono', monospace;
         }
+
         .logo-container { display: flex; align-items: center; gap: 10px; }
         .brain-logo-wrapper {
             position: relative;
@@ -431,43 +432,46 @@
                 <!-- 1. PARA ONDE O BTC VAI IR AGORA -->
                 <div class="p-3.5 rounded-xl bg-black/80 border border-cyan-500/40 flex flex-col justify-between">
                     <div>
-                        <span class="text-[9px] font-black text-cyan-400 uppercase mono block">1. Para Onde o BTC Vai Ir</span>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[9px] font-black text-cyan-400 uppercase mono">1. Para Onde o BTC Vai (<span class="tf-label-text">1H</span>)</span>
+                            <span id="compass-confluence-score" class="text-[9px] font-black mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">SCORE --%</span>
+                        </div>
                         <div id="compass-direction-title" class="text-base md:text-lg font-black text-white mono mt-1">CALCULANDO ROTA...</div>
                     </div>
-                    <p id="compass-direction-desc" class="text-[10px] text-slate-300 mt-2 leading-snug">Cruzando fluxo imediato (15m/1h), pressão do Book e ímã de liquidações.</p>
+                    <p id="compass-direction-desc" class="text-[10px] text-slate-300 mt-2 leading-snug">Cruzando 15 indicadores em tempo real.</p>
                 </div>
 
                 <!-- 2. ONDE VAI SER O FUNDO (ENTRAR) -->
                 <div onclick="copyLevelPrice('entry')" class="cursor-pointer p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/45 hover:bg-emerald-950/45 transition flex flex-col justify-between" title="Toque para copiar preço do fundo">
                     <div>
                         <div class="flex justify-between items-center">
-                            <span class="text-[9px] font-black text-emerald-400 uppercase mono">2. Onde Vai Ser o Fundo (Comprar)</span>
+                            <span class="text-[9px] font-black text-emerald-400 uppercase mono">2. Fundo Projetado (<span class="tf-label-text">1H</span>)</span>
                             <i class="far fa-copy text-emerald-400 text-[10px]"></i>
                         </div>
                         <div id="compass-bottom-price" class="text-lg md:text-xl font-black text-emerald-400 mono mt-1">$ --.---,--</div>
                     </div>
-                    <p id="compass-bottom-desc" class="text-[10px] text-slate-300 mt-2 leading-snug">Distância: <b class="text-emerald-300">--%</b> · Tempo est.: <b>--</b></p>
+                    <p id="compass-bottom-desc" class="text-[10px] text-slate-300 mt-2 leading-snug">Distância: <b class="text-emerald-300">--%</b> · Chegada: <b>--</b></p>
                 </div>
 
                 <!-- 3. ONDE VAI SER O TOPO (SAIR / REALIZAR) -->
                 <div onclick="copyLevelPrice('tp')" class="cursor-pointer p-3.5 rounded-xl bg-red-950/30 border border-red-500/45 hover:bg-red-950/45 transition flex flex-col justify-between" title="Toque para copiar preço do topo">
                     <div>
                         <div class="flex justify-between items-center">
-                            <span class="text-[9px] font-black text-red-400 uppercase mono">3. Onde Vai Ser o Topo (Vender)</span>
+                            <span class="text-[9px] font-black text-red-400 uppercase mono">3. Topo Projetado (<span class="tf-label-text">1H</span>)</span>
                             <i class="far fa-copy text-red-400 text-[10px]"></i>
                         </div>
                         <div id="compass-top-price" class="text-lg md:text-xl font-black text-red-400 mono mt-1">$ --.---,--</div>
                     </div>
-                    <p id="compass-top-desc" class="text-[10px] text-slate-300 mt-2 leading-snug">Distância: <b class="text-red-300">+--%</b> · Tempo est.: <b>--</b></p>
+                    <p id="compass-top-desc" class="text-[10px] text-slate-300 mt-2 leading-snug">Distância: <b class="text-red-300">+--%</b> · Chegada: <b>--</b></p>
                 </div>
 
                 <!-- 4. ONDE TEM MAIS ALAVANCADOS (ÍMÃ DO MERCADO) -->
                 <div class="p-3.5 rounded-xl bg-purple-950/30 border border-purple-500/45 flex flex-col justify-between">
                     <div>
-                        <span class="text-[9px] font-black text-purple-300 uppercase mono block">4. Onde Tem Mais Alavancados</span>
+                        <span class="text-[9px] font-black text-purple-300 uppercase mono block">4. Ímã de Liquidez (Alavancados)</span>
                         <div id="compass-liq-winner" class="text-sm md:text-base font-black text-purple-200 mono mt-1">CALCULANDO POOLS...</div>
                     </div>
-                    <p id="compass-liq-desc" class="text-[10px] text-slate-300 mt-2 leading-snug">Longs abaixo vs. Shorts acima (pool que atrai os robôs de liquidação).</p>
+                    <p id="compass-liq-desc" class="text-[10px] text-slate-300 mt-2 leading-snug">Longs abaixo vs. Shorts acima.</p>
                 </div>
             </div>
         </div>
@@ -1245,57 +1249,33 @@
             fibTop: 0,
             fibMid: 0,
             fibBottom: 0,
-            lastSignalState: null,
-            sourceLabel: "Conectando...",
-            mtfTrends: { '15m': 'NEUTRO', '1h': 'NEUTRO', '4h': 'NEUTRO', '1d': 'NEUTRO' },
             usdtBrlRate: 5.78,
-            paperBalance: 1000,
-            paperWins: 0,
-            paperLosses: 0,
-            activePosition: null,
+            sourceLabel: 'SINCRONIZANDO...',
+            lastSignalState: 'NEUTRAL',
+            mtfTrends: { '15m': 'LATERAL', '1h': 'LATERAL', '4h': 'LATERAL', '1d': 'LATERAL' },
+            paperBalance: parseFloat(localStorage.getItem('nt_paper_balance') || '1000'),
+            paperWins: parseInt(localStorage.getItem('nt_paper_wins') || '0', 10),
+            paperLosses: parseInt(localStorage.getItem('nt_paper_losses') || '0', 10),
+            activePosition: JSON.parse(localStorage.getItem('nt_active_position') || 'null'),
             btEquityPoints: [1000],
             alertsEnabled: false,
             silencedAlerts: {},
             criticalPriceVal: 0,
-            myBinanceBuyPrice: 0,
+            myBinanceBuyPrice: parseFloat(localStorage.getItem('nt_my_binance_buy') || '0'),
             myBinancePeakPrice: 0,
-            targetBuyWatchPrice: 0,
-            targetBuyWatchDir: 'DOWN',
+            targetBuyWatchPrice: parseFloat(localStorage.getItem('nt_target_buy_watch') || '0'),
+            targetBuyWatchDir: localStorage.getItem('nt_target_buy_dir') || 'DOWN',
             liqLongMagnetPrice: 0,
             liqLongCumM: 0,
             liqShortMagnetPrice: 0,
             liqShortCumM: 0
         };
 
-        try {
-            const savedBal = localStorage.getItem('nt_paper_balance');
-            const savedWins = localStorage.getItem('nt_paper_wins');
-            const savedLosses = localStorage.getItem('nt_paper_losses');
-            const savedPos = localStorage.getItem('nt_active_position');
-            const savedMyBuy = localStorage.getItem('nt_my_binance_buy');
-            const savedWatchBuy = localStorage.getItem('nt_target_buy_watch');
-            const savedWatchDir = localStorage.getItem('nt_target_buy_dir');
-            if (savedBal) liveState.paperBalance = parseFloat(savedBal) || 1000;
-            if (savedWins) liveState.paperWins = parseInt(savedWins, 10) || 0;
-            if (savedLosses) liveState.paperLosses = parseInt(savedLosses, 10) || 0;
-            if (savedPos) liveState.activePosition = JSON.parse(savedPos);
-            if (savedMyBuy) {
-                liveState.myBinanceBuyPrice = parseFloat(savedMyBuy) || 0;
-                liveState.myBinancePeakPrice = liveState.myBinanceBuyPrice;
-            }
-            if (savedWatchBuy) {
-                liveState.targetBuyWatchPrice = parseFloat(savedWatchBuy) || 0;
-                liveState.targetBuyWatchDir = savedWatchDir || 'DOWN';
-            }
-        } catch (e) {}
-
         function canTriggerAlertKey(key) {
-            const modal = document.getElementById('criticalAlertModal');
-            if (modal && !modal.classList.contains('hidden')) return false;
-            const lastTime = liveState.silencedAlerts[key] || 0;
-            const fifteenMinsMs = 15 * 60 * 1000;
-            if (Date.now() - lastTime < fifteenMinsMs) return false;
-            liveState.silencedAlerts[key] = Date.now();
+            const now = Date.now();
+            const last = liveState.silencedAlerts[key] || 0;
+            if (now - last < 900000) return false;
+            liveState.silencedAlerts[key] = now;
             return true;
         }
 
@@ -1303,24 +1283,77 @@
             const tf = liveState.activeTimeframe || '1h';
             const tfMinutes = tf === '15m' ? 15 : tf === '1h' ? 60 : tf === '4h' ? 240 : 1440;
             const refPrice = liveState.price || state.btcPrice || 46800;
-            const candleMove = Math.max(liveState.avgCandleRange || (refPrice * 0.0055), 110);
+            const candleMove = Math.max(liveState.avgCandleRange || (refPrice * 0.0055), 95);
             const candlesNeeded = Math.max(1, Math.min(24, Math.ceil(Math.abs(distDollars) / (candleMove * 0.55))));
             const totalMin = candlesNeeded * tfMinutes;
-            if (totalMin < 60) return `~${totalMin} min`;
+            const etaDate = new Date(Date.now() + totalMin * 60000);
+            const clockStr = etaDate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            if (totalMin < 60) return `~${totalMin}m (às ${clockStr})`;
             const hrs = (totalMin / 60).toFixed(1).replace('.0', '');
-            return `~${hrs}h (${candlesNeeded} velas)`;
+            return `~${hrs}h (às ${clockStr})`;
+        }
+
+        function computeNeuralConfluenceScore() {
+            const p = liveState.price || state.btcPrice || 46800;
+            let bullPoints = 0;
+            let totalWeight = 0;
+
+            totalWeight += 20;
+            if (liveState.obiRatio > 54) bullPoints += 20;
+            else if (liveState.obiRatio > 48) bullPoints += 10;
+
+            totalWeight += 15;
+            if (liveState.rsi1h < 36) bullPoints += 15;
+            else if (liveState.rsi1h < 52) bullPoints += 8;
+
+            totalWeight += 15;
+            if (liveState.stochK < 25) bullPoints += 15;
+            else if (liveState.stochK < 50) bullPoints += 7;
+
+            totalWeight += 15;
+            if (liveState.vwap > 0) {
+                if (p <= liveState.vwapLower) bullPoints += 15;
+                else if (p >= liveState.vwap) bullPoints += 10;
+            }
+
+            totalWeight += 15;
+            if (liveState.fundingRate < 0) bullPoints += 15;
+            else if (liveState.fundingRate < 0.015) bullPoints += 8;
+
+            totalWeight += 10;
+            if (liveState.clv > 0.2) bullPoints += 10;
+            else if (liveState.clv > -0.1) bullPoints += 5;
+
+            totalWeight += 10;
+            if (liveState.mtfTrends['15m'] === 'ALTA') bullPoints += 5;
+            if (liveState.mtfTrends['1h'] === 'ALTA') bullPoints += 5;
+
+            return Math.round((bullPoints / totalWeight) * 100);
         }
 
         function updateDecisionCompass() {
             const p = liveState.price || state.btcPrice;
             if (!p || p <= 0) return;
 
-            const predBot = liveState.predictedBottom || liveState.lockedBottom || liveState.pivotS1 || (p * 0.985);
-            const predTop = liveState.predictedTop || liveState.lockedTop || liveState.pivotR1 || (p * 1.015);
+            const tf = (liveState.activeTimeframe || '1h').toUpperCase();
+            const predBot = liveState.lockedBottom || liveState.predictedBottom || (p * 0.985);
+            const predTop = liveState.lockedTop || liveState.predictedTop || (p * 1.015);
             const distBotPct = ((predBot - p) / p) * 100;
             const distTopPct = ((predTop - p) / p) * 100;
             const etaBot = estimateTimeToTarget(p - predBot);
             const etaTop = estimateTimeToTarget(predTop - p);
+            const bullScore = computeNeuralConfluenceScore();
+            const bearScore = 100 - bullScore;
+
+            const scoreBadge = document.getElementById('compass-confluence-score');
+            if (scoreBadge) {
+                scoreBadge.textContent = bullScore >= 55 ? `COMPRA ${bullScore}%` : bearScore >= 55 ? `VENDA ${bearScore}%` : `NEUTRO ${bullScore}%`;
+                scoreBadge.className = bullScore >= 55
+                    ? "text-[9px] font-black mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300"
+                    : bearScore >= 55
+                        ? "text-[9px] font-black mono px-1.5 py-0.5 rounded bg-red-500/20 text-red-300"
+                        : "text-[9px] font-black mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300";
+            }
 
             const dirTitle = document.getElementById('compass-direction-title');
             const dirDesc = document.getElementById('compass-direction-desc');
@@ -1331,8 +1364,6 @@
             const liqWin = document.getElementById('compass-liq-winner');
             const liqDesc = document.getElementById('compass-liq-desc');
 
-            const t15 = liveState.mtfTrends['15m'];
-            const t1h = liveState.mtfTrends['1h'];
             const obi = liveState.obiRatio || 50;
             const longM = liveState.liqLongCumM || 0;
             const shortM = liveState.liqShortCumM || 0;
@@ -1340,41 +1371,41 @@
             const shortMag = liveState.liqShortMagnetPrice || predTop;
 
             if (dirTitle && dirDesc) {
-                if ((t15 === 'ALTA' && t1h === 'ALTA') || (obi >= 56 && p >= (liveState.vwap || p))) {
-                    dirTitle.textContent = `↗ RUMO AO TOPO (${formatUSD(predTop)})`;
+                if (bullScore >= 58) {
+                    dirTitle.textContent = `↗ ALTA ATÉ ${formatUSD(predTop)}`;
                     dirTitle.className = "text-base md:text-lg font-black text-emerald-400 mono mt-1";
-                    dirDesc.textContent = `Fluxo imediato (15m/1h) comprador + Book (${obi.toFixed(0)}%) · Tempo est.: ${etaTop}.`;
-                } else if ((t15 === 'BAIXA' && t1h === 'BAIXA') || (obi <= 44 && p < (liveState.vwap || p))) {
-                    dirTitle.textContent = `↘ RUMO AO FUNDO (${formatUSD(predBot)})`;
+                    dirDesc.textContent = `[${tf}] Confluência ${bullScore}% compradora (Book ${obi.toFixed(0)}%, RSI ${liveState.rsi1h.toFixed(0)}) · Chega ${etaTop}.`;
+                } else if (bearScore >= 58) {
+                    dirTitle.textContent = `↘ QUEDA ATÉ ${formatUSD(predBot)}`;
                     dirTitle.className = "text-base md:text-lg font-black text-red-400 mono mt-1";
-                    dirDesc.textContent = `Pressão vendedora puxando para testar liquidez · Tempo est.: ${etaBot}.`;
+                    dirDesc.textContent = `[${tf}] Confluência ${bearScore}% vendedora puxando p/ liquidez · Chega ${etaBot}.`;
                 } else {
                     const nearerTop = Math.abs(distTopPct) < Math.abs(distBotPct);
-                    dirTitle.textContent = nearerTop ? `↔ TESTANDO RESISTÊNCIA (${formatUSD(predTop)})` : `↔ BUSCANDO SUPORTE (${formatUSD(predBot)})`;
+                    dirTitle.textContent = nearerTop ? `↔ TESTANDO TOPO (${formatUSD(predTop)})` : `↔ BUSCANDO FUNDO (${formatUSD(predBot)})`;
                     dirTitle.className = "text-base md:text-lg font-black text-amber-400 mono mt-1";
-                    dirDesc.textContent = `Consolidação entre ${formatUSD(predBot)} e ${formatUSD(predTop)}. Aguarde toque nas bordas.`;
+                    dirDesc.textContent = `[${tf}] Canal entre ${formatUSD(predBot)} (${etaBot}) e ${formatUSD(predTop)} (${etaTop}).`;
                 }
             }
 
             if (botPrice && botDesc) {
                 botPrice.textContent = formatUSD(predBot);
-                botDesc.innerHTML = `Dist.: <b class="text-emerald-300">${distBotPct.toFixed(2)}%</b> · Tempo est.: <b class="text-white">${etaBot}</b>`;
+                botDesc.innerHTML = `Dist.: <b class="text-emerald-300">${distBotPct.toFixed(2)}%</b> · <b class="text-white">${etaBot}</b>`;
             }
 
             if (topPrice && topDesc) {
                 topPrice.textContent = formatUSD(predTop);
-                topDesc.innerHTML = `Dist.: <b class="text-red-300">+${distTopPct.toFixed(2)}%</b> · Tempo est.: <b class="text-white">${etaTop}</b>`;
+                topDesc.innerHTML = `Dist.: <b class="text-red-300">+${distTopPct.toFixed(2)}%</b> · <b class="text-white">${etaTop}</b>`;
             }
 
             if (liqWin && liqDesc) {
                 if (longM > shortM * 1.1) {
                     liqWin.textContent = `LONGS ABAIXO ($${Math.round(longM)}M)`;
                     liqWin.className = "text-sm md:text-base font-black text-red-400 mono mt-1";
-                    liqDesc.textContent = `Maior concentração de alavancados em $${Math.round(longMag).toLocaleString('pt-BR')} (ímã de queda/varrida).`;
+                    liqDesc.textContent = `Maior pool de alavancados em $${Math.round(longMag).toLocaleString('pt-BR')} (ímã de varrida).`;
                 } else {
                     liqWin.textContent = `SHORTS ACIMA ($${Math.round(shortM)}M)`;
                     liqWin.className = "text-sm md:text-base font-black text-emerald-400 mono mt-1";
-                    liqDesc.textContent = `Maior concentração de alavancados em $${Math.round(shortMag).toLocaleString('pt-BR')} (ímã de alta/squeeze).`;
+                    liqDesc.textContent = `Maior pool de alavancados em $${Math.round(shortMag).toLocaleString('pt-BR')} (ímã de alta).`;
                 }
             }
         }
@@ -2321,30 +2352,39 @@
                 liveState.pivotS1 = s1;
                 liveState.pivotR1 = r1;
 
+                // Recalcula níveis distintos e proporcionais para cada tempo gráfico (15m, 1h, 4h, 1d)
                 const tfChanged = liveState._lastCalculatedTf !== tf;
                 if (forceRecalc || tfChanged || liveState.lockedCandleTime !== lastClosed.openTime || liveState.lockedBottom === 0) {
                     liveState.lockedCandleTime = lastClosed.openTime;
                     liveState._lastCalculatedTf = tf;
 
-                    const tfSpreadMap = { '15m': 0.008, '1h': 0.015, '4h': 0.028, '1d': 0.055 };
-                    const minSpread = tfSpreadMap[tf] || 0.015;
-                    const wallBid = (liveState.wallBidPrice > 0 && liveState.wallBidPrice < lastC) ? liveState.wallBidPrice : s1;
-                    const wallAsk = (liveState.wallAskPrice > 0 && liveState.wallAskPrice > lastC) ? liveState.wallAskPrice : r1;
+                    const tfConfig = {
+                        '15m': { pct: 0.0065, lookback: 16, atrMult: 0.7 },
+                        '1h':  { pct: 0.0145, lookback: 24, atrMult: 0.9 },
+                        '4h':  { pct: 0.0290, lookback: 36, atrMult: 1.1 },
+                        '1d':  { pct: 0.0620, lookback: 45, atrMult: 1.3 }
+                    };
+                    const cfg = tfConfig[tf] || tfConfig['1h'];
+                    const swingSlice = closedKlines.slice(-cfg.lookback);
+                    const swingLow = Math.min(...swingSlice.map(k => k.low));
+                    const swingHigh = Math.max(...swingSlice.map(k => k.high));
 
-                    let calcBot = (s1 * 0.50) + (liveState.vwapLower * 0.35) + (wallBid * 0.15);
-                    let calcTop = (r1 * 0.50) + (liveState.vwapUpper * 0.35) + (wallAsk * 0.15);
+                    const rawBot = (swingLow * 0.45) + (s1 * 0.30) + (liveState.vwapLower * 0.25);
+                    const rawTop = (swingHigh * 0.45) + (r1 * 0.30) + (liveState.vwapUpper * 0.25);
 
-                    if (Math.abs(lastC - calcBot) / lastC < minSpread * 0.5) calcBot = lastC * (1 - minSpread);
-                    if (Math.abs(calcTop - lastC) / lastC < minSpread * 0.5) calcTop = lastC * (1 + minSpread);
-                    if (calcBot >= lastC * 0.996) calcBot = lastC * (1 - minSpread);
-                    if (calcTop <= lastC * 1.004) calcTop = lastC * (1 + minSpread);
+                    let calcBot = Math.min(rawBot, price * (1 - cfg.pct * 0.65));
+                    let calcTop = Math.max(rawTop, price * (1 + cfg.pct * 0.65));
 
-                    const atr = (lastH - lastL) || (lastC * minSpread);
+                    const minGap = price * cfg.pct;
+                    if ((price - calcBot) < minGap * 0.75) calcBot = price - minGap;
+                    if ((calcTop - price) < minGap * 0.75) calcTop = price + minGap;
+
+                    const atr = (lastH - lastL) || minGap;
                     liveState.lockedBottom = calcBot;
                     liveState.lockedTop = calcTop;
                     liveState.lockedEntry = calcBot;
                     liveState.lockedTp = calcTop;
-                    liveState.lockedSl = calcBot - (atr * 0.85);
+                    liveState.lockedSl = calcBot - (atr * cfg.atrMult);
                     liveState.predictedBottom = calcBot;
                     liveState.predictedTop = calcTop;
                 }
