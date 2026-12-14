@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NEURAL TRADER BTC - Predictive Institutional Cockpit V26</title>
+    <title>NEURAL TRADER BTC - Predictive Institutional Cockpit V27</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -95,8 +95,8 @@
         .logo-container { display: flex; align-items: center; gap: 10px; }
         .brain-logo-wrapper {
             position: relative;
-            width: 58px;
-            height: 58px;
+            width: 56px;
+            height: 56px;
             flex-shrink: 0;
             filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.75));
         }
@@ -242,7 +242,7 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-red-500 cursor-pointer" onclick="closeDosModal()"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
-                    <span class="text-emerald-400 mono text-[11px] font-black ml-2">NEURAL-TRADER://PREDICTIVE_ENGINE_V26</span>
+                    <span class="text-emerald-400 mono text-[11px] font-black ml-2">NEURAL-TRADER://PRICE_ACTION_ENGINE_V27</span>
                 </div>
                 <button onclick="closeDosModal()" class="text-emerald-400 hover:text-white text-xs font-black px-2">[X SAIR]</button>
             </div>
@@ -302,7 +302,7 @@
                 </div>
                 <div class="flex flex-col min-w-0">
                     <h1 class="text-sm sm:text-base md:text-xl font-black tracking-tighter text-white uppercase italic leading-tight truncate">
-                        NEURAL TRADER <span class="text-amber-400">BTC</span>
+                        NEURAL TRADER <span class="text-amber-400">BTC</span> <span class="text-[10px] text-cyan-400 not-italic mono">V27</span>
                     </h1>
                     <div class="flex items-center gap-1.5 mt-1">
                         <div id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 status-pulse shrink-0"></div>
@@ -343,35 +343,35 @@
     <!-- NAVEGAÇÃO DE ABAS + SELETOR DE TEMPO GRÁFICO -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 px-3 md:px-8 pt-4 max-w-[1700px] mx-auto w-full overflow-hidden z-40">
         <div class="flex gap-2 overflow-x-auto max-w-full w-full md:w-auto pb-1 md:pb-0">
-            <button id="tabBtnLive" onclick="switchTab('live')" class="px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap">📡 Bússola Preditiva</button>
-            <button id="tabBtnPredict" onclick="switchTab('predict')" class="px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 text-slate-400 hover:bg-white/10 whitespace-nowrap">🔮 Projeções & Risco BRL</button>
+            <button id="tabBtnLive" onclick="switchTab('live')" class="px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap">📡 Bússola & Price Action</button>
+            <button id="tabBtnPredict" onclick="switchTab('predict')" class="px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 text-slate-400 hover:bg-white/10 whitespace-nowrap">⚖️ Risco Fixo R$ & Projeções</button>
             <button id="tabBtnBacktest" onclick="switchTab('backtest')" class="px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 text-slate-400 hover:bg-white/10 whitespace-nowrap">📊 Backtest Real</button>
         </div>
 
         <div class="flex items-center gap-1.5 bg-slate-900/90 border border-amber-500/30 px-2.5 py-1.5 rounded-xl w-full md:w-auto justify-between md:justify-end">
             <span class="text-[9px] font-black text-amber-400 uppercase tracking-wider mono whitespace-nowrap"><i class="fas fa-clock mr-1"></i>Tempo:</span>
             <div class="flex gap-1">
-                <button onclick="switchChartTimeframe('15m')" data-tf="15m" class="global-tf-btn px-2 py-1 rounded-lg text-[9px] font-black mono text-slate-400 hover:bg-white/10">15m</button>
-                <button onclick="switchChartTimeframe('1h')" data-tf="1h" class="global-tf-btn px-2 py-1 rounded-lg text-[9px] font-black mono bg-amber-500 text-black">1h</button>
-                <button onclick="switchChartTimeframe('4h')" data-tf="4h" class="global-tf-btn px-2 py-1 rounded-lg text-[9px] font-black mono text-slate-400 hover:bg-white/10">4h</button>
-                <button onclick="switchChartTimeframe('1d')" data-tf="1d" class="global-tf-btn px-2 py-1 rounded-lg text-[9px] font-black mono text-slate-400 hover:bg-white/10">1d</button>
+                <button onclick="switchChartTimeframe('15m')" data-tf="15m" class="global-tf-btn px-2.5 py-1.5 rounded-lg text-[9px] font-black mono text-slate-400 hover:bg-white/10">15m</button>
+                <button onclick="switchChartTimeframe('1h')" data-tf="1h" class="global-tf-btn px-2.5 py-1.5 rounded-lg text-[9px] font-black mono bg-amber-500 text-black">1h</button>
+                <button onclick="switchChartTimeframe('4h')" data-tf="4h" class="global-tf-btn px-2.5 py-1.5 rounded-lg text-[9px] font-black mono text-slate-400 hover:bg-white/10">4h</button>
+                <button onclick="switchChartTimeframe('1d')" data-tf="1d" class="global-tf-btn px-2.5 py-1.5 rounded-lg text-[9px] font-black mono text-slate-400 hover:bg-white/10">1d</button>
             </div>
         </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- ABA 1: COCKPIT PREDITIVO EM TEMPO REAL -->
+    <!-- ABA 1: COCKPIT PREDITIVO + PRICE ACTION V27 -->
     <!-- ========================================== -->
     <main id="tab-live" class="flex-1 p-3 md:p-8 grid grid-cols-12 gap-4 md:gap-6 max-w-[1700px] mx-auto w-full overflow-hidden">
 
         <!-- ========================================================== -->
-        <!-- BÚSSOLA PREDITIVA CENTRAL (PROJEÇÃO DE PREÇO + ETA EXATO) -->
+        <!-- BÚSSOLA PREDITIVA CENTRAL (CONTEXTO + SINAL + ESTRUTURA) -->
         <!-- ========================================================== -->
         <div class="col-span-12 glass-card p-4 md:p-6 border-2 border-amber-500/50 bg-gradient-to-br from-slate-950 via-slate-900 to-black shadow-[0_0_40px_rgba(245,158,11,0.15)]">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-4 pb-3 border-b border-white/10">
                 <div>
-                    <span class="text-[9px] font-black uppercase tracking-widest text-amber-400 mono"><i class="fas fa-compass mr-1"></i>MOTOR PREDITIVO MULTI-INDICADOR (REGRESSÃO + ORDER BOOK + LIQUIDEZ)</span>
-                    <h2 class="text-base md:text-lg font-black text-white uppercase italic">Trajetória Projetada • Fundo de Entrada • Topo de Saída • Ímã de Liquidez</h2>
+                    <span class="text-[9px] font-black uppercase tracking-widest text-amber-400 mono"><i class="fas fa-compass mr-1"></i>CONTEXTO + SINAL DE ENTRADA (TOPOS/FUNDOS + EMA 21 + IFR + BOOK)</span>
+                    <h2 class="text-base md:text-lg font-black text-white uppercase italic">Trajetória Projetada • Estrutura T1/F1 ➔ T3/F3 • Filtro Anti-Faca Caindo</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
                     <button id="btn-toggle-alert" onclick="toggleSmartAlerts()" class="btn-neural flex-1 sm:flex-initial bg-amber-500 text-black font-black text-[10px] md:text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(245,158,11,0.4)]">
@@ -385,6 +385,33 @@
                 </div>
             </div>
 
+            <!-- FAIXA DE ESTRUTURA DE MERCADO & PRICE ACTION (IMAGEM 2, 3, 5, 8, 10, 11, 12) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-4">
+                <div class="p-3 rounded-xl bg-black/75 border border-white/10 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[8px] font-black text-slate-400 uppercase mono block">Estrutura de Pivôs (<span class="tf-label-text">1H</span>)</span>
+                        <span id="pa-structure-label" class="text-xs font-black mono text-emerald-400">ANALISANDO T1/F1...</span>
+                    </div>
+                    <span id="pa-structure-badge" class="px-2 py-1 rounded text-[9px] font-black mono bg-white/10 text-slate-200">--</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-black/75 border border-white/10 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[8px] font-black text-slate-400 uppercase mono block">Confluência EMA 21 + IFR (14)</span>
+                        <span id="pa-ema-rsi-label" class="text-xs font-black mono text-amber-400">SINCRONIZANDO...</span>
+                    </div>
+                    <span id="pa-pullback-badge" class="px-2 py-1 rounded text-[9px] font-black mono bg-amber-500/15 text-amber-300">AGUARDANDO</span>
+                </div>
+
+                <div id="pa-safety-card" class="p-3 rounded-xl bg-black/75 border border-emerald-500/35 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[8px] font-black text-slate-400 uppercase mono block">Filtro de Candle (Confirmação)</span>
+                        <span id="pa-safety-label" class="text-xs font-black mono text-emerald-400">CANDLE ESTÁVEL</span>
+                    </div>
+                    <span id="pa-safety-badge" class="px-2 py-1 rounded text-[9px] font-black mono bg-emerald-500/20 text-emerald-300">LIBERADO</span>
+                </div>
+            </div>
+
             <!-- 4 QUADRANTES DE DECISÃO -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div class="p-3.5 rounded-xl bg-black/80 border border-cyan-500/40 flex flex-col justify-between">
@@ -395,13 +422,13 @@
                         </div>
                         <div id="compass-direction-title" class="text-base md:text-lg font-black text-white mono mt-1">CALCULANDO...</div>
                     </div>
-                    <p id="compass-direction-desc" class="text-[10px] text-slate-300 mt-2 leading-snug">Cruzando 12 indicadores ao vivo.</p>
+                    <p id="compass-direction-desc" class="text-[10px] text-slate-300 mt-2 leading-snug">Cruzando 11 indicadores + estrutura de candles.</p>
                 </div>
 
                 <div onclick="copyLevelPrice('entry')" class="cursor-pointer p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/45 hover:bg-emerald-950/45 transition flex flex-col justify-between" title="Toque para copiar preço do fundo">
                     <div>
                         <div class="flex justify-between items-center">
-                            <span class="text-[9px] font-black text-emerald-400 uppercase mono">2. Fundo Projetado (<span class="tf-label-text">1H</span>)</span>
+                            <span class="text-[9px] font-black text-emerald-400 uppercase mono">2. Fundo / Pullback (<span class="tf-label-text">1H</span>)</span>
                             <i class="far fa-copy text-emerald-400 text-[10px]"></i>
                         </div>
                         <div id="compass-bottom-price" class="text-lg md:text-xl font-black text-emerald-400 mono mt-1">$ --.---,--</div>
@@ -429,14 +456,14 @@
                 </div>
             </div>
 
-            <!-- MATRIZ DE CONFLUÊNCIA DOS 10 INDICADORES ATIVOS (TRANSPARÊNCIA TOTAL) -->
+            <!-- MATRIZ COMPACTA DE CONFLUÊNCIA DOS 11 INDICADORES (OTIMIZADA PARA MOBILE) -->
             <div class="mt-4 pt-3 border-t border-white/10">
                 <div class="flex justify-between items-center mb-2">
-                    <span class="text-[9px] font-black text-slate-400 uppercase mono"><i class="fas fa-microchip text-cyan-400 mr-1"></i>VOTO EM TEMPO REAL DE CADA INDICADOR (PESO PREDITIVO)</span>
+                    <span class="text-[9px] font-black text-slate-400 uppercase mono"><i class="fas fa-microchip text-cyan-400 mr-1"></i>VOTO DOS 11 INDICADORES (POSSIBILIDADE, NÃO GARANTIA)</span>
                     <span id="indicator-consensus-summary" class="text-[9px] mono font-black text-emerald-400">-- ALTA · -- BAIXA · -- NEUTRO</span>
                 </div>
-                <div id="indicator-votes-grid" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 text-center mono text-[9px]">
-                    <!-- Preenchido via JS com o voto real de cada indicador -->
+                <div id="indicator-votes-grid" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-11 gap-1.5 text-center mono text-[9px]">
+                    <!-- Preenchido via JS -->
                 </div>
             </div>
         </div>
@@ -446,26 +473,26 @@
             <div id="alert-monitor-banner" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-2 text-[10px] mono">
                 <span class="text-emerald-300 font-black flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    VIGIA ATIVO: SÓ TOCA QUANDO ENCOSTAR NO FUNDO OU NO TOPO!
+                    VIGIA ATIVO: SÓ TOCA QUANDO CONFIRMAR NO FUNDO OU NO TOPO!
                 </span>
-                <button onclick="testAlertSound()" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-bold text-[9px] uppercase">Testar Som</button>
+                <button onclick="testAlertSound()" class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-white font-bold text-[9px] uppercase">Testar Som</button>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-4">
                 <!-- PASSO 1: FIXAR ALVO DE ENTRADA -->
-                <div class="p-3.5 rounded-xl bg-black/80 border border-cyan-500/30 flex flex-col justify-between gap-2">
+                <div class="p-3.5 rounded-xl bg-black/80 border border-cyan-500/30 flex flex-col justify-between gap-2.5">
                     <div>
                         <span class="text-[9px] font-black text-cyan-400 uppercase mono block"><i class="fas fa-bell mr-1"></i>PASSO 1 (ENTRADA): FIXAR PREÇO ALVO PARA COMPRAR</span>
-                        <p class="text-[10px] text-slate-400">Fixe o fundo ou rompimento desejado para tocar alerta minutos antes:</p>
+                        <p class="text-[10px] text-slate-400">Fixe o suporte/pullback ou rompimento desejado para tocar alerta antes:</p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <div class="relative flex-1 min-w-[110px]">
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                        <div class="relative col-span-2 sm:flex-1 sm:min-w-[110px]">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 mono text-xs font-black">$</span>
-                            <input type="number" id="target-buy-watch-input" placeholder="Ex: 46500" step="any" class="w-full bg-slate-900 border border-white/15 rounded-xl pl-7 pr-3 py-2 text-white mono text-xs font-black focus:outline-none focus:border-cyan-400">
+                            <input type="number" id="target-buy-watch-input" placeholder="Ex: 46500" step="any" class="w-full bg-slate-900 border border-white/15 rounded-xl pl-7 pr-3 py-2.5 text-white mono text-xs font-black focus:outline-none focus:border-cyan-400">
                         </div>
-                        <button onclick="setDynamicPresetWatch('BOTTOM')" class="px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[9px] font-black uppercase mono">Fundo Alvo</button>
-                        <button onclick="setDynamicPresetWatch('TOP')" class="px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-[9px] font-black uppercase mono">Romper Topo</button>
-                        <button onclick="registerTargetBuyWatch()" class="btn-neural px-3.5 py-2 rounded-xl bg-cyan-500 text-black font-black text-[10px] uppercase">VIGIAR</button>
+                        <button onclick="setDynamicPresetWatch('BOTTOM')" class="px-3 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[9px] font-black uppercase mono">Fundo Alvo</button>
+                        <button onclick="setDynamicPresetWatch('TOP')" class="px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-[9px] font-black uppercase mono">Romper Topo</button>
+                        <button onclick="registerTargetBuyWatch()" class="btn-neural col-span-2 sm:col-span-1 px-4 py-2.5 rounded-xl bg-cyan-500 text-black font-black text-[10px] uppercase">VIGIAR</button>
                     </div>
                     <div id="target-buy-watch-bar" class="hidden pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[10px] mono">
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -473,23 +500,23 @@
                             <span class="text-slate-300">Dist: <b id="watched-buy-dist" class="text-amber-400">--%</b></span>
                             <span id="watched-buy-status" class="text-emerald-400 font-black">VIGIANDO...</span>
                         </div>
-                        <button onclick="clearTargetBuyWatch()" class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-bold text-[9px]">Remover</button>
+                        <button onclick="clearTargetBuyWatch()" class="px-2.5 py-1 rounded bg-red-500/20 text-red-300 font-bold text-[9px]">Remover</button>
                     </div>
                 </div>
 
                 <!-- PASSO 2: MARCAR COMPRA PARA VIGIAR SAÍDA -->
-                <div class="p-3.5 rounded-xl bg-black/80 border border-emerald-500/30 flex flex-col justify-between gap-2">
+                <div class="p-3.5 rounded-xl bg-black/80 border border-emerald-500/30 flex flex-col justify-between gap-2.5">
                     <div>
                         <span class="text-[9px] font-black text-emerald-400 uppercase mono block"><i class="fas fa-crosshairs mr-1"></i>PASSO 2 (SAÍDA): MARCAR MINHA COMPRA PARA AVISAR VENDA</span>
                         <p class="text-[10px] text-slate-400">Marque o preço pago na Binance para avisar na exaustão do topo:</p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <div class="relative flex-1 min-w-[110px]">
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                        <div class="relative col-span-2 sm:flex-1 sm:min-w-[110px]">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 mono text-xs font-black">$</span>
-                            <input type="number" id="my-binance-buy-input" placeholder="Ex: 47200" step="any" class="w-full bg-slate-900 border border-white/15 rounded-xl pl-7 pr-3 py-2 text-white mono text-xs font-black focus:outline-none focus:border-emerald-400">
+                            <input type="number" id="my-binance-buy-input" placeholder="Ex: 47200" step="any" class="w-full bg-slate-900 border border-white/15 rounded-xl pl-7 pr-3 py-2.5 text-white mono text-xs font-black focus:outline-none focus:border-emerald-400">
                         </div>
-                        <button onclick="fillCurrentPriceToTracker()" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-[9px] font-black uppercase mono">Preço Atual</button>
-                        <button onclick="registerMyBinanceBuy()" class="btn-neural px-3.5 py-2 rounded-xl bg-emerald-500 text-black font-black text-[10px] uppercase">VIGIAR SAÍDA</button>
+                        <button onclick="fillCurrentPriceToTracker()" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-[9px] font-black uppercase mono">Preço Atual</button>
+                        <button onclick="registerMyBinanceBuy()" class="btn-neural px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-black text-[10px] uppercase">VIGIAR SAÍDA</button>
                     </div>
                     <div id="my-tracked-buy-bar" class="hidden pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[10px] mono">
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -497,7 +524,7 @@
                             <span class="text-slate-300">Lucro: <b id="tracked-buy-pnl" class="text-emerald-400">+0.00%</b></span>
                             <span class="text-slate-300">Saída: <b id="tracked-sell-target" class="text-amber-400">--</b></span>
                         </div>
-                        <button onclick="clearMyBinanceBuy()" class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-bold text-[9px]">Limpar</button>
+                        <button onclick="clearMyBinanceBuy()" class="px-2.5 py-1 rounded bg-red-500/20 text-red-300 font-bold text-[9px]">Limpar</button>
                     </div>
                 </div>
             </div>
@@ -509,7 +536,7 @@
                         <span id="oracle-entry-badge" class="text-[9px] font-black mono px-2 py-0.5 rounded bg-amber-500 text-black">AGUARDAR</span>
                     </div>
                     <div id="oracle-entry-action" class="text-sm font-black text-amber-400 mono mt-1">ESPERAR CONFIRMAÇÃO</div>
-                    <p id="oracle-entry-reason" class="text-[10px] text-slate-300 mt-1 leading-snug">Cruzando suportes dinâmicos da Binance.</p>
+                    <p id="oracle-entry-reason" class="text-[10px] text-slate-300 mt-1 leading-snug">Cruzando suportes dinâmicos e fechamento do candle.</p>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-black/70 border border-cyan-500/40">
@@ -573,7 +600,7 @@
                         <span class="text-[10px] text-slate-400 mono">Pavio (CLV): <b id="main-clv" class="text-amber-400">0.00</b></span>
                     </div>
                     <h2 id="main-action-title" class="text-xl md:text-2xl font-black text-white uppercase italic tracking-tight">CALCULANDO MAPA DE FUNDO E TOPO...</h2>
-                    <p id="main-action-desc" class="text-xs text-slate-300 leading-relaxed max-w-3xl">Os níveis abaixo são calculados sobre o fechamento estrutural do tempo gráfico selecionado.</p>
+                    <p id="main-action-desc" class="text-xs text-slate-300 leading-relaxed max-w-3xl">Os níveis abaixo combinam estrutura de topos/fundos, EMA 21 e liquidez real.</p>
                 </div>
 
                 <div class="grid grid-cols-3 gap-2 w-full lg:w-auto bg-black/60 p-3 md:p-4 rounded-2xl border border-white/10">
@@ -734,7 +761,7 @@
                     </div>
                     <div>
                         <div class="flex justify-between text-[10px] mono mb-1">
-                            <span class="text-amber-400">Curta (EMA 21)</span>
+                            <span class="text-amber-400 font-bold">Guia Preço (EMA 21)</span>
                             <span id="ma21-val" class="text-white">$ --.---,--</span>
                         </div>
                         <div class="ma-bar"><div id="ma21-bar" class="ma-fill bg-amber-500 w-[50%]"></div></div>
@@ -757,31 +784,31 @@
             </div>
         </div>
 
-        <!-- COLUNA 2: GRÁFICO CENTRAL COM CONE PREDITIVO FUTURO -->
+        <!-- COLUNA 2: GRÁFICO CENTRAL COM LINHA EMA 21, TOPOS/FUNDOS T1/F1 E CONE FUTURO -->
         <div class="col-span-12 lg:col-span-6 order-1 lg:order-2 space-y-4 md:space-y-6 min-w-0">
-            <div class="glass-card overflow-hidden border border-white/5 h-[400px] md:h-[510px] relative p-0">
-                <div class="absolute top-4 left-4 z-10 flex gap-1 bg-black/75 backdrop-blur-md rounded-xl p-1 border border-white/10">
-                    <button id="tf-15m" onclick="switchChartTimeframe('15m')" class="tf-btn px-2.5 py-1 rounded-lg text-[9px] font-black text-slate-400">15min</button>
+            <div class="glass-card overflow-hidden border border-white/5 h-[410px] md:h-[520px] relative p-0">
+                <div class="absolute top-3 left-3 z-10 flex gap-1 bg-black/80 backdrop-blur-md rounded-xl p-1 border border-white/10">
+                    <button id="tf-15m" onclick="switchChartTimeframe('15m')" class="tf-btn px-2.5 py-1 rounded-lg text-[9px] font-black text-slate-400">15m</button>
                     <button id="tf-1h" onclick="switchChartTimeframe('1h')" class="tf-btn px-2.5 py-1 rounded-lg text-[9px] font-black bg-amber-500 text-black">1h</button>
                     <button id="tf-4h" onclick="switchChartTimeframe('4h')" class="tf-btn px-2.5 py-1 rounded-lg text-[9px] font-black text-slate-400">4h</button>
                     <button id="tf-1d" onclick="switchChartTimeframe('1d')" class="tf-btn px-2.5 py-1 rounded-lg text-[9px] font-black text-slate-400">1d</button>
                 </div>
-                <div class="absolute top-4 right-4 z-10 bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+                <div class="absolute top-3 right-3 z-10 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
                     <span id="chart-status-text" class="text-[8px] md:text-[10px] font-black text-amber-400 mono uppercase tracking-widest">Conectando...</span>
                 </div>
-                <div id="chart-crosshair-info" class="absolute top-14 left-4 z-10 flex flex-wrap gap-x-3 gap-y-0.5 text-[8px] mono bg-black/75 backdrop-blur-sm rounded-lg px-2 py-1 border border-white/5">
-                    <span class="text-emerald-400 font-bold">● FUNDO ALVO</span>
-                    <span class="text-red-400 font-bold">● TOPO ALVO</span>
-                    <span class="text-cyan-400 font-bold">--- PROJEÇÃO FUTURA</span>
-                    <span class="text-purple-400">VWAP: <span id="chart-vwap-val">--</span></span>
+                <div id="chart-crosshair-info" class="absolute top-12 left-3 z-10 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[8px] mono bg-black/80 backdrop-blur-sm rounded-lg px-2 py-1 border border-white/5">
+                    <span class="text-amber-400 font-bold">〰 EMA 21</span>
+                    <span class="text-emerald-400 font-bold">● SUPORTE</span>
+                    <span class="text-red-400 font-bold">● RESISTÊNCIA</span>
+                    <span class="text-cyan-400 font-bold">--- PROJEÇÃO</span>
                 </div>
                 <canvas id="liveChart" class="w-full h-full touch-pan-y"></canvas>
             </div>
 
             <div class="glass-card p-4">
                 <div class="flex justify-between items-center mb-2">
-                    <h3 class="text-[9px] font-black text-slate-400 uppercase tracking-widest italic">Momentum MACD & StochRSI (Tempo Real)</h3>
-                    <span id="stoch-rsi-val" class="text-[8px] mono text-amber-400">K: -- · D: --</span>
+                    <h3 class="text-[9px] font-black text-slate-400 uppercase tracking-widest italic">IFR / RSI (Movimento do Preço) & StochRSI</h3>
+                    <span id="stoch-rsi-val" class="text-[8px] mono text-amber-400">IFR: -- · StochK: --</span>
                 </div>
                 <canvas id="macdChart" height="80"></canvas>
             </div>
@@ -807,7 +834,7 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div class="glass-card p-3 text-center border-b-2 border-red-500/40">
-                    <p class="text-[8px] text-slate-400 font-bold uppercase mb-1">RSI Wilder (14)</p>
+                    <p class="text-[8px] text-slate-400 font-bold uppercase mb-1">IFR / RSI (14)</p>
                     <p id="rsi-val" class="text-sm md:text-xl font-black mono text-red-400 italic">--</p>
                     <div class="flex justify-center gap-2 mt-1 text-[8px] mono text-slate-400">
                         <span>1h:<span id="rsi-1h" class="text-slate-200">--</span></span>
@@ -835,7 +862,7 @@
             <div class="glass-card p-5 border-t-2 border-amber-500/30">
                 <div class="flex justify-between items-center mb-2">
                     <h3 class="text-[10px] font-black text-slate-200 uppercase tracking-[0.2em] italic">Probabilidade Fundo × Topo</h3>
-                    <span class="text-[8px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded mono border border-amber-500/20">Quantum V26</span>
+                    <span class="text-[8px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded mono border border-amber-500/20">Quantum V27</span>
                 </div>
                 <div class="flex justify-between text-[10px] font-black mono mb-2">
                     <span id="scan-bottom-label" class="text-emerald-400">FUNDO 50%</span>
@@ -898,18 +925,65 @@
     </main>
 
     <!-- ========================================== -->
-    <!-- ABA 2: PROJEÇÕES, FIBONACCI & CALCULADORA BRL -->
+    <!-- ABA 2: GESTÃO DE RISCO FIXO (R$) & FIBONACCI -->
     <!-- ========================================== -->
     <section id="tab-predict" class="hidden flex-1 p-3 md:p-8 max-w-[1700px] mx-auto w-full overflow-hidden space-y-6">
         <div class="glass-card p-6 border-t-2 border-amber-500">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h2 class="text-xl font-black text-white uppercase italic">Projeções Dinâmicas & Viradas de Tendência (<span class="tf-label-text">1H</span>)</h2>
-                    <p class="text-xs text-slate-400 mt-1">Cálculo antecipado de Pivôs de Reversão, VWAP Institucional, Exaustão StochRSI e Níveis de Fibonacci.</p>
+                    <h2 class="text-xl font-black text-white uppercase italic">Gestão de Risco Planejado (Stop Curto vs. Distante) & Projeções (<span class="tf-label-text">1H</span>)</h2>
+                    <p class="text-xs text-slate-400 mt-1">Defina quanto aceita arriscar em R$ por operação: Stop curto permite posição maior; Stop distante exige posição menor.</p>
                 </div>
                 <button onclick="runQuantumScan(true)" class="btn-neural bg-amber-500 text-black font-black px-6 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2">
-                    <i class="fas fa-calculator"></i> RECALCULAR PROJEÇÃO
+                    <i class="fas fa-calculator"></i> RECALCULAR POSIÇÃO
                 </button>
+            </div>
+        </div>
+
+        <!-- CALCULADORA DE RISCO PLANEJADO FIXO EM R$ (IMAGEM 1) -->
+        <div class="glass-card p-6 border-t-2 border-cyan-500">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                <h3 class="text-xs font-black text-cyan-400 uppercase tracking-widest italic"><i class="fas fa-shield-alt mr-2"></i>Calculadora de Tamanho de Posição por Risco Planejado (R$)</h3>
+                <span id="fixed-risk-mode-badge" class="text-[9px] mono font-black px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">STOP CURTO = POSIÇÃO MAIOR</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                <div>
+                    <label class="text-[9px] text-slate-400 uppercase font-bold block mb-1">Risco Máximo Planejado no Stop (R$)</label>
+                    <input type="number" id="planned-risk-brl" value="100" oninput="calculateFixedRiskPosition()" class="w-full bg-black/80 border border-cyan-500/40 rounded-xl px-3 py-2.5 text-white mono text-sm font-black focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="text-[9px] text-slate-400 uppercase font-bold block mb-1">Distância do Stop (%) — Atual: <b id="planned-stop-dist-label" class="text-amber-400">1.50%</b></label>
+                    <input type="number" id="planned-stop-pct" value="1.50" step="0.1" oninput="calculateFixedRiskPosition()" class="w-full bg-black/80 border border-white/15 rounded-xl px-3 py-2.5 text-amber-400 mono text-sm font-black focus:outline-none focus:border-amber-400">
+                </div>
+                <div class="flex items-end">
+                    <button onclick="syncChartStopToCalculator()" class="w-full py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-black text-[10px] uppercase mono">
+                        Puxar Distância do Stop do Gráfico
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-black/75 border border-emerald-500/35 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[9px] text-emerald-400 uppercase font-black block">Tamanho Ideal da Entrada (Spot 1x)</span>
+                        <div id="fixed-pos-brl" class="text-xl md:text-2xl font-black text-white mono mt-1">R$ 6.666,67</div>
+                        <span id="fixed-pos-usdt" class="text-[10px] text-slate-400 mono">≈ $ 1.157,41 USDT (0.0242 BTC)</span>
+                    </div>
+                    <div id="fixed-pos-dots" class="flex flex-wrap gap-1.5 max-w-[90px] justify-end">
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-black/75 border border-white/10 flex flex-col justify-center">
+                    <span class="text-[9px] text-amber-400 uppercase font-black block mb-1">Regra de Ouro (Gestão Profissional)</span>
+                    <p id="fixed-risk-explanation" class="text-[11px] text-slate-300 leading-relaxed">
+                        Se o Stop estiver <b class="text-emerald-400">mais curto (1.50%)</b>, você entra com posição maior (<b class="text-white">R$ 6.666</b>) mantendo sua perda máxima travada em exatamente <b class="text-red-400">R$ 100,00</b>.
+                    </p>
+                </div>
             </div>
         </div>
 
@@ -931,10 +1005,10 @@
             </div>
         </div>
 
-        <!-- CALCULADORA DE GESTÃO DE RISCO (BRL / USDT) -->
+        <!-- CALCULADORA DE CAPITAL & LIQUIDAÇÃO -->
         <div class="glass-card p-6 border-t-2 border-emerald-500">
             <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
-                <h3 class="text-xs font-black text-emerald-400 uppercase tracking-widest italic"><i class="fas fa-wallet mr-2"></i>Calculadora de Gestão de Risco Real & Liquidação (BRL / USDT)</h3>
+                <h3 class="text-xs font-black text-emerald-400 uppercase tracking-widest italic"><i class="fas fa-wallet mr-2"></i>Simulador de Capital & Preço de Liquidação (BRL / USDT)</h3>
                 <span id="calc-safe-lev-badge" class="text-[9px] mono font-black px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Alavancagem Máx. Segura: --x</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
@@ -982,7 +1056,7 @@
         </div>
 
         <div class="glass-card p-6">
-            <h3 class="text-xs font-black text-amber-400 uppercase tracking-widest mb-4 italic">Relatório Técnico Preditivo Quantum V26</h3>
+            <h3 class="text-xs font-black text-amber-400 uppercase tracking-widest mb-4 italic">Relatório Técnico Preditivo Quantum V27</h3>
             <div id="predict-terminal" class="terminal-box h-72 overflow-y-auto font-mono text-xs text-emerald-400 p-4 bg-black/90 rounded-xl border border-white/5">
                 >> AGUARDANDO EXECUÇÃO...
             </div>
@@ -994,7 +1068,7 @@
     <!-- ========================================== -->
     <section id="tab-backtest" class="hidden flex-1 p-3 md:p-8 max-w-[1700px] mx-auto w-full overflow-hidden space-y-4 md:space-y-6">
         <div class="glass-card p-4 text-[11px] text-emerald-400 border border-emerald-500/30 bg-emerald-500/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
-            <span><i class="fas fa-check-circle mr-2"></i> <b>BACKTEST 100% REAL:</b> Executado agora sobre as últimas 300 velas fechadas da Binance no tempo gráfico selecionado.</span>
+            <span><i class="fas fa-check-circle mr-2"></i> <b>BACKTEST 100% REAL:</b> Executado agora sobre as últimas 300 velas fechadas da Binance com filtro de tendência EMA 21 + IFR.</span>
             <button onclick="runRealBacktest()" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-black font-black text-[10px] uppercase">Recalcular Backtest Real</button>
         </div>
 
@@ -1025,7 +1099,7 @@
         </div>
     </section>
 
-    <!-- MOTOR PREDITIVO EM TEMPO REAL COM A API BINANCE -->
+    <!-- MOTOR PREDITIVO & PRICE ACTION V27 COM A API BINANCE -->
     <script>
         const SYMBOL = "BTCUSDT";
         const BINANCE_REST = "https://api.binance.com/api/v3";
@@ -1079,7 +1153,14 @@
             lockedTop: 0,
             stochK: 50,
             rsi1h: 50,
+            rsiSlope: 0,
             clv: 0,
+            fallingKnifeBlocked: false,
+            pullbackDetected: false,
+            marketStructure: 'LATERAL',
+            swingHighs: [],
+            swingLows: [],
+            ema21Series: [],
             obiRatio: 50,
             fundingRate: 0,
             openInterest: 0,
@@ -1101,7 +1182,6 @@
             fibMid: 0,
             fibBottom: 0,
             usdtBrlRate: 5.76,
-            lastSignalState: 'NEUTRAL',
             mtfTrends: { '15m': 'LATERAL', '1h': 'LATERAL', '4h': 'LATERAL', '1d': 'LATERAL' },
             paperBalance: parseFloat(localStorage.getItem('nt_paper_balance') || '1000'),
             paperWins: parseInt(localStorage.getItem('nt_paper_wins') || '0', 10),
@@ -1143,6 +1223,51 @@
             return denom === 0 ? 0 : ((n * sumXY) - (sumX * sumY)) / denom;
         }
 
+        // Detector de Topos e Fundos Ascendentes / Descendentes (T1/F1 -> T2/F2 -> T3/F3)
+        function detectMarketStructure(candles) {
+            if (!candles || candles.length < 20) return { structure: 'LATERAL', highs: [], lows: [] };
+            const highs = [];
+            const lows = [];
+            const win = 3;
+
+            for (let i = win; i < candles.length - win; i++) {
+                let isHigh = true, isLow = true;
+                for (let j = i - win; j <= i + win; j++) {
+                    if (j === i) continue;
+                    if (candles[j].high >= candles[i].high) isHigh = false;
+                    if (candles[j].low <= candles[i].low) isLow = false;
+                }
+                if (isHigh) highs.push({ idx: i, price: candles[i].high });
+                if (isLow) lows.push({ idx: i, price: candles[i].low });
+            }
+
+            const lastHighs = highs.slice(-3);
+            const lastLows = lows.slice(-3);
+            let structure = 'LATERAL';
+
+            if (lastHighs.length >= 2 && lastLows.length >= 2) {
+                const h1 = lastHighs[lastHighs.length - 2].price;
+                const h2 = lastHighs[lastHighs.length - 1].price;
+                const l1 = lastLows[lastLows.length - 2].price;
+                const l2 = lastLows[lastLows.length - 1].price;
+
+                if (h2 > h1 && l2 > l1) structure = 'ASCENDENTE';
+                else if (h2 < h1 && l2 < l1) structure = 'DESCENDENTE';
+            }
+
+            return { structure, highs: lastHighs, lows: lastLows };
+        }
+
+        function computeEMASeries(closes, period = 21) {
+            if (!closes || closes.length === 0) return [];
+            const k = 2 / (period + 1);
+            const ema = [closes[0]];
+            for (let i = 1; i < closes.length; i++) {
+                ema.push(closes[i] * k + ema[i - 1] * (1 - k));
+            }
+            return ema;
+        }
+
         function estimateTimeToTarget(distDollars) {
             const tf = liveState.activeTimeframe || '1h';
             const tfMinutes = tf === '15m' ? 15 : tf === '1h' ? 60 : tf === '4h' ? 240 : 1440;
@@ -1161,62 +1286,68 @@
             const p = liveState.price || state.btcPrice || 47700;
             const votes = [
                 {
+                    name: 'ESTRUTURA',
+                    weight: 14,
+                    signal: liveState.marketStructure === 'ASCENDENTE' ? 'BUY' : liveState.marketStructure === 'DESCENDENTE' ? 'SELL' : 'NEUTRAL',
+                    val: liveState.marketStructure === 'ASCENDENTE' ? 'T/F ▲' : liveState.marketStructure === 'DESCENDENTE' ? 'T/F ▼' : 'LATERAL'
+                },
+                {
                     name: 'BOOK OBI',
-                    weight: 18,
+                    weight: 16,
                     signal: liveState.obiRatio > 55 ? 'BUY' : liveState.obiRatio < 45 ? 'SELL' : 'NEUTRAL',
                     val: `${liveState.obiRatio.toFixed(0)}%`
                 },
                 {
+                    name: 'EMA 21',
+                    weight: 13,
+                    signal: liveState.ma21 > 0 ? (p > liveState.ma21 * 1.0005 ? 'BUY' : p < liveState.ma21 * 0.9995 ? 'SELL' : 'NEUTRAL') : 'NEUTRAL',
+                    val: liveState.pullbackDetected ? 'PULLBACK' : (p >= liveState.ma21 ? 'ACIMA' : 'ABAIXO')
+                },
+                {
+                    name: 'IFR / RSI',
+                    weight: 11,
+                    signal: (liveState.rsi1h < 38 || (liveState.rsi1h < 55 && liveState.rsiSlope > 1.5)) ? 'BUY' : (liveState.rsi1h > 66 || (liveState.rsi1h > 45 && liveState.rsiSlope < -1.5)) ? 'SELL' : 'NEUTRAL',
+                    val: `${liveState.rsi1h.toFixed(0)}${liveState.rsiSlope >= 0 ? '↗' : '↘'}`
+                },
+                {
                     name: 'REGRESSÃO',
-                    weight: 15,
+                    weight: 11,
                     signal: liveState.regressionSlope > (p * 0.00025) ? 'BUY' : liveState.regressionSlope < -(p * 0.00025) ? 'SELL' : 'NEUTRAL',
-                    val: liveState.regressionSlope >= 0 ? '↗' : '↘'
+                    val: liveState.regressionSlope >= 0 ? 'ALTA' : 'QUEDA'
                 },
                 {
                     name: 'VWAP 24H',
-                    weight: 12,
+                    weight: 10,
                     signal: liveState.vwap > 0 ? (p > liveState.vwap * 1.001 ? 'BUY' : p < liveState.vwap * 0.999 ? 'SELL' : 'NEUTRAL') : 'NEUTRAL',
                     val: liveState.vwap > 0 ? (p >= liveState.vwap ? 'ACIMA' : 'ABAIXO') : '--'
                 },
                 {
-                    name: 'EMA 8/21',
-                    weight: 12,
-                    signal: (liveState.ma8 && liveState.ma21) ? (liveState.ma8 > liveState.ma21 ? 'BUY' : 'SELL') : 'NEUTRAL',
-                    val: (liveState.ma8 > liveState.ma21) ? 'CRUZ +' : 'CRUZ -'
-                },
-                {
-                    name: 'RSI 14',
-                    weight: 10,
-                    signal: liveState.rsi1h < 38 ? 'BUY' : liveState.rsi1h > 65 ? 'SELL' : 'NEUTRAL',
-                    val: `${liveState.rsi1h.toFixed(0)}`
-                },
-                {
                     name: 'STOCH RSI',
-                    weight: 8,
+                    weight: 7,
                     signal: liveState.stochK < 25 ? 'BUY' : liveState.stochK > 78 ? 'SELL' : 'NEUTRAL',
                     val: `${liveState.stochK.toFixed(0)}`
                 },
                 {
                     name: 'FUNDING',
-                    weight: 8,
+                    weight: 6,
                     signal: liveState.fundingRate < -0.002 ? 'BUY' : liveState.fundingRate > 0.025 ? 'SELL' : 'NEUTRAL',
                     val: `${liveState.fundingRate.toFixed(3)}%`
                 },
                 {
-                    name: 'PAVIO CLV',
-                    weight: 7,
-                    signal: liveState.clv > 0.25 ? 'BUY' : liveState.clv < -0.25 ? 'SELL' : 'NEUTRAL',
-                    val: `${liveState.clv.toFixed(2)}`
+                    name: 'CANDLE CLV',
+                    weight: 6,
+                    signal: liveState.fallingKnifeBlocked ? 'SELL' : liveState.clv > 0.25 ? 'BUY' : liveState.clv < -0.25 ? 'SELL' : 'NEUTRAL',
+                    val: liveState.fallingKnifeBlocked ? 'FACA!' : `${liveState.clv.toFixed(2)}`
                 },
                 {
                     name: 'ÍMÃ LIQ',
-                    weight: 5,
+                    weight: 3,
                     signal: liveState.liqShortCumM > liveState.liqLongCumM * 1.1 ? 'BUY' : liveState.liqLongCumM > liveState.liqShortCumM * 1.1 ? 'SELL' : 'NEUTRAL',
                     val: liveState.liqShortCumM >= liveState.liqLongCumM ? 'SHORTS' : 'LONGS'
                 },
                 {
                     name: 'TREND 1H',
-                    weight: 5,
+                    weight: 3,
                     signal: liveState.mtfTrends['1h'] === 'ALTA' ? 'BUY' : liveState.mtfTrends['1h'] === 'BAIXA' ? 'SELL' : 'NEUTRAL',
                     val: liveState.mtfTrends['1h']
                 }
@@ -1258,9 +1389,72 @@
             return { bullScore, bearScore, bullCount, bearCount, neutralCount, votes };
         }
 
+        function updatePriceActionBanner() {
+            const p = liveState.price || state.btcPrice;
+            if (!p || p <= 0) return;
+
+            const structLabel = document.getElementById('pa-structure-label');
+            const structBadge = document.getElementById('pa-structure-badge');
+            const emaRsiLabel = document.getElementById('pa-ema-rsi-label');
+            const pullbackBadge = document.getElementById('pa-pullback-badge');
+            const safetyCard = document.getElementById('pa-safety-card');
+            const safetyLabel = document.getElementById('pa-safety-label');
+            const safetyBadge = document.getElementById('pa-safety-badge');
+
+            if (structLabel && structBadge) {
+                if (liveState.marketStructure === 'ASCENDENTE') {
+                    structLabel.textContent = "TOPOS E FUNDOS ASCENDENTES";
+                    structLabel.className = "text-xs font-black mono text-emerald-400";
+                    structBadge.textContent = "T1/F1 ➔ T3/F3 ▲";
+                    structBadge.className = "px-2 py-1 rounded text-[9px] font-black mono bg-emerald-500/20 text-emerald-300";
+                } else if (liveState.marketStructure === 'DESCENDENTE') {
+                    structLabel.textContent = "TOPOS E FUNDOS DESCENDENTES";
+                    structLabel.className = "text-xs font-black mono text-red-400";
+                    structBadge.textContent = "T1/F1 ➔ T3/F3 ▼";
+                    structBadge.className = "px-2 py-1 rounded text-[9px] font-black mono bg-red-500/20 text-red-300";
+                } else {
+                    structLabel.textContent = "CONSOLIDAÇÃO ENTRE SUPORTE E RESISTÊNCIA";
+                    structLabel.className = "text-xs font-black mono text-amber-400";
+                    structBadge.textContent = "LATERAL";
+                    structBadge.className = "px-2 py-1 rounded text-[9px] font-black mono bg-amber-500/20 text-amber-300";
+                }
+            }
+
+            if (emaRsiLabel && pullbackBadge) {
+                const emaVal = liveState.ma21 || p;
+                const distEmaPct = ((p - emaVal) / emaVal) * 100;
+                emaRsiLabel.textContent = `EMA21 ${distEmaPct >= 0 ? '+' : ''}${distEmaPct.toFixed(2)}% | IFR ${liveState.rsi1h.toFixed(0)} (${liveState.rsiSlope >= 0 ? 'Subindo' : 'Caindo'})`;
+                if (liveState.pullbackDetected) {
+                    pullbackBadge.textContent = "🎯 PULLBACK NA EMA 21";
+                    pullbackBadge.className = "px-2 py-1 rounded text-[9px] font-black mono bg-cyan-500 text-black animate-pulse";
+                } else {
+                    pullbackBadge.textContent = distEmaPct >= 0 ? "ACIMA DA MÉDIA" : "ABAIXO DA MÉDIA";
+                    pullbackBadge.className = "px-2 py-1 rounded text-[9px] font-black mono bg-white/10 text-slate-300";
+                }
+            }
+
+            if (safetyCard && safetyLabel && safetyBadge) {
+                if (liveState.fallingKnifeBlocked) {
+                    safetyCard.className = "p-3 rounded-xl bg-red-950/40 border border-red-500 flex items-center justify-between gap-2";
+                    safetyLabel.textContent = "🚫 NÃO COMPRO (ROMPEU SUPORTE SEM PAVIO)";
+                    safetyLabel.className = "text-xs font-black mono text-red-400";
+                    safetyBadge.textContent = "BLOQUEADO";
+                    safetyBadge.className = "px-2 py-1 rounded text-[9px] font-black mono bg-red-500 text-white animate-pulse";
+                } else {
+                    safetyCard.className = "p-3 rounded-xl bg-black/75 border border-emerald-500/35 flex items-center justify-between gap-2";
+                    safetyLabel.textContent = "SINAL CONFIRMADO PELO FECHAMENTO";
+                    safetyLabel.className = "text-xs font-black mono text-emerald-400";
+                    safetyBadge.textContent = "LIBERADO";
+                    safetyBadge.className = "px-2 py-1 rounded text-[9px] font-black mono bg-emerald-500/20 text-emerald-300";
+                }
+            }
+        }
+
         function updateDecisionCompass() {
             const p = liveState.price || state.btcPrice;
             if (!p || p <= 0) return;
+
+            updatePriceActionBanner();
 
             const tf = (liveState.activeTimeframe || '1h').toUpperCase();
             const predBot = liveState.lockedBottom || liveState.predictedBottom || (p * 0.985);
@@ -1301,10 +1495,14 @@
             liveState.projectedTargetPrice = Math.min(predTop, Math.max(predBot, p + drift + biasShift));
 
             if (dirTitle && dirDesc) {
-                if (bullScore >= 56) {
+                if (liveState.fallingKnifeBlocked) {
+                    dirTitle.textContent = `🚫 NÃO COMPRO AGORA`;
+                    dirTitle.className = "text-base md:text-lg font-black text-red-400 mono mt-1";
+                    dirDesc.textContent = `[${tf}] Candle rompeu suporte com força vendedora. Espere estabilizar.`;
+                } else if (bullScore >= 56) {
                     dirTitle.textContent = `↗ RUMO A ${formatUSD(predTop)}`;
                     dirTitle.className = "text-base md:text-lg font-black text-emerald-400 mono mt-1";
-                    dirDesc.textContent = `[${tf}] Confluência ${bullScore}% compradora · Alvo estimado ${etaTop}.`;
+                    dirDesc.textContent = `[${tf}] Confluência ${bullScore}% · ${liveState.pullbackDetected ? 'Pullback na EMA 21!' : 'Alvo estimado ' + etaTop}`;
                 } else if (bearScore >= 56) {
                     dirTitle.textContent = `↘ RUMO A ${formatUSD(predBot)}`;
                     dirTitle.className = "text-base md:text-lg font-black text-red-400 mono mt-1";
@@ -1312,7 +1510,7 @@
                 } else {
                     dirTitle.textContent = `↔ PROJEÇÃO ${formatUSD(liveState.projectedTargetPrice)}`;
                     dirTitle.className = "text-base md:text-lg font-black text-amber-400 mono mt-1";
-                    dirDesc.textContent = `[${tf}] Oscilando entre ${formatUSD(predBot)} e ${formatUSD(predTop)}.`;
+                    dirDesc.textContent = `[${tf}] Aguarde pullback em ${formatUSD(predBot)} ou rompimento de ${formatUSD(predTop)}.`;
                 }
             }
 
@@ -1336,6 +1534,61 @@
                     liqWin.className = "text-sm md:text-base font-black text-emerald-400 mono mt-1";
                     liqDesc.textContent = `Maior concentração em $${Math.round(shortMag).toLocaleString('pt-BR')} (ímã de alta).`;
                 }
+            }
+        }
+
+        // Calculadora de Risco Planejado Fixo em R$ (Imagem 1: Stop Curto = Posição Maior / Stop Distante = Posição Menor)
+        function syncChartStopToCalculator() {
+            const entry = liveState.lockedEntry || liveState.price || 47700;
+            const sl = liveState.lockedSl || (entry * 0.985);
+            const distPct = Math.max(0.25, Math.abs(((entry - sl) / entry) * 100));
+            const inp = document.getElementById('planned-stop-pct');
+            if (inp) inp.value = distPct.toFixed(2);
+            calculateFixedRiskPosition();
+            showToast(`STOP DO GRÁFICO SINCRONIZADO (${distPct.toFixed(2)}%)`);
+        }
+
+        function calculateFixedRiskPosition() {
+            const riskBrlEl = document.getElementById('planned-risk-brl');
+            const stopPctEl = document.getElementById('planned-stop-pct');
+            if (!riskBrlEl || !stopPctEl) return;
+
+            const riskBrl = Math.max(1, parseFloat(riskBrlEl.value) || 100);
+            const stopPct = Math.max(0.1, parseFloat(stopPctEl.value) || 1.5);
+            const stopRatio = stopPct / 100;
+
+            const positionBrl = riskBrl / stopRatio;
+            const rate = liveState.usdtBrlRate || 5.76;
+            const positionUsdt = positionBrl / rate;
+            const btcPrice = liveState.price || state.btcPrice || 47700;
+            const btcQty = btcPrice > 0 ? (positionUsdt / btcPrice) : 0;
+
+            const distLabel = document.getElementById('planned-stop-dist-label');
+            const posBrlEl = document.getElementById('fixed-pos-brl');
+            const posUsdtEl = document.getElementById('fixed-pos-usdt');
+            const modeBadge = document.getElementById('fixed-risk-mode-badge');
+            const dotsEl = document.getElementById('fixed-pos-dots');
+            const expEl = document.getElementById('fixed-risk-explanation');
+
+            if (distLabel) distLabel.textContent = `${stopPct.toFixed(2)}%`;
+            if (posBrlEl) posBrlEl.textContent = `R$ ${positionBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            if (posUsdtEl) posUsdtEl.textContent = `≈ ${formatUSD(positionUsdt)} (${btcQty.toFixed(5)} BTC)`;
+
+            const isShortStop = stopPct <= 2.0;
+            if (modeBadge) {
+                modeBadge.textContent = isShortStop ? "STOP MAIS CURTO = POSIÇÃO MAIOR" : "STOP MAIS DISTANTE = POSIÇÃO MENOR";
+                modeBadge.className = isShortStop
+                    ? "text-[9px] mono font-black px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                    : "text-[9px] mono font-black px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30";
+            }
+
+            if (dotsEl) {
+                const count = isShortStop ? 6 : 2;
+                dotsEl.innerHTML = Array.from({ length: count }).map(() => `<span class="w-3 h-3 rounded-full ${isShortStop ? 'bg-emerald-400' : 'bg-amber-400'}"></span>`).join('');
+            }
+
+            if (expEl) {
+                expEl.innerHTML = `Com risco travado em <b class="text-red-400">R$ ${riskBrl.toFixed(2)}</b> e Stop em <b class="text-amber-300">${stopPct.toFixed(2)}%</b> (${isShortStop ? 'Stop mais curto' : 'Stop mais distante'}), você entra com <b class="text-white">R$ ${positionBrl.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</b>.`;
             }
         }
 
@@ -1507,7 +1760,7 @@
                 const distPct = isUpWatch ? ((watchPrice - p) / p) * 100 : ((p - watchPrice) / p) * 100;
                 const hit = isUpWatch ? (p >= watchPrice) : (p <= watchPrice);
                 const approaching = !hit && distRatio <= 0.0035;
-                const turningUp = liveState.clv > -0.15 || liveState.obiRatio >= 48;
+                const turningUp = !liveState.fallingKnifeBlocked && (liveState.clv > -0.15 || liveState.obiRatio >= 48);
 
                 if (watchBar) {
                     watchBar.classList.remove('hidden');
@@ -1527,7 +1780,7 @@
                 }
                 if (hit && turningUp) {
                     customBuyTriggered = true;
-                    customBuyReason = `ALVO ATINGIDO em ${formatUSD(watchPrice)} (atual ${formatUSD(p)}) com reação compradora!`;
+                    customBuyReason = `ALVO ATINGIDO em ${formatUSD(watchPrice)} (atual ${formatUSD(p)}) com confirmação de candle!`;
                 } else if (approaching) {
                     preBuyWarning = true;
                     preBuyReason = `PREPARE ENTRADA: BTC em ${formatUSD(p)}, a ${distPct.toFixed(2)}% do alvo (${formatUSD(watchPrice)})!`;
@@ -1536,7 +1789,7 @@
                 watchBar.classList.add('hidden');
             }
 
-            const touchedDynamicSupport = p <= dynamicSupport * 1.0015 && (liveState.clv > -0.15 || liveState.obiRatio >= 50);
+            const touchedDynamicSupport = !liveState.fallingKnifeBlocked && p <= dynamicSupport * 1.0015 && (liveState.clv > -0.15 || liveState.obiRatio >= 50);
             if (!preBuyWarning && !touchedDynamicSupport && p > dynamicSupport && ((p - dynamicSupport) / p) <= 0.0035) {
                 preBuyWarning = true;
                 preBuyReason = `APROXIMANDO DO FUNDO (${formatUSD(dynamicSupport)}): Preço atual ${formatUSD(p)} está a menos de 0.35% da compra.`;
@@ -1546,15 +1799,19 @@
                 preSellReason = `APROXIMANDO DO TOPO (${formatUSD(sellZone)}): Preço atual ${formatUSD(p)} está a menos de 0.35% da venda.`;
             }
 
-            if (customBuyTriggered || touchedDynamicSupport) {
+            if (liveState.fallingKnifeBlocked) {
+                if (entryBadge) { entryBadge.textContent = "🚫 NÃO COMPRO"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-red-500 text-white"; }
+                if (entryAction) { entryAction.textContent = `BLOQUEADO (FACA CAINDO)`; entryAction.className = "text-sm font-black text-red-400 mono mt-1"; }
+                if (entryReason) entryReason.textContent = `Candle rompeu suporte com corpo cheio sem rejeição. Aguarde confirmação.`;
+            } else if (customBuyTriggered || touchedDynamicSupport) {
                 if (entryBadge) { entryBadge.textContent = "🟢 ENTRAR AGORA!"; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-emerald-500 text-black animate-pulse"; }
                 if (entryAction) { entryAction.textContent = `COMPRAR @ ${formatUSD(p)}`; entryAction.className = "text-sm font-black text-emerald-400 mono mt-1"; }
-                if (entryReason) entryReason.textContent = customBuyReason || `Suporte dinâmico (${formatUSD(dynamicSupport)}) confirmado.`;
+                if (entryReason) entryReason.textContent = customBuyReason || `Suporte / pullback (${formatUSD(dynamicSupport)}) confirmado.`;
             } else {
                 const etaSup = estimateTimeToTarget(p - dynamicSupport);
                 if (entryBadge) { entryBadge.textContent = preBuyWarning ? "🟡 CHEGANDO!" : `🟡 ${etaSup}`; entryBadge.className = "text-[9px] font-black mono px-2 py-0.5 rounded bg-amber-500 text-black"; }
                 if (entryAction) { entryAction.textContent = `FUNDO ${formatUSD(dynamicSupport)} | ROMPER ${formatUSD(dynamicResistance)}`; entryAction.className = "text-sm font-black text-amber-400 mono mt-1"; }
-                if (entryReason) entryReason.textContent = `Aguarde recuo até o fundo ou rompimento confirmado do topo.`;
+                if (entryReason) entryReason.textContent = `Deixe o preço confirmar pullback no suporte ou rompimento do topo.`;
             }
 
             if (durBadge) durBadge.textContent = durationMap[tf] || '4H A 12H';
@@ -1842,10 +2099,10 @@
         }
 
         function analyzeCandleStatistics(kline) {
-            if (!kline) return { clv: 0, rejection: 'NEUTRAL' };
+            if (!kline) return { clv: 0, rejection: 'NEUTRAL', fallingKnife: false };
             const { high, low, open, close } = kline;
             const totalRange = high - low;
-            if (totalRange === 0) return { clv: 0, rejection: 'NONE' };
+            if (totalRange === 0) return { clv: 0, rejection: 'NONE', fallingKnife: false };
             const clv = ((close - low) - (high - close)) / totalRange;
             const body = Math.abs(close - open);
             const upperShadow = high - Math.max(open, close);
@@ -1853,7 +2110,10 @@
             let rejection = 'NEUTRAL';
             if (lowerShadow > body * 1.4 && clv > 0.25) rejection = 'BULLISH_PINBAR';
             else if (upperShadow > body * 1.4 && clv < -0.25) rejection = 'BEARISH_PINBAR';
-            return { clv, rejection };
+
+            // Filtro Anti-Faca Caindo (Imagem 2): vela vermelha com corpo > 65% e fechando na mínima sem pavio
+            const fallingKnife = (close < open) && (body / totalRange > 0.65) && (clv < -0.55);
+            return { clv, rejection, fallingKnife };
         }
 
         function realizedVolatility(closes, period = 20) {
@@ -1876,10 +2136,6 @@
                 const width = Math.min(98, Math.max(5, 50 + distPct * 8));
                 if (elements.maBars[key]) elements.maBars[key].style.width = `${width}%`;
             });
-            if (mas.vwap) {
-                const vwapChartEl = document.getElementById('chart-vwap-val');
-                if (vwapChartEl) vwapChartEl.textContent = Math.round(mas.vwap).toLocaleString('pt-BR');
-            }
         }
 
         function updateLivePriceDisplay(newPrice, changePct24h, high24h, low24h) {
@@ -2045,10 +2301,11 @@
                 liveState.vwapUpper = vwapVal + (stdDev * 1.8);
                 liveState.vwapLower = vwapVal - (stdDev * 1.8);
 
+                const ema21Arr = computeEMASeries(closes, 21);
                 const mas = {
                     vwap: vwapVal,
                     ma8: sma(closes, 8),
-                    ma21: sma(closes, 21),
+                    ma21: ema21Arr[ema21Arr.length - 1] || sma(closes, 21),
                     ma100: sma(closes, 100),
                     ma200: sma(closes, 200)
                 };
@@ -2059,9 +2316,18 @@
 
                 const price = state.btcPrice || klines[klines.length - 1].close;
                 const rsi = wilderRSI(closes, 14) || 50;
+                const prevRsi = wilderRSI(closes.slice(0, -3), 14) || rsi;
+                liveState.rsiSlope = rsi - prevRsi;
+
                 const stoch = calculateStochRSI(closes, 14);
                 const vol = realizedVolatility(closes, 20);
                 const candleStats = analyzeCandleStatistics(lastClosed);
+                liveState.fallingKnifeBlocked = candleStats.fallingKnife;
+
+                // Detector de Pullback na EMA 21 (Imagens 3, 4 e 8)
+                const distEmaRatio = Math.abs(price - liveState.ma21) / price;
+                liveState.pullbackDetected = (distEmaRatio <= 0.0035) && (price >= liveState.ma21 * 0.997) && !candleStats.fallingKnife;
+
                 const recentRanges = closedKlines.slice(-20).map(k => k.high - k.low);
                 liveState.avgCandleRange = sma(recentRanges, 20) || (price * 0.005);
                 liveState.regressionSlope = computeLinearRegressionSlope(closes.slice(-20));
@@ -2119,7 +2385,7 @@
                 }
 
                 document.getElementById('rsi-val').textContent = rsi.toFixed(0);
-                document.getElementById('stoch-rsi-val').textContent = `K: ${stoch.k.toFixed(0)}`;
+                document.getElementById('stoch-rsi-val').textContent = `IFR: ${rsi.toFixed(0)} · StochK: ${stoch.k.toFixed(0)}`;
                 const clvEl = document.getElementById('main-clv');
                 if (clvEl) clvEl.textContent = candleStats.clv.toFixed(2);
                 document.getElementById('stat-r1').innerText = formatUSD(r1);
@@ -2344,15 +2610,21 @@
             const fixedSl = liveState.lockedSl || (predBot * 0.988);
 
             const { bullScore, bearScore } = evaluateAllIndicators();
-            const touchedBottom = currentPrice <= predBot * 1.0015;
+            const touchedBottom = !liveState.fallingKnifeBlocked && (currentPrice <= predBot * 1.0015 || liveState.pullbackDetected);
             const touchedTop = currentPrice >= predTop * 0.9985;
 
-            if (touchedBottom) {
+            if (liveState.fallingKnifeBlocked) {
+                card.className = "col-span-12 glass-card p-6 border-2 pulse-card-sell transition-all";
+                badge.className = "px-3 py-1 rounded-full text-xs font-black mono uppercase bg-red-500 text-white";
+                badge.textContent = "🚫 NÃO COMPRO — ROMPIMENTO DE BAIXA SEM REJEIÇÃO";
+                title.textContent = "AGUARDE CONFIRMAÇÃO: CANDLE CAIU SEM PAVIO DE DEFESA!";
+                desc.textContent = `Nunca tente segurar faca caindo. Espere o próximo candle fechar acima do suporte (${formatUSD(predBot)}).`;
+            } else if (touchedBottom) {
                 card.className = "col-span-12 glass-card p-6 border-2 pulse-card-buy transition-all";
                 badge.className = "px-3 py-1 rounded-full text-xs font-black mono uppercase bg-emerald-500 text-black";
-                badge.textContent = "🟢 GATILHO DE COMPRA ATINGIDO (FUNDO)";
-                title.textContent = "COMPRE AGORA: PREÇO TOCOU O FUNDO PROJETADO!";
-                desc.textContent = `Suporte atingido em ${formatUSD(predBot)}. Alvo de realização em ${formatUSD(predTop)} e Stop em ${formatUSD(fixedSl)}.`;
+                badge.textContent = liveState.pullbackDetected ? "🟢 PULLBACK CONFIRMADO NA EMA 21" : "🟢 GATILHO DE COMPRA ATINGIDO (FUNDO)";
+                title.textContent = "COMPRE AGORA: CONTEXTO + SINAL DE ENTRADA CONFIRMADOS!";
+                desc.textContent = `Suporte / Pullback validado em ${formatUSD(predBot)}. Alvo em ${formatUSD(predTop)} e Stop em ${formatUSD(fixedSl)}.`;
             } else if (touchedTop) {
                 card.className = "col-span-12 glass-card p-6 border-2 pulse-card-sell transition-all";
                 badge.className = "px-3 py-1 rounded-full text-xs font-black mono uppercase bg-red-500 text-white";
@@ -2362,9 +2634,9 @@
             } else {
                 card.className = "col-span-12 glass-card p-6 border-2 pulse-card-neutral transition-all";
                 badge.className = "px-3 py-1 rounded-full text-xs font-black mono uppercase bg-amber-500 text-black";
-                badge.textContent = `🟡 PLANO FIXO (${liveState.activeTimeframe.toUpperCase()}) — AGUARDANDO EXTREMOS`;
+                badge.textContent = `🟡 PLANO FIXO (${liveState.activeTimeframe.toUpperCase()}) — DEIXA O PREÇO CONFIRMAR`;
                 title.textContent = `COMPRAR NO FUNDO ${formatUSD(predBot)} · VENDER NO TOPO ${formatUSD(predTop)}`;
-                desc.textContent = `Evite operar no meio (${formatUSD(currentPrice)}). Toque nos cards ao lado para copiar os níveis exatos.`;
+                desc.textContent = `Aguarde pullback no suporte ou rompimento + reteste do topo. Toque nos cards ao lado para copiar.`;
             }
 
             entry.textContent = formatUSD(predBot);
@@ -2461,6 +2733,7 @@
                             if (liveState.price > 0 && elements.priceBrl) {
                                 elements.priceBrl.textContent = `R$ ${(liveState.price * p).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
                             }
+                            calculateFixedRiskPosition();
                         }
                         return `
                         <div class="flex items-center justify-between py-1.5 border-b border-white/5 last:border-0">
@@ -2520,14 +2793,14 @@
             if (liveState.predictedBottom > 0) lows.push(liveState.predictedBottom);
 
             const max = Math.max(...highs), min = Math.min(...lows);
-            const pad = (max - min) * 0.08 || 1;
+            const pad = (max - min) * 0.09 || 1;
             const domainMax = max + pad, domainMin = min - pad;
             const futureSlots = 12;
             const totalSlots = candles.length + futureSlots;
             const candleW = rect.width / totalSlots;
             const y = v => rect.height - ((v - domainMin) / (domainMax - domainMin)) * rect.height;
 
-            // Zona vermelha do Topo Alvo
+            // Zona vermelha de Resistência
             if (liveState.predictedTop > 0) {
                 const topY = y(liveState.predictedTop);
                 ctx.fillStyle = "rgba(239, 68, 68, 0.08)";
@@ -2541,11 +2814,11 @@
                 ctx.stroke();
                 ctx.setLineDash([]);
                 ctx.fillStyle = "#ef4444";
-                ctx.font = "bold 10px JetBrains Mono";
-                ctx.fillText(`TOPO ALVO (${liveState.activeTimeframe.toUpperCase()}): ${formatUSD(liveState.predictedTop)}`, 12, Math.max(28, topY - 5));
+                ctx.font = "bold 9px JetBrains Mono";
+                ctx.fillText(`RESISTÊNCIA (${liveState.activeTimeframe.toUpperCase()}): ${formatUSD(liveState.predictedTop)}`, 10, Math.max(46, topY - 5));
             }
 
-            // Zona verde do Fundo Alvo
+            // Zona verde de Suporte
             if (liveState.predictedBottom > 0) {
                 const botY = y(liveState.predictedBottom);
                 ctx.fillStyle = "rgba(16, 185, 129, 0.08)";
@@ -2559,19 +2832,8 @@
                 ctx.stroke();
                 ctx.setLineDash([]);
                 ctx.fillStyle = "#10b981";
-                ctx.font = "bold 10px JetBrains Mono";
-                ctx.fillText(`FUNDO COMPRA (${liveState.activeTimeframe.toUpperCase()}): ${formatUSD(liveState.predictedBottom)}`, 12, Math.min(rect.height - 8, botY + 14));
-            }
-
-            // Linha VWAP
-            if (liveState.vwap && liveState.vwap >= domainMin && liveState.vwap <= domainMax) {
-                ctx.strokeStyle = "rgba(168, 85, 247, 0.65)";
-                ctx.setLineDash([3, 3]);
-                ctx.beginPath();
-                ctx.moveTo(0, y(liveState.vwap));
-                ctx.lineTo(rect.width, y(liveState.vwap));
-                ctx.stroke();
-                ctx.setLineDash([]);
+                ctx.font = "bold 9px JetBrains Mono";
+                ctx.fillText(`SUPORTE (${liveState.activeTimeframe.toUpperCase()}): ${formatUSD(liveState.predictedBottom)}`, 10, Math.min(rect.height - 8, botY + 14));
             }
 
             // Velas Históricas
@@ -2587,7 +2849,63 @@
                 ctx.fillRect(x - candleW * 0.32, bodyTop, candleW * 0.64, Math.max(1, bodyBottom - bodyTop));
             });
 
-            // Cone Preditivo Futuro (Próximas 12 velas projetadas no gráfico)
+            // Linha EMA 21 desenhada sobre os candles (Imagem 8 e 12)
+            const ema21Line = computeEMASeries(closes, 21);
+            if (ema21Line.length > 1) {
+                ctx.strokeStyle = "#f59e0b";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ema21Line.forEach((val, i) => {
+                    const x = i * candleW + candleW / 2;
+                    const py = y(val);
+                    if (i === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+                });
+                ctx.stroke();
+            }
+
+            // Topos e Fundos Estruturais (T1, T2, T3 e F1, F2, F3 - Imagens 10 e 11)
+            const structInfo = detectMarketStructure(candles);
+            liveState.marketStructure = structInfo.structure;
+            liveState.swingHighs = structInfo.highs;
+            liveState.swingLows = structInfo.lows;
+
+            if (structInfo.highs.length >= 2) {
+                ctx.strokeStyle = "#10b981";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                structInfo.highs.forEach((pt, idx) => {
+                    const x = pt.idx * candleW + candleW / 2;
+                    const py = y(pt.price);
+                    if (idx === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+                });
+                ctx.stroke();
+                structInfo.highs.forEach((pt, idx) => {
+                    const x = pt.idx * candleW + candleW / 2;
+                    ctx.fillStyle = "#34d399";
+                    ctx.font = "bold 9px JetBrains Mono";
+                    ctx.fillText(`T${idx + 1}`, x - 6, Math.max(54, y(pt.price) - 5));
+                });
+            }
+
+            if (structInfo.lows.length >= 2) {
+                ctx.strokeStyle = "#ef4444";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                structInfo.lows.forEach((pt, idx) => {
+                    const x = pt.idx * candleW + candleW / 2;
+                    const py = y(pt.price);
+                    if (idx === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+                });
+                ctx.stroke();
+                structInfo.lows.forEach((pt, idx) => {
+                    const x = pt.idx * candleW + candleW / 2;
+                    ctx.fillStyle = "#f87171";
+                    ctx.font = "bold 9px JetBrains Mono";
+                    ctx.fillText(`F${idx + 1}`, x - 6, Math.min(rect.height - 14, y(pt.price) + 12));
+                });
+            }
+
+            // Cone Preditivo Futuro (Próximas 12 velas)
             const lastCandle = candles[candles.length - 1];
             const startX = (candles.length - 1) * candleW + candleW / 2;
             const endX = (totalSlots - 1) * candleW + candleW / 2;
@@ -2618,11 +2936,12 @@
             ctx.arc(endX, endY, 4, 0, Math.PI * 2);
             ctx.fill();
 
-            drawMacdChart(closes);
+            drawRsiOscillatorChart(closes);
         }
 
-        function drawMacdChart(closes) {
-            if (!macdCanvas || closes.length < 35) return;
+        // Curva contínua do IFR / RSI 14 (Imagem 12: IFR = Movimento do Preço)
+        function drawRsiOscillatorChart(closes) {
+            if (!macdCanvas || closes.length < 20) return;
             const dpr = window.devicePixelRatio || 1;
             const rect = macdCanvas.getBoundingClientRect();
             macdCanvas.width = rect.width * dpr;
@@ -2631,12 +2950,33 @@
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.clearRect(0, 0, rect.width, 80);
 
-            const barW = rect.width / closes.length;
-            closes.forEach((c, i) => {
-                const v = (c - closes[Math.max(0, i - 1)]);
-                ctx.fillStyle = v >= 0 ? '#10b98188' : '#ef444488';
-                ctx.fillRect(i * barW, 40, barW * 0.8, Math.min(38, Math.max(-38, -v * 0.05)));
+            // Bandas 70 e 30
+            ctx.strokeStyle = "rgba(255,255,255,0.08)";
+            ctx.setLineDash([3, 3]);
+            [24, 56].forEach(yPos => {
+                ctx.beginPath();
+                ctx.moveTo(0, yPos);
+                ctx.lineTo(rect.width, yPos);
+                ctx.stroke();
             });
+            ctx.setLineDash([]);
+
+            const rsiSeries = [];
+            for (let i = 15; i <= closes.length; i++) {
+                rsiSeries.push(wilderRSI(closes.slice(0, i), 14) || 50);
+            }
+
+            if (rsiSeries.length > 1) {
+                ctx.strokeStyle = "#a855f7";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                rsiSeries.forEach((val, idx) => {
+                    const x = (idx / (rsiSeries.length - 1)) * rect.width;
+                    const yPos = 74 - (val / 100) * 68;
+                    if (idx === 0) ctx.moveTo(x, yPos); else ctx.lineTo(x, yPos);
+                });
+                ctx.stroke();
+            }
         }
 
         async function loadChartData(interval) {
@@ -2671,8 +3011,8 @@
             document.querySelectorAll('.global-tf-btn').forEach(btn => {
                 const tf = btn.getAttribute('data-tf');
                 btn.className = tf === interval
-                    ? "global-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-black mono bg-amber-500 text-black shadow-[0_0_10px_rgba(245,158,11,0.3)]"
-                    : "global-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-black mono text-slate-400 hover:bg-white/10";
+                    ? "global-tf-btn px-2.5 py-1.5 rounded-lg text-[9px] font-black mono bg-amber-500 text-black shadow-[0_0_10px_rgba(245,158,11,0.3)]"
+                    : "global-tf-btn px-2.5 py-1.5 rounded-lg text-[9px] font-black mono text-slate-400 hover:bg-white/10";
             });
 
             updateCandleCountdown();
@@ -2769,22 +3109,22 @@
             });
 
             ['tabBtnLive', 'tabBtnPredict', 'tabBtnBacktest'].forEach(id => {
-                document.getElementById(id).className = "px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 text-slate-400 hover:bg-white/10 whitespace-nowrap";
+                document.getElementById(id).className = "px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/5 text-slate-400 hover:bg-white/10 whitespace-nowrap";
             });
 
             if (tab === 'live') {
                 tabLive.classList.remove('hidden');
                 tabLive.style.display = 'grid';
-                document.getElementById('tabBtnLive').className = "px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap";
+                document.getElementById('tabBtnLive').className = "px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap";
             } else if (tab === 'predict') {
                 tabPredict.classList.remove('hidden');
                 tabPredict.style.display = 'block';
-                document.getElementById('tabBtnPredict').className = "px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap";
+                document.getElementById('tabBtnPredict').className = "px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap";
                 await runQuantumScan(true);
             } else if (tab === 'backtest') {
                 tabBacktest.classList.remove('hidden');
                 tabBacktest.style.display = 'block';
-                document.getElementById('tabBtnBacktest').className = "px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap";
+                document.getElementById('tabBtnBacktest').className = "px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] whitespace-nowrap";
                 await runRealBacktest();
             }
         }
@@ -2804,21 +3144,20 @@
             const { bullScore, bearScore } = evaluateAllIndicators();
 
             calculateRisk();
+            calculateFixedRiskPosition();
 
             if (term) {
                 term.textContent = [
-                    `>> MOTOR PREDITIVO QUANTUM V26 [TEMPO GRÁFICO: ${liveState.activeTimeframe.toUpperCase()}]`,
+                    `>> MOTOR PRICE ACTION & PREDITIVO V27 [TIMEFRAME: ${liveState.activeTimeframe.toUpperCase()}]`,
                     `>> ----------------------------------------------------------------`,
                     `>> COTAÇÃO REAL BINANCE BTC/USDT:           ${formatUSD(p)}`,
-                    `>> CONSENSO DOS 10 INDICADORES:             ${bullScore}% ALTA / ${bearScore}% QUEDA`,
-                    `>> FUNDO PROJETADO (BUY LIMIT):             ${formatUSD(predBot)} (ETA: ${etaBot})`,
-                    `>> TOPO PROJETADO (TAKE PROFIT):            ${formatUSD(predTop)} (ETA: ${etaTop})`,
-                    `>> STOP LOSS ESTRUTURAL:                    ${formatUSD(liveState.lockedSl || predBot * 0.988)}`,
-                    `>> ----------------------------------------------------------------`,
-                    `>> VWAP INSTITUCIONAL (24H):                ${formatUSD(liveState.vwap)}`,
-                    `>> PRESSÃO DO LIVRO DE ORDENS (OBI):        ${liveState.obiRatio.toFixed(1)}% COMPRA`,
-                    `>> ÍMÃ DE LIQUIDAÇÃO SHORTS (ACIMA):        ${formatUSD(liveState.liqShortMagnetPrice)}`,
-                    `>> ÍMÃ DE LIQUIDAÇÃO LONGS (ABAIXO):        ${formatUSD(liveState.liqLongMagnetPrice)}`
+                    `>> ESTRUTURA DE MERCADO (T1/F1 -> T3/F3):   ${liveState.marketStructure}`,
+                    `>> MÉDIA MÓVEL GUIA (EMA 21):               ${formatUSD(liveState.ma21)} ${liveState.pullbackDetected ? '[PULLBACK ATIVO]' : ''}`,
+                    `>> FILTRO ANTI-FACA CAINDO:                 ${liveState.fallingKnifeBlocked ? 'BLOQUEADO (NÃO COMPRO)' : 'LIBERADO'}`,
+                    `>> CONSENSO DOS 11 INDICADORES:             ${bullScore}% ALTA / ${bearScore}% QUEDA`,
+                    `>> FUNDO / SUPORTE PROJETADO:               ${formatUSD(predBot)} (ETA: ${etaBot})`,
+                    `>> TOPO / RESISTÊNCIA PROJETADA:            ${formatUSD(predTop)} (ETA: ${etaTop})`,
+                    `>> STOP LOSS ESTRUTURAL:                    ${formatUSD(liveState.lockedSl || predBot * 0.988)}`
                 ].join('\n');
             }
         }
@@ -2829,21 +3168,22 @@
             const etaTop = estimateTimeToTarget(liveState.predictedTop - p);
             const { bullScore, bearScore } = evaluateAllIndicators();
             const text = [
-                `PLANO DE OPERAÇÃO PREDITIVO - NEURAL TRADER V26`,
-                `TEMPO GRÁFICO: ${liveState.activeTimeframe.toUpperCase()} | CONSENSO: ${bullScore}% ALTA / ${bearScore}% QUEDA`,
+                `PLANO DE OPERAÇÃO PRICE ACTION & PREDITIVO - V27`,
+                `TEMPO GRÁFICO: ${liveState.activeTimeframe.toUpperCase()} | ESTRUTURA: ${liveState.marketStructure}`,
                 `====================================================`,
                 `PREÇO ATUAL BTC/USDT: ${formatUSD(p)}`,
+                `EMA 21 (GUIA DO PREÇO): ${formatUSD(liveState.ma21)}`,
+                `CONSENSO DOS 11 INDICADORES: ${bullScore}% ALTA / ${bearScore}% QUEDA`,
                 ``,
-                `1. FUNDO PROJETADO (ONDE COMPRAR):`,
-                `   -> Zona de Compra: ${formatUSD(liveState.predictedBottom)} (Chegada: ${etaBot})`,
+                `1. CONTEXTO + SINAL DE ENTRADA:`,
+                `   -> Zona de Compra / Pullback: ${formatUSD(liveState.predictedBottom)} (ETA: ${etaBot})`,
+                `   -> Status do Candle: ${liveState.fallingKnifeBlocked ? 'BLOQUEADO (Faca Caindo)' : 'Confirmado'}`,
                 ``,
-                `2. TOPO PROJETADO (ONDE VENDER):`,
-                `   -> Zona de Venda: ${formatUSD(liveState.predictedTop)} (Chegada: ${etaTop})`,
+                `2. ALVO DE REALIZAÇÃO (TOPO):`,
+                `   -> Zona de Venda: ${formatUSD(liveState.predictedTop)} (ETA: ${etaTop})`,
                 ``,
-                `3. INDICADORES INSTITUCIONAIS:`,
-                `   -> VWAP 24H: ${formatUSD(liveState.vwap)}`,
-                `   -> Book Imbalance (OBI): ${liveState.obiRatio.toFixed(1)}% Compradores`,
-                `   -> Funding Rate: ${liveState.fundingRate.toFixed(4)}%`
+                `3. GESTÃO DE RISCO:`,
+                `   -> Stop Loss Estrutural: ${formatUSD(liveState.lockedSl)}`
             ].join('\n');
             document.getElementById('dosOutput').textContent = text;
             document.getElementById('dosModal').classList.remove('hidden');
@@ -2948,10 +3288,11 @@
                 for (let i = 25; i < klines.length - 4; i++) {
                     const sliceCloses = klines.slice(i - 25, i + 1).map(k => k.close);
                     const r = wilderRSI(sliceCloses, 14) || 50;
+                    const e21 = sma(sliceCloses, 21) || sliceCloses[sliceCloses.length - 1];
                     const curr = klines[i];
                     const futureClose = klines[i + 3].close;
 
-                    if (r < 34) {
+                    if (r < 36 && curr.close >= e21 * 0.992) {
                         longs++;
                         const ret = ((futureClose - curr.close) / curr.close) - 0.002;
                         if (ret > 0) wins++; else losses++;
@@ -2959,7 +3300,7 @@
                         equity.push(cap);
                         if (cap > peak) peak = cap;
                         maxDD = Math.max(maxDD, ((peak - cap) / peak) * 100);
-                    } else if (r > 66) {
+                    } else if (r > 64 && curr.close <= e21 * 1.008) {
                         shorts++;
                         const ret = ((curr.close - futureClose) / curr.close) - 0.002;
                         if (ret > 0) wins++; else losses++;
@@ -3041,6 +3382,7 @@
             refreshMultiTimeframeRSI();
             refreshGlobalIndices();
             calculateRisk();
+            calculateFixedRiskPosition();
             initWebSockets();
 
             setInterval(fetchImmediatePrice, 2000);
